@@ -116,6 +116,9 @@ const TranslationResult$json = {
     {'1': 'text', '3': 2, '4': 1, '5': 9, '10': 'text'},
     {'1': 'is_final', '3': 3, '4': 1, '5': 8, '10': 'isFinal'},
     {'1': 'confidence', '3': 4, '4': 1, '5': 2, '10': 'confidence'},
+    {'1': 'engine_mode', '3': 5, '4': 1, '5': 9, '10': 'engineMode'},
+    {'1': 'model_version', '3': 6, '4': 1, '5': 9, '10': 'modelVersion'},
+    {'1': 'segment_id', '3': 7, '4': 1, '5': 9, '10': 'segmentId'},
   ],
 };
 
@@ -123,4 +126,6 @@ const TranslationResult$json = {
 final $typed_data.Uint8List translationResultDescriptor = $convert.base64Decode(
     'ChFUcmFuc2xhdGlvblJlc3VsdBIdCgpzZXNzaW9uX2lkGAEgASgJUglzZXNzaW9uSWQSEgoEdG'
     'V4dBgCIAEoCVIEdGV4dBIZCghpc19maW5hbBgDIAEoCFIHaXNGaW5hbBIeCgpjb25maWRlbmNl'
-    'GAQgASgCUgpjb25maWRlbmNl');
+    'GAQgASgCUgpjb25maWRlbmNlEh8KC2VuZ2luZV9tb2RlGAUgASgJUgplbmdpbmVNb2RlEiMKDW'
+    '1vZGVsX3ZlcnNpb24YBiABKAlSDG1vZGVsVmVyc2lvbhIdCgpzZWdtZW50X2lkGAcgASgJUglz'
+    'ZWdtZW50SWQ=');

@@ -389,6 +389,15 @@ export namespace mj {
 
             /** TranslationResult confidence */
             confidence?: (number|null);
+
+            /** TranslationResult engineMode */
+            engineMode?: (string|null);
+
+            /** TranslationResult modelVersion */
+            modelVersion?: (string|null);
+
+            /** TranslationResult segmentId */
+            segmentId?: (string|null);
         }
 
         /** Represents a TranslationResult. */
@@ -411,6 +420,15 @@ export namespace mj {
 
             /** TranslationResult confidence. */
             public confidence: number;
+
+            /** TranslationResult engineMode. */
+            public engineMode: string;
+
+            /** TranslationResult modelVersion. */
+            public modelVersion: string;
+
+            /** TranslationResult segmentId. */
+            public segmentId: string;
 
             /**
              * Creates a new TranslationResult instance using the specified properties.

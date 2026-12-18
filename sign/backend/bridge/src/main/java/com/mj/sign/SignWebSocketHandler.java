@@ -206,7 +206,12 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
                 return;
             }
 
-            log.info("Received {} frames from session {}", chunk.getFramesCount(), chunk.getSessionId());
+            if (streamV2 && !sessionBufferService.acceptsSegment(chunk.getSessionId(), chunk.getSegmentId())) {
+                metricsService.incrementPayloadErrors();
+                sendError(session, chunk.getSessionId(), "segment-mismatch", "Finish the buffered segment first.");
+                return;
+            }
+            log.debug("Received {} frames from session {}", chunk.getFramesCount(), chunk.getSessionId());
             websocketToStreamSessionIds.put(session.getId(), chunk.getSessionId());
             if (streamV2) {
                 websocketToLastChunkSequences.put(session.getId(), chunk.getChunkSequence());
@@ -215,23 +220,24 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
                         .add(chunk.getChunkId());
             }
 
-            if (chunk.getFramesCount() == 0) {
-                sessionBufferService.flushNow(chunk.getSessionId())
-                        .ifPresent(buffered -> dispatchBufferedChunk(session, chunk.getSessionId(), buffered));
-                sendAck(session, chunk, 0, 0);
+            if (streamV2 && chunk.getEndOfSegment()) {
+                BufferedChunkResult segment = chunk.getFramesCount() == 0
+                        ? null : sessionBufferService.append(chunk);
+                if (segment == null || !segment.readyForInference()) {
+                    segment = sessionBufferService.flushNow(chunk.getSessionId(), chunk).orElse(null);
+                }
+                if (segment != null && dispatchBufferedChunk(session, chunk.getSessionId(), segment)
+                        == InferenceDispatchOutcome.REJECTED) {
+                    sendAck(session, chunk, 0, segment.bufferedFrameCount());
+                    return;
+                }
+                sendAck(session, chunk, chunk.getFramesCount(), 0);
                 sendStatus(session, chunk.getSessionId(), "segment_complete", "End of segment accepted.");
                 return;
             }
 
             BufferedChunkResult buffered = sessionBufferService.append(chunk);
             if (!buffered.readyForInference()) {
-                if (streamV2 && chunk.getEndOfSegment()) {
-                    sessionBufferService.flushNow(chunk.getSessionId())
-                            .ifPresent(flushed -> dispatchBufferedChunk(session, chunk.getSessionId(), flushed));
-                    sendAck(session, chunk, chunk.getFramesCount(), 0);
-                    sendStatus(session, chunk.getSessionId(), "segment_complete", "End of segment accepted.");
-                    return;
-                }
                 sendStatus(
                         session,
                         chunk.getSessionId(),
@@ -248,9 +254,6 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
             dispatchBufferedChunk(session, chunk.getSessionId(), buffered);
             if (streamV2) {
                 sendAck(session, chunk, chunk.getFramesCount(), 0);
-                if (chunk.getEndOfSegment()) {
-                    sendStatus(session, chunk.getSessionId(), "segment_complete", "End of segment accepted.");
-                }
             }
         } catch (InvalidProtocolBufferException e) {
             log.warn("Failed to parse protobuf message from {}", session.getId(), e);
@@ -304,6 +307,7 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
     ) throws Exception {
         Map<String, Object> event = baseEvent(chunk.getSessionId(), "ack");
         event.put("ack_sequence", chunk.getChunkSequence());
+        event.put("segment_id", chunk.getSegmentId());
         event.put("chunk_id", chunk.getChunkId());
         event.put("accepted_frames", acceptedFrames);
         event.put("dropped_frames", droppedFrames);
@@ -351,6 +355,9 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
         event.put("text", result.getText());
         event.put("is_final", result.getIsFinal());
         event.put("confidence", result.getConfidence());
+        event.put("engine_mode", result.getEngineMode());
+        event.put("model_version", result.getModelVersion());
+        event.put("segment_id", result.getSegmentId());
         return event;
     }
 
@@ -433,7 +440,8 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
             return false;
         }
         String normalized = result.getText().toLowerCase(Locale.ROOT);
-        return normalized.startsWith("failed ")
+        return normalized.startsWith("model protocol error:")
+                || normalized.startsWith("failed ")
                 || normalized.startsWith("async inference failed")
                 || normalized.startsWith("queue transport ")
                 || normalized.startsWith("no inference gateway registered");
@@ -572,7 +580,8 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
                 streamSessionId,
                 buffered.chunk(),
                 context,
-                result -> safeSendInferenceEvent(session, result, context)
+                result -> safeSendInferenceEvent(session, result.toBuilder()
+                        .setSegmentId(buffered.chunk().getSegmentId()).build(), context)
         );
         if (outcome == InferenceDispatchOutcome.STARTED) {
             if (!buffered.idleTimeoutTriggered()) {
@@ -590,6 +599,9 @@ public class SignWebSocketHandler extends BinaryWebSocketHandler {
                     "queued",
                     "Inference queued for this session."
             );
+        } else if (buffered.chunk().getEndOfSegment()) {
+            metricsService.addDroppedFrames(buffered.bufferedFrameCount());
+            safeSendStatus(session, streamSessionId, "busy", "Segment rejected. Please repeat the sign.");
         } else {
             int droppedFrames = sessionBufferService.restore(buffered.chunk());
             metricsService.addDroppedFrames(droppedFrames);

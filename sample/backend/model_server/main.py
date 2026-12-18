@@ -1,26 +1,19 @@
 import os
 import base64
-import random
-import asyncio
 import time
 import binascii
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from logger_config import logger # Assuming a logger setup
-
-# The generated protobuf module
-try:
-    from schema import landmark_pb2
-except ImportError:
-    import landmark_pb2 # Fallback if path differs
-from schema.landmark_pb2 import ClientStreamChunk
+from starlette.concurrency import run_in_threadpool
 from logger_config import logger
+from schema import landmark_pb2
 from profile_registry import DEFAULT_PROTOCOL_VERSION, normalize_protocol_version, profile_registry
 from recognition_engine import build_recognition_engine
 
-app = FastAPI(title="Sign-Gemma Inference Server")
-# Configuration
+app = FastAPI(title="SignBridge Inference Server")
+
+
 def real_model_enabled(environment):
     """Read the canonical real-model flag, with a legacy compatibility fallback."""
     return environment.get(
@@ -30,11 +23,7 @@ def real_model_enabled(environment):
 
 USE_REAL_MODEL = real_model_enabled(os.environ)
 recognition_engine = build_recognition_engine(USE_REAL_MODEL)
-PRELOAD_PROFILES = [
-    profile.strip()
-    for profile in os.getenv("SIGN_GEMMA_PRELOAD_PROFILES", "").split(",")
-    if profile.strip()
-]
+
 
 class InferenceRequest(BaseModel):
     session_id: str
@@ -43,9 +32,10 @@ class InferenceRequest(BaseModel):
     transport: str | None = None
     client_schema_version: str | None = None
     protocol_version: str = DEFAULT_PROTOCOL_VERSION
-    locale: str = "ko-KR"
-    sign_language: str = "ksl"
-    model_profile: str = "sign-gemma-ko"
+    locale: str | None = None
+    sign_language: str | None = None
+    model_profile: str | None = None
+
 
 @app.on_event("startup")
 async def startup_event():
@@ -55,8 +45,15 @@ async def startup_event():
         [profile.model_profile for profile in profile_registry.all()],
     )
 
+
 @app.get("/health")
 def health_check():
+    profiles = []
+    for profile in profile_registry.all():
+        info = profile.metadata(loaded=recognition_engine.ready)
+        if not USE_REAL_MODEL:
+            info.update(model_id="mock", model_family="mock", model_version="mock-v1")
+        profiles.append(info)
     return {
         "status": "ok",
         "mode": "real" if USE_REAL_MODEL else "mock",
@@ -66,33 +63,19 @@ def health_check():
             if recognition_engine.ready
             else []
         ),
-        "profiles": [
-            profile.metadata(loaded=recognition_engine.ready)
-            for profile in profile_registry.all()
-        ],
+        "profiles": profiles,
         "recognition_engine": recognition_engine.metadata,
     }
 
+
+
 @app.get("/ready")
 def readiness_check():
-    default_profile = profile_registry.get(profile_registry.default_profile)
     ready = recognition_engine.ready
-    body = {
-        "status": "ready" if ready else "not_ready",
-        "mode": "real" if USE_REAL_MODEL else "mock",
-        "default_profile": default_profile.model_profile,
-        "loaded_profiles": (
-            [profile.model_profile for profile in profile_registry.all()]
-            if recognition_engine.ready
-            else []
-        ),
-        "profiles": [
-            profile.metadata(loaded=recognition_engine.ready)
-            for profile in profile_registry.all()
-        ],
-        "recognition_engine": recognition_engine.metadata,
-    }
+    body = health_check()
+    body["status"] = "ready" if ready else "not_ready"
     return JSONResponse(status_code=200 if ready else 503, content=body)
+
 
 @app.post("/api/v2/recognize")
 async def recognize_sign(req: InferenceRequest):
@@ -101,6 +84,10 @@ async def recognize_sign(req: InferenceRequest):
         if not recognition_engine.ready:
             raise HTTPException(status_code=503, detail="Recognition engine is not ready")
         profile = profile_registry.resolve(req.model_profile, req.locale, req.sign_language)
+        if req.model_profile and req.model_profile != profile.model_profile:
+            raise HTTPException(status_code=400, detail="Unsupported model_profile")
+        if req.sign_language and req.sign_language.lower() != profile.sign_language:
+            raise HTTPException(status_code=400, detail="sign_language does not match model_profile")
         protocol_version = normalize_protocol_version(req.protocol_version)
         # Decode the base64 protobuf string
         try:
@@ -122,24 +109,27 @@ async def recognize_sign(req: InferenceRequest):
             "Processing session %s with %s frames locale=%s sign_language=%s model_profile=%s",
             req.session_id,
             frame_count,
-            req.locale,
-            req.sign_language,
+            req.locale or profile.locale,
+            req.sign_language or profile.sign_language,
             profile.model_profile,
         )
 
         if frame_count == 0:
             raise HTTPException(status_code=400, detail="No frames provided")
 
-        if not USE_REAL_MODEL:
-            await asyncio.sleep(random.uniform(0.1, 0.4))
-        result_text, confidence = recognition_engine.recognize(chunk, profile)
+        if USE_REAL_MODEL:
+            result_text, confidence = await run_in_threadpool(recognition_engine.recognize, chunk, profile)
+        else:
+            result_text, confidence = recognition_engine.recognize(chunk, profile)
         return {
             "session_id": req.session_id,
             "text": result_text,
+            "engine_mode": "real" if USE_REAL_MODEL else "mock",
+            "segment_id": chunk.segment_id,
             "is_final": True,
             "confidence": max(0.0, min(1.0, confidence)),
             "processing_time_ms": int((time.monotonic() - started_at) * 1000),
-            "model_version": profile.model_version,
+            "model_version": recognition_engine.metadata.get("model_version") or profile.model_version,
             "protocol_version": protocol_version,
             "locale": req.locale or profile.locale,
             "sign_language": req.sign_language or profile.sign_language,

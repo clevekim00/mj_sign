@@ -29,13 +29,19 @@ public class InferenceResponseMapper {
             return errorResult(requestedSessionId, "Model protocol error: " + String.join("; ", validationErrors));
         }
 
-        String sessionId = isBlank(response.session_id()) ? requestedSessionId : response.session_id();
+        if (!isBlank(response.session_id()) && !requestedSessionId.equals(response.session_id())) {
+            metricsService.incrementModelProtocolErrors();
+            return errorResult(requestedSessionId, "Model protocol error: session_id mismatch.");
+        }
+        String sessionId = requestedSessionId;
         if (!isBlank(response.error())) {
             return errorResult(sessionId, response.error());
         }
 
         return TranslationResult.newBuilder()
                 .setSessionId(sessionId)
+                .setEngineMode(response.engine_mode() == null ? "" : response.engine_mode())
+                .setModelVersion(response.model_version() == null ? "" : response.model_version())
                 .setText(response.text() == null ? "" : response.text())
                 .setIsFinal(response.is_final() == null || response.is_final())
                 .setConfidence((float) ModelProtocolValidator.normalizedConfidence(response.confidence()))

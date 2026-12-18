@@ -116,7 +116,11 @@ export class SignBridgeClient {
   }
 
   disconnect() {
-    this.socket?.close();
+    if (this.socket) {
+      this.socket.onopen = this.socket.onmessage = this.socket.onerror = this.socket.onclose = null;
+      this.socket.close();
+    }
+    this.segmentId = crypto.randomUUID();
     this.socket = null;
     this.chunkSequence = 0;
   }
@@ -127,8 +131,9 @@ export class SignMLService {
   private handLandmarker: HandLandmarker | null = null;
 
   async init() {
+    if (this.handLandmarker) return;
     const vision = await FilesetResolver.forVisionTasks(
-      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.34/wasm"
     );
     this.handLandmarker = await HandLandmarker.createFromOptions(vision, {
       baseOptions: {

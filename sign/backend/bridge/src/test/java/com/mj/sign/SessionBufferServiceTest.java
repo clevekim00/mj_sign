@@ -73,6 +73,21 @@ class SessionBufferServiceTest {
         assertTrue(service.flushIfIdle("s-4", first.scheduleToken()).isEmpty());
     }
 
+    @Test
+    void preservesSegmentEnvelopeOnExplicitFlush() {
+        SessionBufferService service = new SessionBufferService(4, 8, 1000, new MutableClock(), new BridgeMetricsService());
+        ClientStreamChunk first = chunk("session", 2).toBuilder().setSegmentId("one").setChunkSequence(1).build();
+        service.append(first);
+        assertFalse(service.acceptsSegment("session", "two"));
+        ClientStreamChunk end = first.toBuilder().clearFrames().setChunkSequence(2).setEndOfSegment(true).build();
+        ClientStreamChunk flushed = service.flushNow("session", end).orElseThrow().chunk();
+        assertEquals("one", flushed.getSegmentId());
+        assertEquals(2, flushed.getChunkSequence());
+        assertEquals(2, flushed.getFramesCount());
+        assertTrue(flushed.getEndOfSegment());
+        assertTrue(service.acceptsSegment("session", "two"));
+    }
+
     private ClientStreamChunk chunk(String sessionId, int frameCount) {
         ClientStreamChunk.Builder builder = ClientStreamChunk.newBuilder().setSessionId(sessionId);
         for (int index = 0; index < frameCount; index++) {

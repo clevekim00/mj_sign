@@ -94,6 +94,9 @@ class SignGemmaBridgeEvent {
     this.statusText,
     this.resultText,
     this.errorCode,
+    this.engineMode = '',
+    this.modelVersion = '',
+    this.segmentId = '',
     required this.isFinal,
     required this.confidence,
   });
@@ -104,6 +107,9 @@ class SignGemmaBridgeEvent {
   final String? statusText;
   final String? resultText;
   final String? errorCode;
+  final String engineMode;
+  final String modelVersion;
+  final String segmentId;
   final bool isFinal;
   final double confidence;
 
@@ -117,6 +123,9 @@ class SignGemmaBridgeEvent {
       text: resultText ?? '',
       isFinal: isFinal,
       confidence: confidence,
+      engineMode: engineMode,
+      modelVersion: modelVersion,
+      segmentId: segmentId,
     );
   }
 
@@ -138,6 +147,9 @@ class SignGemmaBridgeEvent {
       statusText: json['status_text'] as String?,
       resultText: resultText,
       errorCode: json['error_code'] as String?,
+      engineMode: json['engine_mode'] as String? ?? '',
+      modelVersion: json['model_version'] as String? ?? '',
+      segmentId: json['segment_id'] as String? ?? '',
       isFinal: json['is_final'] as bool? ?? eventType != 'status',
       confidence: (json['confidence'] as num?)?.toDouble() ?? 0,
     );

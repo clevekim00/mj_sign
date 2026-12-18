@@ -72,3 +72,38 @@ body {
 .status-pulse {
   animation: pulse 2s infinite ease-in-out;
 }
+
+.ksl-modes, .ksl-practice > div, .ksl-camera > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ksl-modes, .ksl-practice, .ksl-camera > div { padding: 1rem; }
+.ksl-practice { display: grid; gap: 0.85rem; }
+.ksl-practice p { line-height: 1.6; color: #cbd5e1; }
+.ksl-camera { position: relative; overflow: hidden; }
+.ksl-camera video { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
+.ksl-camera canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+}
+:is(.ksl-modes, .ksl-camera, .ksl-practice) :is(button, input) {
+  font: inherit;
+  border: 1px solid #475569;
+  border-radius: 0.75rem;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 0.7rem 1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ksl-modes button[aria-pressed="true"], .ksl-camera button, .ksl-practice button:enabled {
+  cursor: pointer;
+  background: #1d4ed8;
+}
+.ksl-practice button:disabled { opacity: 0.55; }

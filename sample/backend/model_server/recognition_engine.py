@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import importlib
 import os
-import random
+import math
 from pathlib import Path
 from typing import Any, Protocol
+from threading import Lock
 
 
 class RecognitionEngine(Protocol):
@@ -24,11 +25,11 @@ class MockRecognitionEngine:
 
     @property
     def metadata(self) -> dict[str, Any]:
-        return {"engine": "mock", "checkpoint": None}
+        return {"engine": "mock", "checkpoint": None, "model_version": "mock-v1"}
 
     def recognize(self, chunk: Any, profile: Any) -> tuple[str, float]:
         sentences = profile.mock_sentences or ("No mock sentence configured.",)
-        return random.choice(sentences), round(random.uniform(0.85, 0.99), 2)
+        return sentences[0], 0.0
 
 
 class PluggableCheckpointRecognitionEngine:
@@ -43,6 +44,7 @@ class PluggableCheckpointRecognitionEngine:
         self.factory_path = factory_path
         self._delegate: Any | None = None
         self._error: str | None = None
+        self._lock = Lock()
         self._load()
 
     def _load(self) -> None:
@@ -55,7 +57,10 @@ class PluggableCheckpointRecognitionEngine:
         try:
             module_name, function_name = self.factory_path.split(":", 1)
             factory = getattr(importlib.import_module(module_name), function_name)
-            self._delegate = factory(str(self.checkpoint_path))
+            delegate = factory(str(self.checkpoint_path))
+            if not callable(getattr(delegate, "recognize", None)):
+                raise TypeError("factory must provide recognize(chunk, profile)")
+            self._delegate = delegate
         except Exception as error:  # pragma: no cover - provider-specific
             self._error = f"failed to load recognition engine: {error}"
 
@@ -67,6 +72,7 @@ class PluggableCheckpointRecognitionEngine:
     def metadata(self) -> dict[str, Any]:
         return {
             "engine": "checkpoint",
+            "model_version": getattr(self._delegate, "model_version", None),
             "checkpoint": str(self.checkpoint_path) if self.checkpoint_path else None,
             "factory": self.factory_path,
             "error": self._error,
@@ -75,10 +81,18 @@ class PluggableCheckpointRecognitionEngine:
     def recognize(self, chunk: Any, profile: Any) -> tuple[str, float]:
         if self._delegate is None:
             raise RuntimeError(self._error or "recognition engine is not ready")
-        result = self._delegate.recognize(chunk=chunk, profile=profile)
+        # Keep serialization in the worker even if the HTTP request is cancelled.
+        with self._lock:
+            result = self._delegate.recognize(chunk=chunk, profile=profile)
         if not isinstance(result, tuple) or len(result) != 2:
             raise RuntimeError("recognition engine must return (text, confidence)")
-        return str(result[0]), float(result[1])
+        text, score = result
+        if not isinstance(text, str) or not text.strip():
+            raise RuntimeError("recognition engine returned empty text")
+        confidence = float(score)
+        if not math.isfinite(confidence) or not 0 <= confidence <= 1:
+            raise RuntimeError("recognition engine returned invalid confidence")
+        return text, confidence
 
 
 def build_recognition_engine(real_mode: bool) -> RecognitionEngine:

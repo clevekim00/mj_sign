@@ -22,13 +22,13 @@
 | `lib/slr_input_kit.dart` | slr input kit 기능과 관련 타입을 구현한다. | — | `aeb5681aed4c` |
 | `lib/slr_input_kit_bindings_generated.dart` | ignore_for_file: always_specify_types | `SlrInputKitBindings` | `1c8693802b24` |
 | `lib/slr_input_kit_web.dart` | slr input kit web 기능과 관련 타입을 구현한다. | `SlrInputKitWeb` | `e6519947fac1` |
-| `lib/src/generated/schema/landmark.pb.dart` | This is a generated file - do not edit. | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult`, `$core` | `f2995afb3d59` |
+| `lib/src/generated/schema/landmark.pb.dart` | This is a generated file - do not edit. | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult`, `$core` | `12adc9f9011f` |
 | `lib/src/generated/schema/landmark.pbenum.dart` | This is a generated file - do not edit. | — | `a198b78bc2f0` |
-| `lib/src/generated/schema/landmark.pbjson.dart` | This is a generated file - do not edit. | `Point3D$json`, `LandmarkFrame$json`, `ClientStreamChunk$json`, `TranslationResult$json` | `97992f0672f0` |
+| `lib/src/generated/schema/landmark.pbjson.dart` | This is a generated file - do not edit. | `Point3D$json`, `LandmarkFrame$json`, `ClientStreamChunk$json`, `TranslationResult$json` | `042138b6edeb` |
 | `lib/src/landmark_frame_source.dart` | typedef LandmarkFrameBatchExtractor = | `class`, `CameraLandmarkFrameSource`, `StreamLandmarkFrameSource` | `169b8f49928d` |
 | `lib/src/mediapipe_landmark_frame_source.dart` | typedef MediaPipeLandmarkExtractor = | `MediaPipeLandmarkExtractionConfig`, `MediaPipeLandmarkExtraction`, `MediaPipeLandmarkFrameSource` | `b0eea29d747f` |
 | `lib/src/sign_bridge_status_client.dart` | sign bridge status client 외부 서비스 호출을 담당한다. | `SignBridgeStatusSnapshot`, `SignBridgeStatusHttpClient`, `SignBridgeStatusException` | `db0e59a5e660` |
-| `lib/src/sign_gemma_client.dart` | typedef TranslationHandler = void Function(TranslationResult result); | `SignGemmaConnectionState`, `SignLanguageContext`, `SignGemmaBridgeEvent`, `SignGemmaClient` | `98304590d205` |
+| `lib/src/sign_gemma_client.dart` | typedef TranslationHandler = void Function(TranslationResult result); | `SignGemmaConnectionState`, `SignLanguageContext`, `SignGemmaBridgeEvent`, `SignGemmaClient` | `116f5c6b4c31` |
 | `lib/src/sign_model_profile_client.dart` | sign model profile client 외부 서비스 호출을 담당한다. | `SignModelProfile`, `SignModelProfileCatalog`, `SignModelProfileHttpClient`, `SignModelProfileException` | `02aa782310cf` |
 | `lib/src/sign_output_widget.dart` | sign output widget 기능과 관련 타입을 구현한다. | `SignOutputWidget`, `_SignOutputWidgetState`, `_PlaybackStatusPill`, `_PlaybackControls`, `_SynthesisLandmarkPainter` | `99fa1b43e589` |
 | `lib/src/sign_recognition_engine.dart` | Shared recognition lifecycle and local/backend runtime adapters. | `SignRecognitionMode`, `SignRecognitionEngineState`, `SignRecognitionEvent`, `class`, `EmbeddedRecognitionRequest`, `EmbeddedSignRecognitionEngine`, `BackendSignRecognitionEngine` | `5dc356695ae3` |

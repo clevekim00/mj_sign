@@ -44,4 +44,7 @@ message TranslationResult {
   string text = 2;         // The translated text up to this point
   bool is_final = 3;       // True if this is a complete sentence/segment (e.g. VAD triggered)
   float confidence = 4;
+  string engine_mode = 5; // mock, real, or empty for legacy providers
+  string model_version = 6;
+  string segment_id = 7;
 }

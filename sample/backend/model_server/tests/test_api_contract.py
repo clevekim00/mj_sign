@@ -3,6 +3,7 @@ import base64
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi import HTTPException
 
@@ -10,10 +11,40 @@ MODEL_SERVER_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MODEL_SERVER_ROOT))
 
 import main  # noqa: E402
+from recognition_engine import PluggableCheckpointRecognitionEngine  # noqa: E402
 from schema import landmark_pb2  # noqa: E402
 
 
+class TestCheckpoint:
+    model_version = "test-ksl-v1"
+
+    def __init__(self, path):
+        self.score = 0.9
+
+    def recognize(self, chunk, profile):
+        return profile.sign_language + str(len(chunk.frames)), self.score
+
+
 class ApiContractTest(unittest.TestCase):
+    def test_checkpoint_metadata_and_invalid_scores(self):
+        engine = PluggableCheckpointRecognitionEngine(__file__, __name__ + ":TestCheckpoint")
+        self.assertTrue(engine.ready)
+        chunk = landmark_pb2.ClientStreamChunk(session_id="ksl", segment_id="part-1")
+        chunk.frames.add(timestamp_ms=100)
+        request = main.InferenceRequest(
+            session_id="ksl",
+            protobuf_b64=base64.b64encode(chunk.SerializeToString()).decode("ascii"),
+        )
+        with patch.object(main, "recognition_engine", engine), patch.object(main, "USE_REAL_MODEL", True):
+            result = asyncio.run(main.recognize_sign(request))
+            self.assertEqual("ksl1", result["text"])
+            self.assertEqual("real", result["engine_mode"])
+            self.assertEqual("test-ksl-v1", result["model_version"])
+            self.assertEqual("part-1", result["segment_id"])
+            engine._delegate.score = float("nan")
+            with self.assertRaises(RuntimeError):
+                engine.recognize(chunk, main.profile_registry.get("sign-gemma-ko"))
+
     def test_real_model_flag_precedence_and_legacy_fallback(self):
         self.assertTrue(main.real_model_enabled({"SIGN_USE_REAL_MODEL": "true"}))
         self.assertTrue(main.real_model_enabled({"USE_REAL_MODEL": "true"}))
@@ -62,8 +93,30 @@ class ApiContractTest(unittest.TestCase):
 
         self.assertEqual("session-ok", response["session_id"])
         self.assertEqual("signbridge-model-v1", response["protocol_version"])
-        self.assertGreaterEqual(response["confidence"], 0.0)
-        self.assertLessEqual(response["confidence"], 1.0)
+        self.assertEqual(0.0, response["confidence"])
+        self.assertEqual("mock", response["engine_mode"])
+        self.assertEqual("mock-v1", response["model_version"])
+        self.assertEqual("ksl", response["sign_language"])
+
+    def test_profile_selection_and_segment(self):
+        chunk = landmark_pb2.ClientStreamChunk(session_id="one", segment_id="first")
+        chunk.frames.add(timestamp_ms=1)
+        request = main.InferenceRequest(
+            session_id="one",
+            protobuf_b64=base64.b64encode(chunk.SerializeToString()).decode("ascii"),
+            sign_language="asl",
+        )
+        result = asyncio.run(main.recognize_sign(request))
+        self.assertEqual("sign-gemma", result["model_profile"])
+        self.assertEqual("first", result["segment_id"])
+        request.model_profile = "sign-gemma-ko"
+        with self.assertRaises(HTTPException) as error:
+            asyncio.run(main.recognize_sign(request))
+        self.assertEqual(400, error.exception.status_code)
+        request.model_profile = "missing"
+        with self.assertRaises(HTTPException) as error:
+            asyncio.run(main.recognize_sign(request))
+        self.assertEqual(400, error.exception.status_code)
 
 
 if __name__ == "__main__":

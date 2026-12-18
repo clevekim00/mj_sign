@@ -4,6 +4,8 @@ import { Camera, Settings, MessageSquare, Activity, ShieldCheck } from 'lucide-r
 import { SignBridgeClient, SignMLService } from './services/signService';
 import { SignSynthesisPreview } from './components/SignSynthesisPreview';
 import { SignSynthesisHttpClient, type SignSynthesisResult } from './services/signSynthesisService';
+import { KslPractice } from './components/KslPractice';
+import type { HandFrame } from './services/ksl';
 import './index.css';
 
 const SESSION_ID = `web-${Math.random().toString(36).substr(2, 9)}`;
@@ -19,6 +21,11 @@ const App: React.FC = () => {
   const [synthesisError, setSynthesisError] = useState('');
   const [isSynthesizing, setIsSynthesizing] = useState(false);
 
+  const [local, setLocal] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
+  const frames = useRef<HandFrame[] | null>(null);
+  const generation = useRef(0);
+  const lastFrame = useRef(-Infinity);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mlService = useRef(new SignMLService());
@@ -29,8 +36,12 @@ const App: React.FC = () => {
   const cameraStreamRef = useRef<MediaStream | null>(null);
 
   const stopCamera = () => {
+    generation.current++;
     isLiveRef.current = false;
     setIsLive(false);
+    setCameraReady(false);
+    bridgeClient.current.disconnect();
+    setBridgeStatus('idle');
     if (animationFrameRef.current !== null) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
@@ -42,13 +53,23 @@ const App: React.FC = () => {
   useEffect(() => {
     const client = bridgeClient.current;
     bridgeClient.current.onResult((data) => {
-      if (data.is_final) {
-        setTranslatedText(data.text);
+      if (!isLiveRef.current) return;
+      if (data.event_type === 'error') {
+        setTranslatedText(data.status_text || data.text || '서버 인식에 실패했습니다.');
+        return;
+      }
+      if (data.is_final && data.text) {
+        if (data.engine_mode === 'mock') {
+          setTranslatedText('모의 응답 · ' + data.text);
+          return;
+        }
+        setTranslatedText(data.engine_mode === 'real' ? data.text : '모델 미확인 · ' + data.text);
         setKeywords(prev => [...prev.slice(-4), data.text.split(' ').pop() || '']);
       }
     });
 
     return () => {
+      generation.current++;
       isLiveRef.current = false;
       if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -59,10 +80,11 @@ const App: React.FC = () => {
   }, []);
 
   const startCamera = async () => {
+    const run = ++generation.current;
     try {
       setIsLive(true);
       isLiveRef.current = true;
-      setBridgeStatus('connecting');
+      if (!local) setBridgeStatus('connecting');
 
       // 1. Request Camera Permission Immediately (UX First)
       const stream = await navigator.mediaDevices.getUserMedia({ 
@@ -72,6 +94,10 @@ const App: React.FC = () => {
           facingMode: "user"
         } 
       });
+      if (run !== generation.current) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
       cameraStreamRef.current = stream;
       
       if (videoRef.current) {
@@ -84,11 +110,13 @@ const App: React.FC = () => {
       // 2. Load ML & Connect Bridge in Parallel
       setTranslatedText('인식 엔진 로딩 중...');
       await mlService.current.init();
+      if (run !== generation.current) return;
+      setCameraReady(true);
       
       bridgeClient.current.onError(() => setBridgeStatus('error'));
       bridgeClient.current.onOpen(() => setBridgeStatus('connected'));
       bridgeClient.current.onClose(() => setBridgeStatus('idle'));
-      bridgeClient.current.connect();
+      if (!local) bridgeClient.current.connect();
       setTranslatedText('인식 준비 완료. 수어를 시작하세요.');
 
       // Start processing loop
@@ -96,8 +124,8 @@ const App: React.FC = () => {
       
     } catch (err: any) {
       console.error("Camera Error:", err);
-      setIsLive(false);
-      isLiveRef.current = false;
+      if (run !== generation.current) return;
+      stopCamera();
       setBridgeStatus('error');
       
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
@@ -111,25 +139,28 @@ const App: React.FC = () => {
   const processFrame = () => {
     if (!videoRef.current || !canvasRef.current || !isLiveRef.current) return;
 
-    const result = mlService.current.detect(videoRef.current, performance.now());
+    const now = performance.now();
+    if (videoRef.current.readyState < 2 || now - lastFrame.current < 80) {
+      animationFrameRef.current = requestAnimationFrame(processFrame);
+      return;
+    }
+    lastFrame.current = now;
+    const result = mlService.current.detect(videoRef.current, now);
     
-    // Draw landmarks and send to bridge
-    if (result && (result.landmarks.length > 0)) {
-      drawLandmarks(result.landmarks);
+    drawLandmarks(result?.landmarks ?? []);
+    if (result && result.landmarks.length > 0) {
       
-      // Send every 10th frame or specific logic
-      // In a real V2 bridge, we might send every frame and let the bridge buffer
-      const frame: { left: any[]; right: any[]; timestampMs: number } = {
-        left: [],
-        right: [],
-        timestampMs: Date.now(),
-      };
+      const frame: HandFrame = { left: [], right: [] };
       result.landmarks.forEach((hand: any[], index: number) => {
         const handedness = result.handednesses?.[index]?.[0]?.categoryName?.toLowerCase();
         if (handedness === 'left') frame.left = hand;
         else frame.right = hand;
       });
-      bridgeClient.current.sendLandmarks(SESSION_ID, [frame]);
+      if (local) {
+        if (frames.current && frames.current.length < 32) frames.current.push(frame);
+      } else {
+        bridgeClient.current.sendLandmarks(SESSION_ID, [frame]);
+      }
     }
 
     animationFrameRef.current = requestAnimationFrame(processFrame);
@@ -227,9 +258,9 @@ const App: React.FC = () => {
             className={`flex items-center gap-2 px-4 py-2 glass-panel rounded-full text-[11px] font-bold border ${bridgeStatus === 'connected' ? 'border-green-500/20' : 'border-red-500/20'}`}
           >
             <div className={`w-1.5 h-1.5 rounded-full ${bridgeStatus === 'connected' ? 'bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.5)]' : 'bg-red-400'}`} />
-            <span className="text-text-muted">BRIDGE</span>
+            <span className="text-text-muted">{local ? 'KSL' : 'BRIDGE'}</span>
             <span className={bridgeStatus === 'connected' ? "text-green-400" : "text-red-400"}>
-              {bridgeStatus.toUpperCase()}
+              {local ? '기기 내 인식' : bridgeStatus.toUpperCase()}
             </span>
           </motion.div>
           <button aria-label="설정 열기" className="p-2.5 glass-panel rounded-xl hover:bg-white/10 transition-all active:scale-95">
@@ -246,7 +277,17 @@ const App: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           className="lg:col-span-8 flex flex-col gap-4"
         >
-          <div className="relative aspect-video glass-panel overflow-hidden group bg-slate-900/50">
+          <div className="ksl-modes">
+            {[false, true].map(personal =>
+              <button key={String(personal)} disabled={isLive} aria-pressed={local === personal}
+                className={`rounded-xl px-4 py-2 ${local === personal ? 'bg-blue-600' : 'bg-slate-800'}`}
+                onClick={() => {
+                  setLocal(personal);
+                  setKeywords([]);
+                  setTranslatedText('카메라를 시작해 주세요.');
+                }}>{personal ? '내 한국수어 단어장' : '서버 인식'}</button>)}
+          </div>
+          <div className="ksl-camera relative aspect-video glass-panel overflow-hidden group bg-slate-900/50">
             {!isLive ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
                 <Camera size={64} className="text-text-muted opacity-20" />
@@ -256,7 +297,7 @@ const App: React.FC = () => {
                 >
                   카메라 시작 (Real-time)
                 </button>
-                <p className="text-sm text-text-muted">브릿지 서버 연동 및 MediaPipe 가동</p>
+                <p className="text-sm text-text-muted">{local ? '카메라 영상과 손 좌표는 기기에서 처리합니다.' : '손 좌표를 SignBridge에 전송합니다.'}</p>
               </div>
             ) : (
               <>
@@ -264,7 +305,7 @@ const App: React.FC = () => {
                 <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" width={1280} height={720} />
                 <div className="absolute top-4 left-4 flex gap-2">
                   <span className="px-3 py-1 bg-red-500/80 backdrop-blur rounded-full text-[10px] font-bold uppercase status-pulse">Live</span>
-                  <span className="px-3 py-1 bg-black/40 backdrop-blur rounded-full text-[10px] font-medium text-white/80">60 FPS</span>
+                  <span className="px-3 py-1 bg-black/40 backdrop-blur rounded-full text-[10px] font-medium text-white/80">{local ? '기기 내 처리' : '서버 전송'}</span>
                   <button
                     onClick={stopCamera}
                     className="px-3 py-1 bg-black/60 backdrop-blur rounded-full text-[10px] font-bold text-white"
@@ -276,6 +317,7 @@ const App: React.FC = () => {
             )}
           </div>
           
+          {local && <KslPractice frames={frames} live={cameraReady} display={setTranslatedText} />}
           {/* Subtitle Display */}
           <div role="status" aria-live="polite" aria-atomic="true" className="glass-panel p-6 flex items-center gap-6 min-h-[120px] relative overflow-hidden">
              <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500" />
@@ -336,10 +378,10 @@ const App: React.FC = () => {
               <div className="p-5 bg-white/5 border border-white/5 rounded-2xl">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse" />
-                  <span className="text-xs font-bold text-purple-400">Gemma 2 Agent</span>
+                  <span className="text-xs font-bold text-purple-400">인식 방식</span>
                 </div>
                 <p className="text-sm leading-relaxed text-text-muted font-medium">
-                  수어의 비수어적 요소(NMS)와 문맥을 분석하여 가장 자연스러운 한국어 구어체로 실시간 변환하고 있습니다.
+                  {local ? '등록한 손 모양과 움직임을 비교합니다. 표정과 몸의 자세는 반영하지 않습니다. 모드를 바꾸면 예시가 지워집니다.' : '서버 기본 설정은 모의 응답입니다. 실제 인식에는 별도 모델이 필요합니다.'}
                 </p>
               </div>
             </div>

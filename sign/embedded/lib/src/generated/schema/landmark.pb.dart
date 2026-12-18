@@ -322,12 +322,18 @@ class TranslationResult extends $pb.GeneratedMessage {
     $core.String? text,
     $core.bool? isFinal,
     $core.double? confidence,
+    $core.String? engineMode,
+    $core.String? modelVersion,
+    $core.String? segmentId,
   }) {
     final result = create();
     if (sessionId != null) result.sessionId = sessionId;
     if (text != null) result.text = text;
     if (isFinal != null) result.isFinal = isFinal;
     if (confidence != null) result.confidence = confidence;
+    if (engineMode != null) result.engineMode = engineMode;
+    if (modelVersion != null) result.modelVersion = modelVersion;
+    if (segmentId != null) result.segmentId = segmentId;
     return result;
   }
 
@@ -348,6 +354,9 @@ class TranslationResult extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'text')
     ..aOB(3, _omitFieldNames ? '' : 'isFinal')
     ..aD(4, _omitFieldNames ? '' : 'confidence', fieldType: $pb.PbFieldType.OF)
+    ..aOS(5, _omitFieldNames ? '' : 'engineMode')
+    ..aOS(6, _omitFieldNames ? '' : 'modelVersion')
+    ..aOS(7, _omitFieldNames ? '' : 'segmentId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -404,6 +413,33 @@ class TranslationResult extends $pb.GeneratedMessage {
   $core.bool hasConfidence() => $_has(3);
   @$pb.TagNumber(4)
   void clearConfidence() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get engineMode => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set engineMode($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEngineMode() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEngineMode() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get modelVersion => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set modelVersion($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasModelVersion() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearModelVersion() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get segmentId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set segmentId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSegmentId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSegmentId() => $_clearField(7);
 }
 
 const $core.bool _omitFieldNames =

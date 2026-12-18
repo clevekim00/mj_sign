@@ -1101,6 +1101,9 @@ export const mj = $root.mj = (() => {
              * @property {string|null} [text] TranslationResult text
              * @property {boolean|null} [isFinal] TranslationResult isFinal
              * @property {number|null} [confidence] TranslationResult confidence
+             * @property {string|null} [engineMode] TranslationResult engineMode
+             * @property {string|null} [modelVersion] TranslationResult modelVersion
+             * @property {string|null} [segmentId] TranslationResult segmentId
              */
 
             /**
@@ -1151,6 +1154,30 @@ export const mj = $root.mj = (() => {
             TranslationResult.prototype.confidence = 0;
 
             /**
+             * TranslationResult engineMode.
+             * @member {string} engineMode
+             * @memberof mj.sign.TranslationResult
+             * @instance
+             */
+            TranslationResult.prototype.engineMode = "";
+
+            /**
+             * TranslationResult modelVersion.
+             * @member {string} modelVersion
+             * @memberof mj.sign.TranslationResult
+             * @instance
+             */
+            TranslationResult.prototype.modelVersion = "";
+
+            /**
+             * TranslationResult segmentId.
+             * @member {string} segmentId
+             * @memberof mj.sign.TranslationResult
+             * @instance
+             */
+            TranslationResult.prototype.segmentId = "";
+
+            /**
              * Creates a new TranslationResult instance using the specified properties.
              * @function create
              * @memberof mj.sign.TranslationResult
@@ -1182,6 +1209,12 @@ export const mj = $root.mj = (() => {
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.isFinal);
                 if (message.confidence != null && Object.hasOwnProperty.call(message, "confidence"))
                     writer.uint32(/* id 4, wireType 5 =*/37).float(message.confidence);
+                if (message.engineMode != null && Object.hasOwnProperty.call(message, "engineMode"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.engineMode);
+                if (message.modelVersion != null && Object.hasOwnProperty.call(message, "modelVersion"))
+                    writer.uint32(/* id 6, wireType 2 =*/50).string(message.modelVersion);
+                if (message.segmentId != null && Object.hasOwnProperty.call(message, "segmentId"))
+                    writer.uint32(/* id 7, wireType 2 =*/58).string(message.segmentId);
                 return writer;
             };
 
@@ -1234,6 +1267,18 @@ export const mj = $root.mj = (() => {
                             message.confidence = reader.float();
                             break;
                         }
+                    case 5: {
+                            message.engineMode = reader.string();
+                            break;
+                        }
+                    case 6: {
+                            message.modelVersion = reader.string();
+                            break;
+                        }
+                    case 7: {
+                            message.segmentId = reader.string();
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7);
                         break;
@@ -1281,6 +1326,15 @@ export const mj = $root.mj = (() => {
                 if (message.confidence != null && message.hasOwnProperty("confidence"))
                     if (typeof message.confidence !== "number")
                         return "confidence: number expected";
+                if (message.engineMode != null && message.hasOwnProperty("engineMode"))
+                    if (!$util.isString(message.engineMode))
+                        return "engineMode: string expected";
+                if (message.modelVersion != null && message.hasOwnProperty("modelVersion"))
+                    if (!$util.isString(message.modelVersion))
+                        return "modelVersion: string expected";
+                if (message.segmentId != null && message.hasOwnProperty("segmentId"))
+                    if (!$util.isString(message.segmentId))
+                        return "segmentId: string expected";
                 return null;
             };
 
@@ -1304,6 +1358,12 @@ export const mj = $root.mj = (() => {
                     message.isFinal = Boolean(object.isFinal);
                 if (object.confidence != null)
                     message.confidence = Number(object.confidence);
+                if (object.engineMode != null)
+                    message.engineMode = String(object.engineMode);
+                if (object.modelVersion != null)
+                    message.modelVersion = String(object.modelVersion);
+                if (object.segmentId != null)
+                    message.segmentId = String(object.segmentId);
                 return message;
             };
 
@@ -1325,6 +1385,9 @@ export const mj = $root.mj = (() => {
                     object.text = "";
                     object.isFinal = false;
                     object.confidence = 0;
+                    object.engineMode = "";
+                    object.modelVersion = "";
+                    object.segmentId = "";
                 }
                 if (message.sessionId != null && message.hasOwnProperty("sessionId"))
                     object.sessionId = message.sessionId;
@@ -1334,6 +1397,12 @@ export const mj = $root.mj = (() => {
                     object.isFinal = message.isFinal;
                 if (message.confidence != null && message.hasOwnProperty("confidence"))
                     object.confidence = options.json && !isFinite(message.confidence) ? String(message.confidence) : message.confidence;
+                if (message.engineMode != null && message.hasOwnProperty("engineMode"))
+                    object.engineMode = message.engineMode;
+                if (message.modelVersion != null && message.hasOwnProperty("modelVersion"))
+                    object.modelVersion = message.modelVersion;
+                if (message.segmentId != null && message.hasOwnProperty("segmentId"))
+                    object.segmentId = message.segmentId;
                 return object;
             };
 

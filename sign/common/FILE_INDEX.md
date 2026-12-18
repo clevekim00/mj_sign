@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `eval/fixtures/signbridge_eval_fixtures.json` | 빌드 또는 런타임 구성을 선언한다. | — | `060c3bd3acf0` |
 | `README.md` | Common contracts | — | `609692a13430` |
-| `schema/landmark.proto` | option java_package = "com.mj.sign.protos"; | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `f3466abb9df5` |
+| `schema/landmark.proto` | option java_package = "com.mj.sign.protos"; | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `5386a6c340b0` |
 
 ## 분석 규칙
 

@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.HashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Consumer;
@@ -31,7 +31,9 @@ public class AsyncInferenceService {
     private final boolean refinementEnabled;
     private final float minConfidenceForRefinement;
     private final int pendingPerSessionCapacity;
-    private final ConcurrentHashMap<String, SessionDispatchState> sessionStates = new ConcurrentHashMap<>();
+    // The map lock covers only state transitions. Model calls and callbacks run outside it.
+    private final HashMap<String, SessionDispatchState> sessionStates = new HashMap<>();
+    private int pendingCount;
     private static final Set<String> SYSTEM_MESSAGE_PREFIXES = new HashSet<>(Arrays.asList(
             "buffering ",
             "processing ",
@@ -118,8 +120,9 @@ public class AsyncInferenceService {
             Consumer<TranslationResult> onComplete
     ) {
         PendingInference pending = new PendingInference(chunk, context, onComplete);
-        SessionDispatchState state = sessionStates.computeIfAbsent(sessionId, ignored -> new SessionDispatchState());
-        synchronized (state) {
+        SessionDispatchState state;
+        synchronized (sessionStates) {
+            state = sessionStates.computeIfAbsent(sessionId, ignored -> new SessionDispatchState());
             if (state.running) {
                 if (state.pending.size() >= pendingPerSessionCapacity) {
                     metricsService.incrementDispatchRejected();
@@ -127,7 +130,7 @@ public class AsyncInferenceService {
                 }
                 state.pending.add(pending);
                 metricsService.incrementDispatchQueued();
-                metricsService.updatePendingInferences(totalPendingInferences());
+                metricsService.updatePendingInferences(++pendingCount);
                 return InferenceDispatchOutcome.QUEUED;
             }
             state.running = true;
@@ -153,13 +156,16 @@ public class AsyncInferenceService {
             metricsService.recordInferenceLatency(
                     java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAtNanos)
             );
-            pending.onComplete().accept(TranslationResult.newBuilder()
-                    .setSessionId(sessionId)
-                    .setText("Async inference failed: executor rejected the task")
-                    .setIsFinal(true)
-                    .setConfidence(0.0f)
-                    .build());
-            startNextOrRelease(sessionId, state);
+            try {
+                pending.onComplete().accept(TranslationResult.newBuilder()
+                        .setSessionId(sessionId)
+                        .setText("Async inference failed: executor rejected the task")
+                        .setIsFinal(true)
+                        .setConfidence(0.0f)
+                        .build());
+            } finally {
+                startNextOrRelease(sessionId, state);
+            }
             return;
         }
         inferenceFuture
@@ -177,38 +183,32 @@ public class AsyncInferenceService {
                                     System.nanoTime() - startedAtNanos
                             )
                     );
-                    if (result != null) {
-                        metricsService.incrementInferenceCompleted();
-                        pending.onComplete().accept(result);
+                    try {
+                        if (result != null) {
+                            metricsService.incrementInferenceCompleted();
+                            pending.onComplete().accept(result);
+                        }
+                    } finally {
+                        startNextOrRelease(sessionId, state);
                     }
-                    startNextOrRelease(sessionId, state);
                 });
     }
 
     private void startNextOrRelease(String sessionId, SessionDispatchState state) {
         PendingInference next;
-        synchronized (state) {
+        synchronized (sessionStates) {
             next = state.pending.poll();
             if (next == null) {
                 state.running = false;
                 sessionStates.remove(sessionId, state);
+            } else {
+                metricsService.updatePendingInferences(--pendingCount);
             }
         }
-        metricsService.updatePendingInferences(totalPendingInferences());
         if (next != null) {
             metricsService.incrementDispatchAccepted();
             startInference(sessionId, state, next);
         }
-    }
-
-    private int totalPendingInferences() {
-        int total = 0;
-        for (SessionDispatchState state : sessionStates.values()) {
-            synchronized (state) {
-                total += state.pending.size();
-            }
-        }
-        return total;
     }
 
     /**
@@ -239,7 +239,7 @@ public class AsyncInferenceService {
     }
 
     private boolean shouldRefine(TranslationResult rawResult) {
-        if (!refinementEnabled || !rawResult.getIsFinal()) {
+        if (!refinementEnabled || !rawResult.getIsFinal() || "mock".equals(rawResult.getEngineMode())) {
             return false;
         }
         if (rawResult.getText() == null || rawResult.getText().isBlank()) {

@@ -56,14 +56,15 @@ public class SessionBufferService {
         );
         
         synchronized (state) {
+            state.envelope = incomingChunk.toBuilder().clearFrames().build();
             int addedFrames = incomingChunk.getFramesCount();
             state.frames.addAll(incomingChunk.getFramesList());
             state.lastUpdatedAtMillis = now;
             state.scheduleToken++;
             totalBufferedFrames.addAndGet(addedFrames);
 
-            if (state.frames.size() >= maxBufferedFrames) {
-                ClientStreamChunk chunk = buildChunk(sessionId, state.frames);
+            if (state.frames.size() >= maxBufferedFrames && incomingChunk.getSegmentId().isEmpty()) {
+                ClientStreamChunk chunk = state.chunk();
                 int bufferedFrameCount = state.frames.size();
                 
                 int keepFrom = Math.max(0, state.frames.size() - minFramesForInference);
@@ -77,7 +78,7 @@ public class SessionBufferService {
             }
 
             if (state.frames.size() >= minFramesForInference) {
-                ClientStreamChunk chunk = buildChunk(sessionId, state.frames);
+                ClientStreamChunk chunk = state.chunk();
                 int bufferedFrameCount = state.frames.size();
                 sessionBuffers.remove(sessionId);
                 totalBufferedFrames.addAndGet(-bufferedFrameCount);
@@ -88,7 +89,7 @@ public class SessionBufferService {
             updateMetrics();
             return new BufferedChunkResult(
                     false,
-                    buildChunk(sessionId, state.frames),
+                    state.chunk(),
                     state.frames.size(),
                     state.scheduleToken,
                     false
@@ -112,7 +113,7 @@ public class SessionBufferService {
                 return Optional.empty();
             }
 
-            ClientStreamChunk chunk = buildChunk(sessionId, state.frames);
+            ClientStreamChunk chunk = state.chunk();
             int bufferedFrameCount = state.frames.size();
             sessionBuffers.remove(sessionId);
             totalBufferedFrames.addAndGet(-bufferedFrameCount);
@@ -123,7 +124,19 @@ public class SessionBufferService {
         }
     }
 
+    public boolean acceptsSegment(String sessionId, String segmentId) {
+        BufferState state = sessionBuffers.get(sessionId);
+        if (state == null) return true;
+        synchronized (state) {
+            return state.frames.isEmpty() || state.envelope.getSegmentId().equals(segmentId);
+        }
+    }
+
     public Optional<BufferedChunkResult> flushNow(String sessionId) {
+        return flushNow(sessionId, null);
+    }
+
+    public Optional<BufferedChunkResult> flushNow(String sessionId, ClientStreamChunk endMarker) {
         BufferState state = sessionBuffers.get(sessionId);
         if (state == null) {
             return Optional.empty();
@@ -132,7 +145,10 @@ public class SessionBufferService {
             if (state.frames.isEmpty()) {
                 return Optional.empty();
             }
-            ClientStreamChunk chunk = buildChunk(sessionId, state.frames);
+            if (endMarker != null) {
+                state.envelope = endMarker.toBuilder().clearFrames().build();
+            }
+            ClientStreamChunk chunk = state.chunk();
             int bufferedFrameCount = state.frames.size();
             sessionBuffers.remove(sessionId, state);
             totalBufferedFrames.addAndGet(-bufferedFrameCount);
@@ -146,6 +162,11 @@ public class SessionBufferService {
     public int restore(ClientStreamChunk chunk) {
         BufferState state = sessionBuffers.computeIfAbsent(chunk.getSessionId(), ignored -> new BufferState());
         synchronized (state) {
+            if (state.frames.isEmpty()) {
+                state.envelope = chunk.toBuilder().clearFrames().build();
+            } else if (!state.envelope.getSegmentId().equals(chunk.getSegmentId())) {
+                return chunk.getFramesCount();
+            }
             state.frames.addAll(0, chunk.getFramesList());
             int droppedFrames = Math.max(0, state.frames.size() - maxBufferedFrames);
             if (droppedFrames > 0) {
@@ -182,14 +203,13 @@ public class SessionBufferService {
         metricsService.updateBufferState(sessionBuffers.size(), totalBufferedFrames.get());
     }
 
-    private ClientStreamChunk buildChunk(String sessionId, List<LandmarkFrame> frames) {
-        return ClientStreamChunk.newBuilder()
-                .setSessionId(sessionId)
-                .addAllFrames(frames)
-                .build();
-    }
-
     private static final class BufferState {
+        private ClientStreamChunk envelope = ClientStreamChunk.getDefaultInstance();
+
+        private ClientStreamChunk chunk() {
+            return envelope.toBuilder().addAllFrames(frames).build();
+        }
+
         private List<LandmarkFrame> frames = new ArrayList<>();
         private long lastUpdatedAtMillis;
         private long scheduleToken;
