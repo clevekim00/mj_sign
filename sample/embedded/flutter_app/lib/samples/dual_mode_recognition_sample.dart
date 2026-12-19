@@ -62,6 +62,7 @@ class _DualModeRecognitionSampleState extends State<DualModeRecognitionSample> {
     return TranslationResult(
       sessionId: request.sessionId,
       text: pointCount > 0 ? '안녕하세요 (내장 데모)' : '',
+      engineMode: 'mock',
       isFinal: true,
       confidence: pointCount > 0 ? 0.9 : 0,
     );

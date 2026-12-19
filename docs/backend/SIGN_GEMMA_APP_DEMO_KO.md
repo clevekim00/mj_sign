@@ -1,5 +1,7 @@
 # SignGemma Spring Boot + Cross-Platform App Demo
 
+[한국어](../i18n/ko/SIGN_GEMMA_APP_DEMO.md) · [English](../i18n/en/SIGN_GEMMA_APP_DEMO.md) · [日本語](../i18n/ja/SIGN_GEMMA_APP_DEMO.md) · [简体中文](../i18n/zh/SIGN_GEMMA_APP_DEMO.md) · [Français](../i18n/fr/SIGN_GEMMA_APP_DEMO.md) · [Deutsch](../i18n/de/SIGN_GEMMA_APP_DEMO.md) · [Español](../i18n/es/SIGN_GEMMA_APP_DEMO.md)
+
 이 문서는 현재 공개적으로 확인 가능한 SignGemma 상태를 기준으로 실행 가능한
 예제 구성을 설명합니다. 공식 SignGemma checkpoint와 입력 spec이 아직 확인되지
 않았기 때문에, 여기서는 `sign-gemma` profile을 SignGemma-compatible ASL
@@ -37,8 +39,8 @@ graph TD
 1. SignGemma-compatible mock 서버 실행
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-../scripts/setup_mock_venv.sh
 PORT=8001 .venv/bin/python main.py
 ```
 
@@ -167,24 +169,22 @@ curl -fsS \
 
 ## Fixture 평가
 
-모델 계약 회귀 검증을 위한 lightweight fixture runner를 추가했습니다. 서버 없이
-fixture 형식만 검증할 수도 있고, 실행 중인 SignGemma-compatible model endpoint를
-직접 호출할 수도 있습니다.
+첫 번째 명령은 예제 형식을, 두 번째 명령은 실행 중인 모의 서버의 7개 경로와 응답을 확인합니다. 성공하면 두 경우 모두 `passed=7 failed=0`이 표시됩니다. 인식 정확도는 실제 수어 영상으로 따로 평가해야 합니다.
 
 Offline validation:
 
 ```bash
-python3 scripts/run_eval_fixtures.py
+python3 scripts/run_eval_fixtures.py --fixtures docs/i18n/mock_profiles.json
 ```
 
 Mock model server 대상 실행:
 
 ```bash
-python3 scripts/run_eval_fixtures.py \
+sample/backend/model_server/.venv/bin/python scripts/run_eval_fixtures.py --fixtures docs/i18n/mock_profiles.json \
   --model-url http://127.0.0.1:8001/api/v2/recognize
 ```
 
-Fixture 데이터는 `sign/common/eval/fixtures/signbridge_eval_fixtures.json`에 있습니다.
+Fixture 데이터는 [mock_profiles.json](../i18n/mock_profiles.json)에 있습니다.
 
 ## 앱에서 확인할 수 있는 것
 

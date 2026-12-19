@@ -1,5 +1,7 @@
 # SignBridge API / SPI Reference
 
+[한국어](../i18n/ko/API_SPI_REFERENCE.md) · [English](../i18n/en/API_SPI_REFERENCE.md) · [日本語](../i18n/ja/API_SPI_REFERENCE.md) · [简体中文](../i18n/zh/API_SPI_REFERENCE.md) · [Français](../i18n/fr/API_SPI_REFERENCE.md) · [Deutsch](../i18n/de/API_SPI_REFERENCE.md) · [Español](../i18n/es/API_SPI_REFERENCE.md)
+
 이 문서는 LinguaSign 제품을 구동하는 SignBridge 플랫폼에서 외부 client, Spring bridge, inference provider, queue worker, model backend가 만나는 API/SPI 경계를 정리합니다. 목표는 언어가 늘어나도 BE 내부 SPI와 BE-model protocol이 흔들리지 않도록 하는 것입니다.
 
 ## Project Architecture
@@ -100,6 +102,7 @@ BE to client event:
   "result_text": "Nice to meet you.",
   "text": "Nice to meet you.",
   "is_final": true,
+  "engine_mode": "real",
   "confidence": 0.94
 }
 ```
@@ -108,8 +111,9 @@ Event types:
 
 | `event_type` | 의미 |
 | --- | --- |
+| `ack` | v2 청크 수신 확인과 처리량 정보 |
 | `status` | buffering, processing, idle flush, busy 등 진행 상태 |
-| `result` | inference 결과 |
+| `result` | 인식 결과. 사용자 입력 후보는 현재 세션의 실제 최종 결과만 사용 |
 | `error` | payload parse, inference, provider 오류 |
 
 ## REST API
@@ -173,11 +177,13 @@ POST /api/v2/translate
 목적:
 
 - 수어 인식 모델이 반환한 키워드 배열을 자연어 문장으로 보정합니다.
-- 현재 구현은 Spring AI/Ollama 기반 Gemma 계열 LLM을 사용합니다.
+- `{"keywords":["I","eat","rice"],"locale":"en-US","sign_language":"asl"}`를 보내면 `translatedText`로 응답합니다. 언어 필드를 생략하면 기본 한국어 설정을 따릅니다.
+- 빈 단어, 128개 초과 또는 공백으로 이은 길이가 4096자를 넘으면 HTTP 400을 반환합니다.
+- 기본 Ollama와 MJ Local LLM Hub 중 하나를 선택합니다. [설정과 로컬 모델 준비](../SIGN_INPUT_GUIDE.md)를 참고하세요. 보정 실패 시 키워드를 공백으로 이은 원문을 반환합니다.
 
 주의:
 
-- 실시간 inference flow에서는 final/high-confidence/non-system 결과에만 LLM refinement가 적용됩니다.
+- 자동 보정은 `engine_mode=real`이고 최종 결과이며 신뢰도 기준을 만족하는 일반 텍스트에 적용합니다. 기본 기준은 0.6입니다.
 - 언어별 prompt는 `InferenceContext`의 `locale`, `sign_language`를 기준으로 선택됩니다.
 
 ### Text/Speech-to-Sign Synthesis API

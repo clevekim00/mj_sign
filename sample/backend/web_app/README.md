@@ -1,16 +1,12 @@
 # LinguaSign Web App
 
-This Vite/React sample demonstrates the LinguaSign web experience on top of the
-SignBridge backend. It captures camera input, runs a MediaPipe-style landmark
-pipeline, streams protobuf frames to SignBridge, and renders the recognized text
-inside a chat-style input surface.
+[한국어](../../../docs/i18n/ko/SAMPLES.md) · [English](../../../docs/i18n/en/SAMPLES.md) · [日本語](../../../docs/i18n/ja/SAMPLES.md) · [简体中文](../../../docs/i18n/zh/SAMPLES.md) · [Français](../../../docs/i18n/fr/SAMPLES.md) · [Deutsch](../../../docs/i18n/de/SAMPLES.md) · [Español](../../../docs/i18n/es/SAMPLES.md)
 
-It also includes a phase 1 Text/Speech-to-Sign preview path:
+The default personal vocabulary mode captures hand landmarks locally. Register a Korean Sign Language word with the camera or a short video clip (8–32 tracked frames), repeat it and review the suggestion before inserting it. Examples are held in memory until the mode changes or the page reloads. The first run downloads MediaPipe assets. This mode covers isolated examples only.
 
-- `SignSynthesisHttpClient` calls `POST /api/v2/sign/synthesize` and
-  `POST /api/v2/speech/sign`.
-- `SignSynthesisPreview` replays the returned `SignPlan + landmark motion` as an
-  SVG landmark preview.
+Server mode accepts a camera or a playable local video file and sends hand coordinates over WebSocket. Seven profiles are available. Mock responses stay in the preview. A real recognition model is required for server candidates.
+
+[SignInputTools](src/components/SignInputTools.tsx) connects an existing controlled input or textarea to sign capture, browser dictation and text-to-speech. Microphone support varies by WebView. Speech services may process text or audio remotely. The separate Text-to-Sign preview sends text to the bridge only on request.
 
 ## Project Architecture
 
@@ -19,12 +15,14 @@ The shared runtime architecture and SignGemma-compatible demo flow are documente
 ## Run
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 The default local backend endpoint is `ws://127.0.0.1:8080/ws/sign`.
 The default synthesis HTTP endpoint is `http://127.0.0.1:8080`.
+
+Use Node 24 for `node --test tests/*.mjs`. Run `npm run build && npx cap copy` before opening the Android or iOS shell. For a physical device, set `VITE_SIGN_BRIDGE_HOST` to a reachable host and port and configure WSS and the allowed origin. See the [integration guide](../../../docs/SIGN_INPUT_GUIDE.md).
 
 ## Branding
 

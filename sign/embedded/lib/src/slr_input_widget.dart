@@ -8,6 +8,7 @@ import 'generated/schema/landmark.pb.dart';
 import 'landmark_frame_source.dart';
 import 'sign_gemma_client.dart';
 import 'sign_recognition_engine.dart';
+import 'sign_input_actions.dart';
 
 class SlrInputWidget extends StatefulWidget {
   const SlrInputWidget({
@@ -168,13 +169,7 @@ class _SlrInputWidgetState extends State<SlrInputWidget> {
       return;
     }
     if (event.isResult) {
-      final resultText = event.resultText ?? '';
-      setState(() {
-        _statusText = resultText.isEmpty ? widget.placeholder : resultText;
-      });
-      if (event.isFinal && resultText.isNotEmpty) {
-        widget.onSignRecognized(resultText);
-      }
+      _reviewResult(event.toTranslationResult());
       return;
     }
 
@@ -183,16 +178,25 @@ class _SlrInputWidgetState extends State<SlrInputWidget> {
     });
   }
 
+  void _reviewResult(TranslationResult result) {
+    if (result.sessionId.isNotEmpty && result.sessionId != _sessionId) return;
+    final candidate = verifiedSign(result, _sessionId);
+    setState(() {
+      final label = result.engineMode == 'mock' ? '모의 응답' : '미확정';
+      _statusText =
+          candidate ??
+          (result.text.isEmpty
+              ? widget.placeholder
+              : '$label · ${result.text}');
+    });
+    if (candidate != null) widget.onSignRecognized(candidate);
+  }
+
   void _handleRecognitionEvent(SignRecognitionEvent event) {
     if (!mounted) return;
     final result = event.result;
     if (result != null) {
-      setState(() {
-        _statusText = result.text.isEmpty ? widget.placeholder : result.text;
-      });
-      if (result.isFinal && result.text.isNotEmpty) {
-        widget.onSignRecognized(result.text);
-      }
+      _reviewResult(result);
       return;
     }
     setState(() {

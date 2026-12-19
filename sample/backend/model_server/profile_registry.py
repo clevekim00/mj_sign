@@ -129,6 +129,21 @@ class SignGemmaProfileRegistry:
             ),
         }
 
+        # Match the Bridge registry for protocol demos. These are mock-only.
+        for locale, sign, language, sentence in (
+            ("ja-JP", "jsl", "Japanese", "こんにちは。"),
+            ("zh-CN", "csl", "Simplified Chinese", "你好。"),
+            ("fr-FR", "lsf", "French", "Bonjour."),
+            ("de-DE", "dgs", "German", "Guten Tag."),
+            ("es-ES", "lse", "Spanish", "Hola."),
+        ):
+            name = "sign-gemma-" + locale[:2]
+            self._profiles[name] = SignGemmaProfile(
+                model_profile=name, model_family="mock", model_version="mock-v1",
+                model_id="mock", locale=locale, sign_language=sign, output_language=language,
+                mock_sentences=(sentence,), mock_keywords=(sentence,),
+            )
+
     def get(self, model_profile: str | None) -> SignGemmaProfile:
         if model_profile and model_profile in self._profiles:
             return self._profiles[model_profile]

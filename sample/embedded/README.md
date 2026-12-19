@@ -1,5 +1,11 @@
 # Embedded samples
 
+[한국어](../../docs/i18n/ko/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [English](../../docs/i18n/en/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [日本語](../../docs/i18n/ja/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [简体中文](../../docs/i18n/zh/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Français](../../docs/i18n/fr/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Deutsch](../../docs/i18n/de/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Español](../../docs/i18n/es/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md)
+
+[수어·받아쓰기·TTS 입력창 가이드](../../docs/SIGN_INPUT_GUIDE.md) · [Flutter 구현](flutter_app/lib/main.dart)
+
+기본 샘플에서 수어 아이콘은 데모 스트림을 시작합니다. 실제 입력은 카메라 소스와 수어 모델 연결 후 사용할 수 있습니다. 모의 결과는 미리보기에만 남습니다. 마이크와 스피커는 각각 speech_to_text와 flutter_tts를 사용합니다.
+
 `flutter_app/lib/samples/dual_mode_recognition_sample.dart`는 동일한
 `SlrInputWidget`과 landmark source를 사용하면서 다음 두 실행 모드를 전환하는
 예제다.

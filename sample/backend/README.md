@@ -1,7 +1,11 @@
 # Backend samples
 
+[한국어](../../docs/i18n/ko/OPERATIONS.md) · [English](../../docs/i18n/en/OPERATIONS.md) · [日本語](../../docs/i18n/ja/OPERATIONS.md) · [简体中文](../../docs/i18n/zh/OPERATIONS.md) · [Français](../../docs/i18n/fr/OPERATIONS.md) · [Deutsch](../../docs/i18n/de/OPERATIONS.md) · [Español](../../docs/i18n/es/OPERATIONS.md)
+
+[입력창 통합 및 실행 가이드](../../docs/SIGN_INPUT_GUIDE.md) · [홍보 문안](../../docs/SOCIAL_POSTS.md)
+
 - `model_server/`: SignGemma 호환 FastAPI mock/실험 서버
-- `web_app/`: React/Tauri 데모
+- `web_app/`: React/Capacitor/Tauri 데모
 - `web/`: 최소 WebSocket 웹 예제
 - `docker-compose*.yml`: HTTP, Kafka, RabbitMQ 통합 스택
 
@@ -21,6 +25,7 @@ HTTP 통합 검증:
 1. 한국어 표기를 입력하고 **동작 등록**을 누른다. 1초 준비 후 2초 동안 손 전체가 보이도록 한 단어를 표현한다.
 2. 같은 단어를 여러 번 시연한 후 다른 단어도 등록한다. 최대 60개 예시를 화면 메모리에 보관한다.
 3. **단어 인식**을 눌러 같은 방식으로 시연한다. 단어 버튼을 누르면 해당 단어의 예시를 모두 삭제한다. 모드 전환과 새로고침은 단어장을 초기화한다.
+4. **후보 넣기**로 입력한 뒤 문장을 편집하고 **읽어주기**로 재생한다. 카메라를 중지하면 마이크로도 입력할 수 있다.
 
 손목 기준 정규화, 손 모양과 손목 이동량, 두 손의 상대 위치를 이용해 DTW 거리로 가장 가까운 예시를 찾는다.
 거리가 멀거나 후보 간 차이가 작으면 인식을 보류한다. 임계값은 실험값이다.

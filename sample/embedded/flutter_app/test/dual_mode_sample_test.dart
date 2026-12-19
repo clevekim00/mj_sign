@@ -15,7 +15,8 @@ void main() {
     expect(find.text('기기 내장'), findsOneWidget);
     expect(find.text('서버 연결'), findsOneWidget);
     expect(find.text('문장 확정'), findsOneWidget);
-    expect(find.textContaining('인식 결과: 안녕하세요'), findsOneWidget);
+    expect(find.textContaining('모의 응답 · 안녕하세요'), findsOneWidget);
+    expect(find.text('인식 결과: 결과 대기 중'), findsOneWidget);
     await tester.tap(find.text('문장 확정'));
     await tester.pump();
     await tester.pumpWidget(const SizedBox.shrink());

@@ -1,5 +1,7 @@
 # SignGemma Spring Boot + Cross-Platform App Demo
 
+[한국어](../i18n/ko/SIGN_GEMMA_APP_DEMO.md) · [English](../i18n/en/SIGN_GEMMA_APP_DEMO.md) · [日本語](../i18n/ja/SIGN_GEMMA_APP_DEMO.md) · [简体中文](../i18n/zh/SIGN_GEMMA_APP_DEMO.md) · [Français](../i18n/fr/SIGN_GEMMA_APP_DEMO.md) · [Deutsch](../i18n/de/SIGN_GEMMA_APP_DEMO.md) · [Español](../i18n/es/SIGN_GEMMA_APP_DEMO.md)
+
 This guide explains the runnable demo that connects a Spring Boot SignBridge
 application to Web, iOS, iPad, Android, Windows, macOS, and Linux Flutter
 samples. Because official SignGemma checkpoints and input specs are not publicly
@@ -41,8 +43,8 @@ graph TD
 1. Start the SignGemma-compatible mock server.
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-../scripts/setup_mock_venv.sh
 PORT=8001 .venv/bin/python main.py
 ```
 
@@ -172,24 +174,22 @@ curl -fsS \
 
 ## Fixture Evaluation
 
-The repository includes a lightweight fixture runner for model-contract
-regression checks. It can validate fixtures offline or call a running
-SignGemma-compatible model endpoint.
+The first command validates the examples offline. The second checks all seven routes and replies against the running mock server. Look for `passed=7 failed=0` in both runs. Measuring recognition accuracy requires real signing videos.
 
 Offline validation:
 
 ```bash
-python3 scripts/run_eval_fixtures.py
+python3 scripts/run_eval_fixtures.py --fixtures docs/i18n/mock_profiles.json
 ```
 
 Run against the mock model server:
 
 ```bash
-python3 scripts/run_eval_fixtures.py \
+sample/backend/model_server/.venv/bin/python scripts/run_eval_fixtures.py --fixtures docs/i18n/mock_profiles.json \
   --model-url http://127.0.0.1:8001/api/v2/recognize
 ```
 
-Fixture data lives in `sign/common/eval/fixtures/signbridge_eval_fixtures.json`.
+Fixture data lives in [mock_profiles.json](../i18n/mock_profiles.json).
 
 ## Current Limits
 

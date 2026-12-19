@@ -10,5 +10,8 @@ void main() {
     expect(find.text('Bridge diagnostics'), findsOneWidget);
     expect(find.text('Model profile'), findsOneWidget);
     expect(find.text('SignGemma T2S / STS'), findsOneWidget);
+    expect(find.byTooltip('수어 입력'), findsOneWidget);
+    expect(find.byTooltip('음성 입력'), findsOneWidget);
+    expect(find.byTooltip('읽어주기'), findsOneWidget);
   });
 }

@@ -155,6 +155,20 @@ class AsyncInferenceServiceTest {
         assertEquals("Buffering 4 frames before inference.", result.get().getText());
     }
 
+    @Test
+    void mockAndUnverifiedResultsNeverReachTranslationProvider() {
+        for (String mode : new String[]{"mock", ""}) {
+            QueueingExecutor executor = new QueueingExecutor();
+            AtomicReference<TranslationResult> result = new AtomicReference<>();
+            AsyncInferenceService service = new AsyncInferenceService(
+                    gatewayReturning("raw", true, 0.95f, mode),
+                    executor, new BridgeMetricsService(), translationService());
+            service.dispatch("demo", chunk("demo"), result::set);
+            executor.runNext();
+            assertEquals("raw", result.get().getText());
+        }
+    }
+
     private ClientStreamChunk chunk(String sessionId) {
         return ClientStreamChunk.newBuilder()
                 .setSessionId(sessionId)
@@ -171,6 +185,10 @@ class AsyncInferenceServiceTest {
     }
 
     private InferenceGateway gatewayReturning(String text, boolean isFinal, float confidence) {
+        return gatewayReturning(text, isFinal, confidence, "real");
+    }
+
+    private InferenceGateway gatewayReturning(String text, boolean isFinal, float confidence, String mode) {
         return new InferenceGateway() {
             @Override
             public InferenceProvider provider() {
@@ -183,6 +201,7 @@ class AsyncInferenceServiceTest {
                         .setSessionId(chunk.getSessionId())
                         .setText(text)
                         .setIsFinal(isFinal)
+                        .setEngineMode(mode)
                         .setConfidence(confidence)
                         .build();
             }

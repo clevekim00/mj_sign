@@ -1,5 +1,13 @@
 # SignBridge
 
+**한국어** · [English](README_en.md) · [日本語](README_ja.md) · [简体中文](README_zh.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Español](README_es.md)
+
+**[사용자·개발자 안내서](docs/i18n/ko/README.md)**
+
+**수어로 입력하고 확인한 뒤, 원할 때 소리 내어 읽습니다.** 웹에서는 직접 등록한 한국수어 단어를 손동작과 비교합니다. 서버의 7개 언어 경로는 기본적으로 모의 응답을 사용하며 연속 수어 통역에는 별도 모델이 필요합니다.
+
+[기능 검토와 웹·앱 연동 방법](docs/SIGN_INPUT_GUIDE.md) · [Facebook · X · Threads 게시글 7개 언어](docs/SOCIAL_POSTS.md)
+
 이 프로젝트는 수어 인식을 위한 클라우드 지향 V2 파이프라인 프로토타입입니다.
 
 - 플랫폼/제품 브랜딩: LinguaSign 제품을 구동하는 SignBridge 플랫폼
@@ -34,18 +42,13 @@ graph TD
     E -->|"queue"| H["Queue 워커 계약"]
     F --> I["GPU 서버 / sign_gemma_mock 또는 실제 서빙 백엔드"]
     H --> I
-    B --> J["LLM 보정 레이어 / Gemma 2 (Ollama)"]
+    B --> J["LLM 보정 레이어 / MJ Hub / Ollama"]
     J --> K["자연어 출력 (한국어 문장)"]
 ```
 
-## LLM 기반 번역 보정 (V2 확장)
+## 문장 보정과 음성 출력
 
-본 프로젝트는 수어 인식 모델에서 추출된 원시 키워드(예: "나", "밥", "먹다")를 **Gemma 2**를 활용하여 문법적으로 완벽하고 자연스러운 한국어 문장으로 변환하는 LLM 보정 레이어를 포함하고 있습니다.
-
-- **Kotlin 전환**: `sign_bridge` 모듈을 Kotlin으로 현대화하고 `build.gradle.kts`를 적용했습니다.
-- **Spring AI**: Spring AI Ollama 스타터를 통해 로컬 LLM과 연동합니다.
-- **프롬프트 엔지니어링**: 수어-문장 변환을 위한 전문 시스템 프롬프트를 포함합니다.
-- **REST API**: 키워드 보정을 위한 새로운 엔드포인트 `POST /api/v2/translate`를 제공합니다.
+기본 공급자는 Ollama입니다. `SIGN_TRANSLATION_PROVIDER=mj`로 전환하면 MJ Hub의 내장 Qwen3 또는 등록한 서버 별칭을 사용할 수 있습니다. `POST /api/v2/translate`는 키워드, locale, sign_language를 받으며 공급자가 실패하면 원문을 유지합니다. 읽어주기는 사용자가 편집한 텍스트를 사용합니다.
 
 ## 현재 구현된 백엔드 기능
 
@@ -119,9 +122,9 @@ graph TD
 1. mock GPU 서버 실행
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-python3 -m pip install -r requirements.txt
-python3 main.py
+.venv/bin/python main.py
 ```
 
 2. Spring 브릿지 실행
@@ -362,7 +365,7 @@ Docker 없이 Spring Boot와 mock model server만 검증하려면 아래 smoke s
 Python protobuf runtime이 생성된 mock schema보다 낮으면 즉시 중단하며 의존성
 준비 방법을 안내합니다.
 
-로컬 Ollama 서버에 Gemma 2 모델이 실행 중이어야 합니다.
+실제 문장 보정 테스트에는 설정한 공급자와 모델이 필요합니다.
 
 실제 로컬 브로커까지 포함한 end-to-end 검증은 위 queue 검증 스크립트를 사용하면 됩니다.
 

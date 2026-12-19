@@ -1,5 +1,7 @@
 # LinguaSign — Web Sample Technical Guide
 
+[한국어](../../../docs/i18n/ko/SAMPLES.md) · [English](../../../docs/i18n/en/SAMPLES.md) · [日本語](../../../docs/i18n/ja/SAMPLES.md) · [简体中文](../../../docs/i18n/zh/SAMPLES.md) · [Français](../../../docs/i18n/fr/SAMPLES.md) · [Deutsch](../../../docs/i18n/de/SAMPLES.md) · [Español](../../../docs/i18n/es/SAMPLES.md)
+
 이 문서는 LinguaSign 웹 샘플 데모에 대한 기술 가이드입니다. 이 샘플은 SignBridge 기반 수어 입력 시스템이 웹 환경에서 어떻게 구성되고 사용자에게 시각화되는지를 보여주는 프리미엄 대시보드 예제입니다.
 
 ---
@@ -33,10 +35,10 @@
 
 ### Python을 사용하는 경우 (권장)
 ```bash
-cd web_sample
-python3 -m http.server 8000
+cd sample/backend/web
+python3 -m http.server 8091
 ```
-이후 브라우저에서 `http://localhost:8000`으로 접속하세요.
+이후 브라우저에서 `http://localhost:8091`으로 접속하세요.
 
 ---
 

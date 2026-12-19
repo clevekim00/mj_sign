@@ -1,5 +1,7 @@
 # SignGemma-Compatible Mock Server
 
+[한국어](../../../docs/i18n/ko/MODEL_PROTOCOL.md) · [English](../../../docs/i18n/en/MODEL_PROTOCOL.md) · [日本語](../../../docs/i18n/ja/MODEL_PROTOCOL.md) · [简体中文](../../../docs/i18n/zh/MODEL_PROTOCOL.md) · [Français](../../../docs/i18n/fr/MODEL_PROTOCOL.md) · [Deutsch](../../../docs/i18n/de/MODEL_PROTOCOL.md) · [Español](../../../docs/i18n/es/MODEL_PROTOCOL.md)
+
 This FastAPI service is a contract-validation backend for SignBridge. It accepts
 the `GpuInferenceRequest` envelope, decodes protobuf landmark batches, resolves
 the requested model profile, and returns a SignGemma-compatible recognition
@@ -8,8 +10,8 @@ response.
 ## Local Run
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-../scripts/setup_mock_venv.sh
 .venv/bin/python main.py
 ```
 
@@ -93,7 +95,6 @@ For the Python mock schema only, run:
 
 ## Profiles
 
-The mock registry currently exposes Korean/KSL and English/ASL routes plus
-additional language placeholders. SignBridge uses these values to validate
-`locale`, `sign_language`, and `model_profile` routing before an official
-SignGemma artifact is attached.
+The mock server returns fixed text with zero confidence for KSL, ASL, JSL, CSL, LSF, DGS and LSE. These routes exercise metadata and transport. The identifiers do not imply trained weights or validated recognition.
+
+Real mode accepts only profiles named in `SIGN_RECOGNITION_PROFILES` (comma-separated). Without that variable the default profile alone is enabled. Set `SIGN_GEMMA_DEFAULT_PROFILE` to match the installed model, for example `sign-gemma` for ASL. Confirm `mode` and `loaded_profiles` at `/ready`. Unavailable profiles return HTTP 400. See the [integration guide](../../../docs/SIGN_INPUT_GUIDE.md).

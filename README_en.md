@@ -1,5 +1,13 @@
 # SignBridge
 
+[한국어](README_ko.md) · **English** · [日本語](README_ja.md) · [简体中文](README_zh.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Español](README_es.md)
+
+**[User and developer guide](docs/i18n/en/README.md)**
+
+**Sign, review the text and choose whether to read it aloud.** Try the [React and Capacitor sample](sample/backend/web_app/README.md) with your own isolated Korean Sign Language examples. All seven server routes use mock responses by default. Continuous recognition requires a trained model.
+
+[Input guide](docs/i18n/en/SIGN_INPUT_GUIDE.md) · [MJ Hub setup](docs/i18n/en/LLM.md) · [Facebook, X and Threads copy in seven languages](docs/SOCIAL_POSTS.md)
+
 This project is a cloud-oriented V2 prototype for sign language recognition.
 
 - Platform/product branding: SignBridge platform powering the LinguaSign product
@@ -34,18 +42,15 @@ graph TD
     E -->|"queue"| H["Queue worker contract"]
     F --> I["GPU server / sign_gemma_mock or real serving backend"]
     H --> I
-    B --> J["LLM Refinement Layer / Gemma 2 (Ollama)"]
+    B --> J["LLM Refinement Layer / MJ Hub / Ollama"]
     J --> K["Natural Language Output"]
 ```
 
-## LLM-Powered Translation (V2 Extension)
+## Text refinement and speech
 
-The project now includes an LLM-based refinement layer that transforms raw sign language keywords (e.g., "I", "rice", "eat") into natural, grammatically correct sentences using **Gemma 2**.
+Ollama remains the default. Set `SIGN_TRANSLATION_PROVIDER=mj` and provide a server-side `MJ_HUB_TOKEN` to use MJ Local LLM Hub. The default model is `mj-llm/qwen3-0.6b`. The Hub policy defaults to `local_only`. For a local macOS build, run `bash scripts/bundle_local_llm_macos.sh` after preparing a native Hub build in the adjacent mj_llm_wapper checkout. Start `build/local-llm/run serve` with the same token as the bridge.
 
-- **Kotlin Migration**: The `sign_bridge` module has been modernized to Kotlin and uses `build.gradle.kts`.
-- **Spring AI**: Integrated via the Spring AI Ollama starter for local LLM communication.
-- **Prompt Engineering**: Includes specialized system prompts for sign-to-sentence translation and refinement.
-- **REST API**: New endpoint `POST /api/v2/translate` for keyword refinement.
+`POST /api/v2/translate` accepts keywords, locale and sign_language. Failed refinement preserves the input. Users can review and edit suggestions before invoking text-to-speech.
 
 ## Backend Features Implemented
 
@@ -119,9 +124,9 @@ Main backend settings live in `sign/backend/bridge/src/main/resources/applicatio
 1. Start the mock GPU server
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-python3 -m pip install -r requirements.txt
-python3 main.py
+.venv/bin/python main.py
 ```
 
 2. Start the Spring bridge
@@ -338,7 +343,7 @@ Test the keyword refinement endpoint:
 ```bash
 curl -X POST http://localhost:8080/api/v2/translate \
      -H "Content-Type: application/json" \
-     -d '{"keywords": ["나", "밥", "먹다"]}'
+     -d '{"keywords":["I","eat","rice"],"locale":"en-US","sign_language":"asl"}'
 ```
 
 ### Swagger UI
@@ -362,7 +367,7 @@ The smoke script automatically uses `sample/backend/model_server/.venv` when pre
 exits early with a dependency hint when the selected Python protobuf runtime is
 older than the generated mock schema.
 
-Requires a local Ollama server running Gemma 2.
+Actual text refinement requires a running provider and model.
 
 For full local integration coverage with real broker containers, run the queue validation scripts above.
 

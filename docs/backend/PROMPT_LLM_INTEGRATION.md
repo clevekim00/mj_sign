@@ -1,5 +1,9 @@
 # Development Prompt: Gemma 2 LLM Integration
 
+[한국어](../i18n/ko/PROMPT_LLM_INTEGRATION.md) · [English](../i18n/en/PROMPT_LLM_INTEGRATION.md) · [日本語](../i18n/ja/PROMPT_LLM_INTEGRATION.md) · [简体中文](../i18n/zh/PROMPT_LLM_INTEGRATION.md) · [Français](../i18n/fr/PROMPT_LLM_INTEGRATION.md) · [Deutsch](../i18n/de/PROMPT_LLM_INTEGRATION.md) · [Español](../i18n/es/PROMPT_LLM_INTEGRATION.md)
+
+Historical design prompt. See the [current MJ Hub and Ollama configuration](../SIGN_INPUT_GUIDE.md) for implementation details.
+
 This document preserves the original development prompt used to implement the LLM-based sign language translation layer.
 
 ---
@@ -34,4 +38,3 @@ In order to correct text or data extracted from the sign language recognition mo
 ## Project Architecture
 
 The shared runtime architecture and SignGemma-compatible demo flow are documented in [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md). The Spring Boot + cross-platform app demo guide is [SIGN_GEMMA_APP_DEMO.md](SIGN_GEMMA_APP_DEMO.md). Korean versions are available in [PROJECT_ARCHITECTURE_KO.md](PROJECT_ARCHITECTURE_KO.md) and [SIGN_GEMMA_APP_DEMO_KO.md](SIGN_GEMMA_APP_DEMO_KO.md).
-

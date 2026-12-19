@@ -1,11 +1,17 @@
 # SignBridge
 
+[한국어](README_ko.md) · [English](README_en.md) · [日本語](README_ja.md) · [简体中文](README_zh.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Español](README_es.md)
+
+**[7개 언어 안내서](docs/README.md)** · [한국어 목차](docs/i18n/ko/README.md)
+
+**수어로 입력하고 확인한 뒤, 원할 때 소리 내어 읽습니다.** 웹에서는 직접 등록한 한국수어 단어를 손동작과 비교합니다. 서버의 7개 언어 경로는 기본적으로 모의 응답을 사용하며 연속 수어 통역에는 별도 모델이 필요합니다.
+
+[기능 검토와 웹·앱 연동 방법](docs/SIGN_INPUT_GUIDE.md) · [Facebook · X · Threads 게시글 7개 언어](docs/SOCIAL_POSTS.md)
+
 SignBridge는 LinguaSign 제품을 구동하는 크로스 플랫폼 수어 입력 플랫폼입니다. SignInputKit SDK가 손/포즈/얼굴 landmark frame을 WebSocket protobuf로 전송하고, Spring Boot SignBridge backend가 세션 버퍼링, idle timeout flush, GPU serving provider 라우팅, queue worker 흐름, LLM 문장 보정을 담당합니다.
 
 > 브랜딩 기준: 프로젝트/플랫폼명은 **SignBridge**, 홍보용 제품명은 **LinguaSign**, SDK 브랜드는 **SignInputKit**입니다. 현재 Flutter package 이름은 호환성을 위해 `slr_input_kit`으로 유지합니다.
 
-- [English README](./README_en.md)
-- [한국어 상세 문서](./README_ko.md)
 - [이중 실행 모드 개선 설계·주의점·검증 결과](./docs/DUAL_MODE_SIGN_RECOGNITION_DESIGN_KO.md)
 - [내장/서버 전환 샘플 실행](./sample/embedded/README.md)
 - [프로젝트 홍보 문서 (KO)](./docs/embedded/PROJECT_PROMOTION_KO.md)
@@ -34,7 +40,7 @@ SignBridge는 LinguaSign 제품을 구동하는 크로스 플랫폼 수어 입�
 - Android, iOS, iPad, Web, Windows, macOS/OSX, Linux 샘플 흐름을 한 예제 앱에서 비교할 수 있습니다.
 - 실제 GPU serving 전까지 `sign_gemma_mock`으로 WebSocket, queue, serializer/converter, metrics 경로를 검증할 수 있습니다.
 - `http`, `grpc`, `queue` provider 분기와 Kafka/RabbitMQ transport 골격이 있어 운영 구조로 확장하기 쉽습니다.
-- Gemma 2 기반 LLM 보정 레이어로 원시 수어 키워드를 자연스러운 한국어 문장으로 다듬는 방향을 포함합니다.
+- Ollama 또는 MJ Local LLM Hub로 확정된 인식 문장을 보정할 수 있습니다.
 
 ## 현재 아키텍처
 
@@ -55,7 +61,7 @@ graph TD
     J --> M
     K --> M
     L --> M
-    B --> N["LLM refinement / Gemma 2 via Ollama"]
+    B --> N["LLM refinement / MJ Hub or Ollama"]
     N --> O["Natural language output"]
 ```
 
@@ -108,7 +114,7 @@ AI 분석 도구의 기본 진입 규칙은 루트 `AGENTS.md`에 정의되어 �
 - Queue worker contract: `QueueInferenceTask`, `QueueInferenceResult`, `QueueInferenceTransport`, `QueueWorkerBackend`
 - Kafka/RabbitMQ serializer, converter, worker consumer, result publication path
 - 운영 endpoint: `GET /internal/healthz`, `GET /internal/readyz`, `GET /internal/metrics`
-- Gemma 2/Ollama 기반 `POST /api/v2/translate` LLM 문장 보정
+- MJ Hub 또는 Ollama 기반 `POST /api/v2/translate` LLM 문장 보정
 - T2S/STS 1차 계약: `POST /api/v2/sign/synthesize`, `POST /api/v2/speech/sign`, mock `SignPlan + landmark motion`
 - T2S/STS SPI: `SpeechToTextAdapter`, `SignPlanner`, `SignMotionGenerator`, `SignSynthesisProvider`
 - Flutter `SignOutputWidget` 및 Web `SignSynthesisPreview` 기반 synthesis playback stub
@@ -118,9 +124,9 @@ AI 분석 도구의 기본 진입 규칙은 루트 `AGENTS.md`에 정의되어 �
 Mock GPU 서버:
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-python3 -m pip install -r requirements.txt
-python3 main.py
+.venv/bin/python main.py
 ```
 
 Spring bridge:
@@ -325,4 +331,4 @@ Docker 없이 Spring Boot와 mock model server만 검증하려면 mock 전용 ve
 
 ## 현재 상태
 
-SignBridge는 단순 로컬 FFI 실험이 아니라, 크로스 플랫폼 수어 입력 UI와 클라우드/edge GPU serving bridge를 연결하는 구조로 발전했습니다. 다음 단계는 실제 landmark extractor와 실제 GPU 모델 serving을 붙여 demo landmark source를 LinguaSign 제품 수준 입력 파이프라인으로 교체하는 것입니다.
+웹 개인 단어장에서는 카메라로 등록한 동작을 기기에서 비교합니다. 서버 모드는 손 좌표를 전송하며 실제 수어 인식에는 검증된 체크포인트가 필요합니다. Flutter 기본 예제는 데모 좌표를 사용합니다. 마이크와 TTS는 기기별 지원을 확인하세요.

@@ -1,0 +1,96 @@
+{
+  "schema_version": "signbridge-eval-fixtures-v1",
+  "fixtures": [
+    {
+      "id": "demo-ksl",
+      "task": "s2t",
+      "session_id": "docs-ksl",
+      "locale": "ko-KR",
+      "sign_language": "ksl",
+      "model_profile": "sign-gemma-ko",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "나 밥 먹다"
+      ]
+    },
+    {
+      "id": "demo-asl",
+      "task": "s2t",
+      "session_id": "docs-asl",
+      "locale": "en-US",
+      "sign_language": "asl",
+      "model_profile": "sign-gemma",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "I eat rice."
+      ]
+    },
+    {
+      "id": "demo-jsl",
+      "task": "s2t",
+      "session_id": "docs-jsl",
+      "locale": "ja-JP",
+      "sign_language": "jsl",
+      "model_profile": "sign-gemma-ja",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "こんにちは。"
+      ]
+    },
+    {
+      "id": "demo-csl",
+      "task": "s2t",
+      "session_id": "docs-csl",
+      "locale": "zh-CN",
+      "sign_language": "csl",
+      "model_profile": "sign-gemma-zh",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "你好。"
+      ]
+    },
+    {
+      "id": "demo-lsf",
+      "task": "s2t",
+      "session_id": "docs-lsf",
+      "locale": "fr-FR",
+      "sign_language": "lsf",
+      "model_profile": "sign-gemma-fr",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "Bonjour."
+      ]
+    },
+    {
+      "id": "demo-dgs",
+      "task": "s2t",
+      "session_id": "docs-dgs",
+      "locale": "de-DE",
+      "sign_language": "dgs",
+      "model_profile": "sign-gemma-de",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "Guten Tag."
+      ]
+    },
+    {
+      "id": "demo-lse",
+      "task": "s2t",
+      "session_id": "docs-lse",
+      "locale": "es-ES",
+      "sign_language": "lse",
+      "model_profile": "sign-gemma-es",
+      "protocol_version": "signbridge-model-v1",
+      "frame_count": 8,
+      "expected_any_text": [
+        "Hola."
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # SignBridge T2S / STS 설계
 
+[한국어](../i18n/ko/SIGN_SYNTHESIS_DESIGN.md) · [English](../i18n/en/SIGN_SYNTHESIS_DESIGN.md) · [日本語](../i18n/ja/SIGN_SYNTHESIS_DESIGN.md) · [简体中文](../i18n/zh/SIGN_SYNTHESIS_DESIGN.md) · [Français](../i18n/fr/SIGN_SYNTHESIS_DESIGN.md) · [Deutsch](../i18n/de/SIGN_SYNTHESIS_DESIGN.md) · [Español](../i18n/es/SIGN_SYNTHESIS_DESIGN.md)
+
 이 문서는 LinguaSign에서 텍스트나 음성을 수어 motion으로 변환하는 기능을 정의합니다. 혼동을 줄이기 위해 일반적인 Text-to-Speech 의미의 `TTS` 대신 `T2S(Text-to-Sign)`를 기준 용어로 사용하고, 음성 입력은 `STS(Speech-to-Sign)`로 표준화합니다.
 
 ## Project Architecture / 프로젝트 아키텍처

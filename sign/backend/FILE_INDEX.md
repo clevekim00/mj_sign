@@ -18,7 +18,7 @@
 | `bridge/settings.gradle` | rootProject.name = 'sign-bridge' | — | `6429566935aa` |
 | `bridge/src/main/java/com/mj/sign/AbstractBrokerQueueInferenceTransport.java` | abstract broker queue inference transport 전송 계층과 요청·응답 상관관계를 구현한다. | `AbstractBrokerQueueInferenceTransport` | `fa0642cfa4b2` |
 | `bridge/src/main/java/com/mj/sign/AsyncExecutionConfig.java` | async execution config 컴포넌트와 인프라 설정을 구성한다. | `AsyncExecutionConfig` | `14ffb8800399` |
-| `bridge/src/main/java/com/mj/sign/AsyncInferenceService.java` | async inference service 핵심 업무 흐름을 조정한다. | `AsyncInferenceService` | `52303a79dd04` |
+| `bridge/src/main/java/com/mj/sign/AsyncInferenceService.java` | async inference service 핵심 업무 흐름을 조정한다. | `AsyncInferenceService` | `ad09b6ac5dbc` |
 | `bridge/src/main/java/com/mj/sign/BridgeMetricsService.java` | bridge metrics service 핵심 업무 흐름을 조정한다. | `BridgeMetricsService` | `ee36131765e9` |
 | `bridge/src/main/java/com/mj/sign/BufferedChunkResult.java` | public record BufferedChunkResult( | `BufferedChunkResult` | `dafd23f62f84` |
 | `bridge/src/main/java/com/mj/sign/DefaultIdleFlushScheduler.java` | default idle flush scheduler 예약 실행과 시간 기반 처리를 담당한다. | `DefaultIdleFlushScheduler` | `d0d3b1afbc01` |
@@ -54,7 +54,7 @@
 | `bridge/src/main/java/com/mj/sign/MockSignSynthesisProvider.java` | mock sign synthesis provider 기능과 관련 타입을 구현한다. | `MockSignSynthesisProvider` | `2a55b502ce70` |
 | `bridge/src/main/java/com/mj/sign/MockSpeechToTextAdapter.java` | mock speech to text adapter 외부 시스템 연동 규격을 내부 인터페이스로 변환한다. | `MockSpeechToTextAdapter` | `5049902f1c9c` |
 | `bridge/src/main/java/com/mj/sign/ModelProfileController.java` | model profile controller HTTP API endpoint를 제공한다. | `ModelProfileController`, `ModelProfileCatalog`, `ModelProfileInfo` | `9896ac4b9f4b` |
-| `bridge/src/main/java/com/mj/sign/ModelProtocolValidator.java` | model protocol validator 입력 또는 응답 계약을 검증한다. | `ModelProtocolValidator` | `8148bb023271` |
+| `bridge/src/main/java/com/mj/sign/ModelProtocolValidator.java` | model protocol validator 입력 또는 응답 계약을 검증한다. | `ModelProtocolValidator` | `5810fe3d0da1` |
 | `bridge/src/main/java/com/mj/sign/OperationsController.java` | operations controller HTTP API endpoint를 제공한다. | `OperationsController` | `368162482f7a` |
 | `bridge/src/main/java/com/mj/sign/QueueBrokerMessage.java` | public record QueueBrokerMessage( | `QueueBrokerMessage` | `4e26bace5eda` |
 | `bridge/src/main/java/com/mj/sign/QueueBrokerReplyMessage.java` | public record QueueBrokerReplyMessage( | `QueueBrokerReplyMessage` | `1b9f487dc0a6` |
@@ -100,9 +100,11 @@
 | `bridge/src/main/java/com/mj/sign/SpringRabbitMqBrokerAdapter.java` | spring rabbit mq broker adapter 외부 시스템 연동 규격을 내부 인터페이스로 변환한다. | `SpringRabbitMqBrokerAdapter` | `062e89747a85` |
 | `bridge/src/main/java/com/mj/sign/WebSocketApiKeyHandshakeInterceptor.java` | web socket api key handshake interceptor 기능과 관련 타입을 구현한다. | `WebSocketApiKeyHandshakeInterceptor` | `2bae22a95427` |
 | `bridge/src/main/java/com/mj/sign/WebSocketConfig.java` | web socket config 컴포넌트와 인프라 설정을 구성한다. | `WebSocketConfig` | `e30b84288998` |
-| `bridge/src/main/kotlin/com/mj/sign/controller/SignController.kt` | 수업 인식 클라이언트의 번역 요청을 처리하는 컨트롤러 | `SignController` | `2103726c301b` |
-| `bridge/src/main/kotlin/com/mj/sign/service/GemmaService.kt` | AI 모델(Gemma 2)과의 통신을 담당하는 서비스 인터페이스 | `AiTranslationProvider`, `GemmaService` | `fbbca36234de` |
-| `bridge/src/main/kotlin/com/mj/sign/service/SignTranslationService.kt` | 수화 키워드를 자연스러운 한국어 문장으로 정제하는 비즈니스 로직 담당 서비스 | `SignTranslationService` | `e3edd27c42fd` |
+| `bridge/src/main/kotlin/com/mj/sign/controller/SignController.kt` | 수어 인식 클라이언트의 번역 요청을 처리하는 컨트롤러 | `SignController` | `028a55b3380b` |
+| `bridge/src/main/kotlin/com/mj/sign/service/AiTranslationProvider.kt` | Text-only contract shared by Ollama and MJ Local LLM Hub. | — | `5f95d5498ca6` |
+| `bridge/src/main/kotlin/com/mj/sign/service/GemmaService.kt` | Spring AI ChatClient를 사용하여 Ollama 서버의 Gemma 모델과 통신하는 구현체 | `GemmaService` | `7607b27dcaf3` |
+| `bridge/src/main/kotlin/com/mj/sign/service/MjLlmProvider.kt` | MJ Local LLM Hub adapter. Only sends text, never landmarks or session identifiers. | `MjLlmProvider` | `49f0f373984f` |
+| `bridge/src/main/kotlin/com/mj/sign/service/SignTranslationService.kt` | Refine final recognition text in the requested language, preserving raw input on provider failure. | `SignTranslationService` | `9492847ce4b3` |
 | `bridge/src/main/proto/landmark.proto` | option java_package = "com.mj.sign.protos"; | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `5386a6c340b0` |
 | `bridge/src/main/resources/application-kafka-dlq.properties` | Sample Kafka retry and DLQ settings for local/production adaptation. | — | `56f07150d52a` |
 | `bridge/src/main/resources/application-kafka.properties` | sign.gpu.provider=queue | — | `af320ffff25e` |
@@ -110,8 +112,8 @@
 | `bridge/src/main/resources/application-rabbitmq.properties` | sign.gpu.provider=queue | — | `0ed4f38d0791` |
 | `bridge/src/main/resources/application-signgemma-demo.properties` | SignGemma-compatible demo profile. | — | `9c893538e577` |
 | `bridge/src/main/resources/application-synthesis-http.properties` | Enables external ASR and SignGemma-compatible Text-to-Sign providers. | — | `8df01bf4dae7` |
-| `bridge/src/main/resources/application.yml` | Spring 애플리케이션의 기본 런타임 설정을 정의한다. | — | `c02445f01463` |
-| `bridge/src/test/java/com/mj/sign/AsyncInferenceServiceTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `AsyncInferenceServiceTest` | `f6ce020224da` |
+| `bridge/src/main/resources/application.yml` | Spring 애플리케이션의 기본 런타임 설정을 정의한다. | — | `c83e7e8c6b4a` |
+| `bridge/src/test/java/com/mj/sign/AsyncInferenceServiceTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `AsyncInferenceServiceTest` | `72993f2e87d1` |
 | `bridge/src/test/java/com/mj/sign/BridgeMetricsServiceTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `BridgeMetricsServiceTest` | `2907960723ed` |
 | `bridge/src/test/java/com/mj/sign/BrokerQueueInferenceTransportTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `BrokerQueueInferenceTransportTest` | `fd56ff08a54f` |
 | `bridge/src/test/java/com/mj/sign/BrokerWorkerConsumerTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `BrokerWorkerConsumerTest` | `a9d57ee13526` |
@@ -121,14 +123,16 @@
 | `bridge/src/test/java/com/mj/sign/ModelProfileControllerTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `ModelProfileControllerTest` | `1ef91efd47ee` |
 | `bridge/src/test/java/com/mj/sign/OperationsControllerTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `OperationsControllerTest` | `2650c1859403` |
 | `bridge/src/test/java/com/mj/sign/QueueInferenceGatewayTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `QueueInferenceGatewayTest` | `ec725940b077` |
+| `bridge/src/test/java/com/mj/sign/RecognitionContractTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `RecognitionContractTest` | `0ecb896d6258` |
 | `bridge/src/test/java/com/mj/sign/RoutingInferenceGatewayTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `RoutingInferenceGatewayTest` | `6492721bfb53` |
 | `bridge/src/test/java/com/mj/sign/RoutingQueueInferenceTransportTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `RoutingQueueInferenceTransportTest` | `b84ea3c42e05` |
 | `bridge/src/test/java/com/mj/sign/SessionBufferServiceTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `SessionBufferServiceTest` | `10a56cb00055` |
 | `bridge/src/test/java/com/mj/sign/SignLanguageResolverTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `SignLanguageResolverTest` | `f4a5704f5d4a` |
 | `bridge/src/test/java/com/mj/sign/SignSynthesisServiceTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `SignSynthesisServiceTest` | `2289ae18150b` |
 | `bridge/src/test/java/com/mj/sign/SignWebSocketHandlerTest.java` | 해당 기능의 동작과 회귀 조건을 자동 검증한다. | `SignWebSocketHandlerTest` | `8dfe24455e09` |
+| `bridge/src/test/kotlin/com/mj/sign/service/MjLlmProviderTest.kt` | mj llm provider test 동작과 회귀 조건을 자동 검증한다. | `MjLlmProviderTest` | `c64b10eb3c56` |
 | `bridge/starter.zip` | starter 구현 또는 지원 요소를 제공한다. | — | `0a4c07482e45` |
-| `README.md` | Backend sign recognition | — | `e2ae9dbcb71c` |
+| `README.md` | Backend sign recognition | — | `c541581ffc52` |
 
 ## 분석 규칙
 

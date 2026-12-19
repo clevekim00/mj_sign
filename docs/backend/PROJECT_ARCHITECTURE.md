@@ -1,5 +1,7 @@
 # SignBridge Project Architecture
 
+[한국어](../i18n/ko/PROJECT_ARCHITECTURE.md) · [English](../i18n/en/PROJECT_ARCHITECTURE.md) · [日本語](../i18n/ja/PROJECT_ARCHITECTURE.md) · [简体中文](../i18n/zh/PROJECT_ARCHITECTURE.md) · [Français](../i18n/fr/PROJECT_ARCHITECTURE.md) · [Deutsch](../i18n/de/PROJECT_ARCHITECTURE.md) · [Español](../i18n/es/PROJECT_ARCHITECTURE.md)
+
 This document is the shared architecture reference for LinguaSign, SignBridge,
 and SignInputKit. Because official SignGemma checkpoints and input specs are
 not publicly verified yet, the runnable demo uses the `sign-gemma` model profile

@@ -1,4 +1,7 @@
 # Dual Mode Sign Recognition Codex Automation Blueprint
+
+[한국어](docs/i18n/ko/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [English](docs/i18n/en/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [日本語](docs/i18n/ja/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [简体中文](docs/i18n/zh/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Français](docs/i18n/fr/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Deutsch](docs/i18n/de/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Español](docs/i18n/es/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md)
+
 > Created: 2026-09-05
 > Purpose: Codex implementation blueprint
 

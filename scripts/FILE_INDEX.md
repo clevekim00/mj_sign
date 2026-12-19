@@ -6,6 +6,8 @@
 
 | 파일 | 기능 | 주요 선언 | SHA-256 |
 |---|---|---|---|
+| `bundle_local_llm_macos.sh` | Assemble a private offline text-refinement runtime from a local MJ Hub build. | — | `0b568a156847` |
+| `check_docs_i18n.py` | """Check multilingual document sets, navigation, local links and JSON examples.""" | `check` | `5866efc9bb11` |
 | `project_analysis_harness.py` | """Generate and select compact per-folder file indexes for repository analysis.""" | `is_skipped`, `digest`, `readable_text`, `first_meaningful_line`, `declarations`, `fallback_purpose`, `describe`, `indexed_files` | `b6250efda37a` |
 | `regenerate_mock_protobuf.sh` | 개발·검증 작업을 자동 실행하는 명령 스크립트다. | — | `7c95ce56131c` |
 | `regenerate_protobuf.sh` | 개발·검증 작업을 자동 실행하는 명령 스크립트다. | — | `910b9986b52d` |

@@ -8,10 +8,15 @@
 |---|---|---|---|
 | `.gitignore` | gitignore 구현 또는 지원 요소를 제공한다. | — | `002b090b7080` |
 | `AGENTS.md` | Project analysis entrypoint | — | `6bdd3833cf01` |
-| `blueprint-dual-mode-sign-recognition.md` | Dual Mode Sign Recognition Codex Automation Blueprint | — | `f2ed1f00aa84` |
-| `README.md` | SignBridge | — | `81783e32a43e` |
-| `README_en.md` | SignBridge | — | `304b4623e20a` |
-| `README_ko.md` | SignBridge | — | `eac3da66355c` |
+| `blueprint-dual-mode-sign-recognition.md` | Dual Mode Sign Recognition Codex Automation Blueprint | — | `2821aff6b384` |
+| `README.md` | SignBridge | — | `c0d979d0fa0f` |
+| `README_de.md` | SignBridge | — | `4fa2ce5c604d` |
+| `README_en.md` | SignBridge | — | `707009291aa7` |
+| `README_es.md` | SignBridge | — | `eb63ba4d2943` |
+| `README_fr.md` | SignBridge | — | `b523686a06bf` |
+| `README_ja.md` | SignBridge | — | `9190bb8bee0b` |
+| `README_ko.md` | SignBridge | — | `71a862d885cb` |
+| `README_zh.md` | SignBridge | — | `c58ff352ffc1` |
 | `starter.zip` | starter 구현 또는 지원 요소를 제공한다. | — | `4734e6710bd5` |
 
 ## 하위 인덱스

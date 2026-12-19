@@ -32,6 +32,13 @@ spring:
     port: 5672
 
 sign:
+  translation:
+    provider: ${SIGN_TRANSLATION_PROVIDER:ollama}
+    hub-url: ${MJ_HUB_URL:http://127.0.0.1:3210}
+    hub-token: ${MJ_HUB_TOKEN:}
+    model: ${SIGN_TRANSLATION_MODEL:mj-llm/qwen3-0.6b}
+    allow-external: ${SIGN_TRANSLATION_ALLOW_EXTERNAL:false}
+    timeout-ms: 5000
   language:
     default-locale: ko-KR
     default-sign-language: ksl

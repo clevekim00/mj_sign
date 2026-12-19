@@ -1,5 +1,11 @@
 # LinguaSign Product Overview
 
+[한국어](../i18n/ko/PROJECT_PROMOTION.md) · [English](../i18n/en/PROJECT_PROMOTION.md) · [日本語](../i18n/ja/PROJECT_PROMOTION.md) · [简体中文](../i18n/zh/PROJECT_PROMOTION.md) · [Français](../i18n/fr/PROJECT_PROMOTION.md) · [Deutsch](../i18n/de/PROJECT_PROMOTION.md) · [Español](../i18n/es/PROJECT_PROMOTION.md)
+
+A sign button next to the microphone lets users review a suggestion, edit their message and choose whether to hear it aloud. The web prototype matches individual Korean Sign Language examples recorded by the user. Seven server routes are available for integration tests. Continuous translation remains experimental and needs separate model weights.
+
+[Web demo](../../sample/backend/web_app/README.md) · [Social copy in seven languages](../SOCIAL_POSTS.md)
+
 Korean version: [PROJECT_PROMOTION_KO.md](./PROJECT_PROMOTION_KO.md)
 
 ## Project Architecture
@@ -82,9 +88,7 @@ SignGemma-compatible profile.
   context through HTTP, queue, and future gRPC providers.
 - Spring Boot publishes supported profile routes at `/api/v2/model-profiles`,
   and the Flutter sample reflects them in the model profile selector.
-- The mock GPU server exposes Korean/KSL and English/ASL metadata, supported
-  landmarks, and mock responses through the `sign-gemma-ko` and `sign-gemma`
-  profile registries.
+- The mock server has KSL, ASL, JSL, CSL, LSF, DGS and LSE routes.
 - `/health` and `/ready` return profile lists, model load state, LoRA weight
   configuration, and supported landmark contracts.
 - `scripts/verify_english_asl_profile.sh` validates the WebSocket-to-bridge-to-
@@ -207,12 +211,12 @@ Validate Kafka or RabbitMQ worker flows:
 ## Current Maturity And Gaps
 
 SignBridge currently includes the bridge, provider routing, mock GPU server,
-Korean/KSL `sign-gemma-ko` and English/ASL `sign-gemma` profile registries,
+seven mock profiles,
 profile-aware health/readiness, queue worker contract, broker serializer/converter
 settings, a platform sample gallery, a mock T2S/STS synthesis contract, ASR/T2S
 HTTP provider extension points, and playback stubs.
 
-To reach production readiness, the project still needs a real landmark
+To reach production readiness, the project still needs a production Flutter landmark
 extractor, official SignGemma or SignGemma-compatible ASL model serving,
 real ASR/T2S model serving, authenticated WSS endpoints, privacy policy work,
 operational dashboards, and dataset-backed evaluation.

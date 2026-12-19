@@ -37,29 +37,44 @@ class InferenceRequest(BaseModel):
     model_profile: str | None = None
 
 
+def enabled_profiles():
+    if not USE_REAL_MODEL:
+        return profile_registry.all()
+    # An installed checkpoint must not imply that all demo languages are supported.
+    names = os.getenv("SIGN_RECOGNITION_PROFILES", profile_registry.default_profile).split(",")
+    allowed = {name.strip() for name in names}
+    return [p for p in profile_registry.all() if p.model_profile in allowed]
+
+
 @app.on_event("startup")
 async def startup_event():
     logger.info(
         "Starting with recognition engine metadata=%s. Available profiles: %s",
         recognition_engine.metadata,
-        [profile.model_profile for profile in profile_registry.all()],
+        [profile.model_profile for profile in enabled_profiles()],
     )
 
 
 @app.get("/health")
 def health_check():
+    available = enabled_profiles()
+    default = next((p for p in available if p.model_profile == profile_registry.default_profile),
+                   available[0] if available else None)
     profiles = []
-    for profile in profile_registry.all():
+    for profile in available:
         info = profile.metadata(loaded=recognition_engine.ready)
         if not USE_REAL_MODEL:
             info.update(model_id="mock", model_family="mock", model_version="mock-v1")
+        else:
+            info.update(model_family="checkpoint", model_id=profile.model_profile,
+                        model_version=recognition_engine.metadata.get("model_version") or "checkpoint")
         profiles.append(info)
     return {
         "status": "ok",
         "mode": "real" if USE_REAL_MODEL else "mock",
-        "default_profile": profile_registry.default_profile,
+        "default_profile": default.model_profile if default else None,
         "loaded_profiles": (
-            [profile.model_profile for profile in profile_registry.all()]
+            [profile.model_profile for profile in available]
             if recognition_engine.ready
             else []
         ),
@@ -71,7 +86,7 @@ def health_check():
 
 @app.get("/ready")
 def readiness_check():
-    ready = recognition_engine.ready
+    ready = recognition_engine.ready and bool(enabled_profiles())
     body = health_check()
     body["status"] = "ready" if ready else "not_ready"
     return JSONResponse(status_code=200 if ready else 503, content=body)
@@ -84,6 +99,11 @@ async def recognize_sign(req: InferenceRequest):
         if not recognition_engine.ready:
             raise HTTPException(status_code=503, detail="Recognition engine is not ready")
         profile = profile_registry.resolve(req.model_profile, req.locale, req.sign_language)
+        available = enabled_profiles()
+        if not (req.model_profile or req.sign_language or req.locale) and available and profile not in available:
+            profile = available[0]
+        if profile not in available:
+            raise HTTPException(status_code=400, detail="Profile unavailable for this checkpoint")
         if req.model_profile and req.model_profile != profile.model_profile:
             raise HTTPException(status_code=400, detail="Unsupported model_profile")
         if req.sign_language and req.sign_language.lower() != profile.sign_language:
@@ -129,7 +149,7 @@ async def recognize_sign(req: InferenceRequest):
             "is_final": True,
             "confidence": max(0.0, min(1.0, confidence)),
             "processing_time_ms": int((time.monotonic() - started_at) * 1000),
-            "model_version": recognition_engine.metadata.get("model_version") or profile.model_version,
+            "model_version": recognition_engine.metadata.get("model_version") or "checkpoint",
             "protocol_version": protocol_version,
             "locale": req.locale or profile.locale,
             "sign_language": req.sign_language or profile.sign_language,

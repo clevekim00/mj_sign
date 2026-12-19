@@ -1,5 +1,9 @@
 # Language Model Onboarding Guide
 
+[한국어](../i18n/ko/LANGUAGE_MODEL_GUIDE.md) · [English](../i18n/en/LANGUAGE_MODEL_GUIDE.md) · [日本語](../i18n/ja/LANGUAGE_MODEL_GUIDE.md) · [简体中文](../i18n/zh/LANGUAGE_MODEL_GUIDE.md) · [Français](../i18n/fr/LANGUAGE_MODEL_GUIDE.md) · [Deutsch](../i18n/de/LANGUAGE_MODEL_GUIDE.md) · [Español](../i18n/es/LANGUAGE_MODEL_GUIDE.md)
+
+7개 기본 프로필은 웹, 브리지, 모델 서버의 모의 요청에서 사용할 수 있습니다. 실제 인식은 `SIGN_RECOGNITION_PROFILES`로 지정한 체크포인트의 언어로 한정합니다. [현재 지원 범위와 모델 설정](../SIGN_INPUT_GUIDE.md)을 참고하세요.
+
 이 문서는 LinguaSign 제품을 구동하는 SignBridge 플랫폼에 새로운 언어/수어 모델을 추가하는 절차와 Sign Gemma 호환 model spec을 정리합니다. 목표는 새 언어를 추가해도 `InferenceGateway`, `QueueInferenceTransport`, WebSocket API를 바꾸지 않는 것입니다.
 
 ## Project Architecture

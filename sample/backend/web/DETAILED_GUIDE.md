@@ -1,5 +1,7 @@
 # SignBridge / LinguaSign: 상세 기술 명세 및 통합 가이드 (Detailed Technical Guide)
 
+[한국어](../../../docs/i18n/ko/SAMPLES.md) · [English](../../../docs/i18n/en/SAMPLES.md) · [日本語](../../../docs/i18n/ja/SAMPLES.md) · [简体中文](../../../docs/i18n/zh/SAMPLES.md) · [Français](../../../docs/i18n/fr/SAMPLES.md) · [Deutsch](../../../docs/i18n/de/SAMPLES.md) · [Español](../../../docs/i18n/es/SAMPLES.md)
+
 이 문서는 LinguaSign 웹 샘플 데모를 기반으로 한 SignBridge 상세 기술 명세서입니다. 시스템의 아키텍처, 데이터 프로토콜, 그리고 실 서비스 통합을 위한 기술적 세부 사항을 다룹니다.
 
 ---

@@ -1,5 +1,7 @@
 # SignGemma 조사 노트
 
+[한국어](../i18n/ko/SIGN_GEMMA_RESEARCH.md) · [English](../i18n/en/SIGN_GEMMA_RESEARCH.md) · [日本語](../i18n/ja/SIGN_GEMMA_RESEARCH.md) · [简体中文](../i18n/zh/SIGN_GEMMA_RESEARCH.md) · [Français](../i18n/fr/SIGN_GEMMA_RESEARCH.md) · [Deutsch](../i18n/de/SIGN_GEMMA_RESEARCH.md) · [Español](../i18n/es/SIGN_GEMMA_RESEARCH.md)
+
 마지막 업데이트: 2026-04-27
 
 English version: [SIGN_GEMMA_RESEARCH.md](./SIGN_GEMMA_RESEARCH.md)

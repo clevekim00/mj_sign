@@ -16,6 +16,15 @@ final class ModelProtocolValidator {
             return errors;
         }
 
+        if ("real".equals(response.engine_mode()) && isBlank(response.error())) {
+            if (isBlank(response.session_id())) errors.add("real result requires session_id");
+            if (response.is_final() == null) errors.add("real result requires is_final");
+            Number confidence = response.confidence();
+            if (confidence == null || !Double.isFinite(confidence.doubleValue())
+                    || confidence.doubleValue() < 0 || confidence.doubleValue() > 1) {
+                errors.add("real result requires confidence in [0, 1]");
+            }
+        }
         requireMatch(errors, "protocol_version", response.protocol_version(), context.protocol_version());
         requireMatch(errors, "locale", response.locale(), context.locale());
         requireMatch(errors, "sign_language", response.sign_language(), context.sign_language());

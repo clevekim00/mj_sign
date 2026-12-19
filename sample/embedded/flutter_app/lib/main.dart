@@ -6,6 +6,7 @@ import 'package:slr_input_kit/slr_input_kit.dart';
 
 import 'samples/demo_landmark_frame_source.dart';
 import 'samples/sample_profile.dart';
+import 'samples/voice_input.dart';
 import 'samples/sample_profiles.dart';
 
 void main() {
@@ -41,13 +42,16 @@ class SlrInputKitSampleApp extends StatelessWidget {
 }
 
 class PlatformSampleGallery extends StatefulWidget {
-  const PlatformSampleGallery({super.key});
+  const PlatformSampleGallery({super.key, this.createSource});
+
+  final LandmarkFrameSource Function()? createSource;
 
   @override
   State<PlatformSampleGallery> createState() => _PlatformSampleGalleryState();
 }
 
 class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
+  final _voice = VoiceInput();
   final TextEditingController _resultController = TextEditingController();
   final TextEditingController _bridgeUrlController = TextEditingController();
   final TextEditingController _synthesisController = TextEditingController();
@@ -56,7 +60,7 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
   late PlatformSampleProfile _selectedProfile;
   late SignModelProfile _selectedModelProfile;
   List<SignModelProfile> _modelProfiles = const <SignModelProfile>[];
-  late DemoLandmarkFrameSource _landmarkFrameSource;
+  LandmarkFrameSource? _landmarkFrameSource;
   late String _activeBridgeUrl;
   SignSynthesisResult? _synthesisResult;
   SignBridgeStatusSnapshot? _bridgeStatus;
@@ -83,7 +87,6 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
     _activeBridgeUrl = _selectedProfile.recommendedBridgeUrl;
     _bridgeUrlController.text = _activeBridgeUrl;
     _synthesisController.text = _selectedProfile.synthesisPrompt;
-    _landmarkFrameSource = _createSource(_selectedProfile);
     unawaited(_probeBridge());
     unawaited(_loadModelProfiles());
   }
@@ -107,6 +110,7 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
 
   @override
   void dispose() {
+    _voice.dispose();
     _resultController.dispose();
     _bridgeUrlController.dispose();
     _synthesisController.dispose();
@@ -124,7 +128,7 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
       _activeBridgeUrl = profile.recommendedBridgeUrl;
       _bridgeUrlController.text = _activeBridgeUrl;
       _synthesisController.text = profile.synthesisPrompt;
-      _landmarkFrameSource = _createSource(profile);
+      _landmarkFrameSource = null;
       _synthesisResult = null;
       _synthesisError = null;
       _bridgeStatus = null;
@@ -209,6 +213,9 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
     }
     setState(() {
       _activeBridgeUrl = nextUrl;
+      _landmarkFrameSource = null;
+      _timeline.clear();
+      _resultController.clear();
       _sourceRevision++;
     });
     unawaited(_probeBridge());
@@ -265,11 +272,17 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
       }
       setState(() {
         _modelProfiles = catalog.profiles;
+        final previousProfile = _selectedModelProfile;
         _selectedModelProfile = _selectNearestProfile(
           catalog.profiles,
           _selectedModelProfile,
           catalog.defaultProfile,
         );
+        if (previousProfile != _selectedModelProfile) {
+          _landmarkFrameSource = null;
+          _timeline.clear();
+          _resultController.clear();
+        }
       });
     } catch (error) {
       if (!mounted || requestSerial != _profileRequestSerial) {
@@ -296,6 +309,9 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
   void _selectModelProfile(SignModelProfile profile) {
     setState(() {
       _selectedModelProfile = profile;
+      _landmarkFrameSource = null;
+      _resultController.clear();
+      _timeline.clear();
       _synthesisResult = null;
       _synthesisError = null;
       _sourceRevision++;
@@ -304,6 +320,10 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
 
   void _handleRecognizedText(String text) {
     setState(() {
+      if (_landmarkFrameSource is DemoLandmarkFrameSource) {
+        _resultController.text = '데모 좌표 · $text';
+        return;
+      }
       _resultController.text = text;
       _timeline.insert(0, text);
       if (_timeline.length > 5) {
@@ -312,8 +332,15 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
     });
   }
 
-  DemoLandmarkFrameSource _createSource(PlatformSampleProfile profile) {
-    return DemoLandmarkFrameSource(profile: profile);
+  void _startSigning() {
+    setState(() {
+      _timeline.clear();
+      _resultController.clear();
+      _landmarkFrameSource =
+          widget.createSource?.call() ??
+          DemoLandmarkFrameSource(profile: _selectedProfile);
+      _sourceRevision++;
+    });
   }
 
   SignModelProfile _profileFromPlatform(PlatformSampleProfile profile) {
@@ -443,23 +470,37 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          height: 430,
-          child: SlrInputWidget(
-            key: ValueKey(
-              '${_selectedProfile.id}-${_selectedModelProfile.modelProfile}-$_activeBridgeUrl-$_sourceRevision',
+        if (_landmarkFrameSource == null)
+          OutlinedButton.icon(
+            onPressed: _startSigning,
+            icon: const Icon(Icons.sign_language),
+            label: Text(
+              widget.createSource == null ? '수어 입력 시작 · 데모 좌표' : '수어 입력 시작',
             ),
-            bridgeUrl: _activeBridgeUrl,
-            sessionId: 'sample-${_selectedProfile.id}',
-            languageContext: _selectedModelProfile.toLanguageContext(),
-            landmarkFrameSource: _landmarkFrameSource,
-            disposeLandmarkFrameSource: true,
-            autoReconnect: true,
-            maxReconnectAttempts: 6,
-            onSignRecognized: _handleRecognizedText,
-            placeholder: '수어 입력을 기다리는 중입니다...',
+          )
+        else ...[
+          SizedBox(
+            height: 430,
+            child: SlrInputWidget(
+              key: ValueKey(
+                '${_selectedProfile.id}-${_selectedModelProfile.modelProfile}-$_activeBridgeUrl-$_sourceRevision',
+              ),
+              bridgeUrl: _activeBridgeUrl,
+              languageContext: _selectedModelProfile.toLanguageContext(),
+              landmarkFrameSource: _landmarkFrameSource,
+              disposeLandmarkFrameSource: true,
+              autoReconnect: true,
+              maxReconnectAttempts: 6,
+              onSignRecognized: _handleRecognizedText,
+              placeholder: '수어 입력을 기다리는 중입니다...',
+            ),
           ),
-        ),
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _landmarkFrameSource = null),
+            icon: const Icon(Icons.stop),
+            label: const Text('수어 입력 중지'),
+          ),
+        ],
         const SizedBox(height: 20),
         _ResultCard(
           controller: _resultController,
@@ -467,6 +508,48 @@ class _PlatformSampleGalleryState extends State<PlatformSampleGallery> {
           accentColor: _selectedProfile.accentColor,
         ),
         const SizedBox(height: 20),
+        SignInputActions(
+          key: ValueKey(
+            'actions-$_sourceRevision-${_selectedModelProfile.locale}',
+          ),
+          controller: _synthesisController,
+          locale: _selectedModelProfile.locale,
+          onSign: () async {
+            final text = _timeline.firstOrNull;
+            if (text == null) {
+              if (_landmarkFrameSource == null) _startSigning();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    widget.createSource == null
+                        ? '샘플은 데모 좌표를 사용합니다. 실제 입력에는 카메라 추출기와 인식 모델이 필요합니다.'
+                        : '인식 결과가 나타나면 수어 입력 버튼으로 확인하세요.',
+                  ),
+                ),
+              );
+              return null;
+            }
+            return showDialog<String>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('수어 인식 후보'),
+                content: Text(text),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('취소'),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, text),
+                    child: const Text('입력'),
+                  ),
+                ],
+              ),
+            );
+          },
+          onDictate: () => _voice.dictate(_selectedModelProfile.locale),
+          onSpeak: (text) => _voice.speak(text, _selectedModelProfile.locale),
+        ),
         _SynthesisCard(
           controller: _synthesisController,
           result: _synthesisResult,

@@ -1,5 +1,7 @@
 # SignBridge 이중 실행 모드 개선 설계
 
+[한국어](i18n/ko/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [English](i18n/en/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [日本語](i18n/ja/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [简体中文](i18n/zh/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Français](i18n/fr/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Deutsch](i18n/de/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md) · [Español](i18n/es/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md)
+
 > 작성일: 2026-09-05  
 > 대상: `sign/embedded`, `sign/backend`, `sign/common`, `sample/*`
 

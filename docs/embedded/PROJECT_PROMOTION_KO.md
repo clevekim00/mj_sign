@@ -1,5 +1,11 @@
 # LinguaSign 제품 소개서
 
+[한국어](../i18n/ko/PROJECT_PROMOTION.md) · [English](../i18n/en/PROJECT_PROMOTION.md) · [日本語](../i18n/ja/PROJECT_PROMOTION.md) · [简体中文](../i18n/zh/PROJECT_PROMOTION.md) · [Français](../i18n/fr/PROJECT_PROMOTION.md) · [Deutsch](../i18n/de/PROJECT_PROMOTION.md) · [Español](../i18n/es/PROJECT_PROMOTION.md)
+
+마이크 옆 수어 버튼을 누르고, 인식 후보를 골라 문장을 완성한 뒤 필요하면 읽어주기를 누릅니다. 웹 실험판은 사용자가 직접 등록한 한국수어 단어를 비교합니다. 7개 언어의 서버 설정과 실제 통역 성능은 구분해 소개합니다.
+
+[시연과 지원 범위](../SIGN_INPUT_GUIDE.md) · [채널별 홍보 문안](../SOCIAL_POSTS.md)
+
 English version: [PROJECT_PROMOTION_EN.md](./PROJECT_PROMOTION_EN.md)
 
 ## Project Architecture / 프로젝트 아키텍처
@@ -63,7 +69,7 @@ SignBridge는 언어, 수어 체계, 모델 profile을 분리합니다. 한국�
 - Flutter client는 platform locale 또는 앱이 제공한 `SignLanguageContext`를 WebSocket query로 전달합니다.
 - SignBridge는 이 값을 `InferenceContext`로 정규화해 HTTP, queue, future gRPC provider에 동일하게 넘깁니다.
 - Spring Boot는 `/api/v2/model-profiles`로 지원 profile registry를 공개하고, Flutter 샘플은 이 목록을 선택 UI로 반영합니다.
-- Mock GPU 서버는 `sign-gemma-ko`와 `sign-gemma` profile registry를 통해 Korean/KSL 및 English/ASL mock response, model metadata, supported landmarks를 제공합니다.
+- 모델 서버의 KSL, ASL, JSL, CSL, LSF, DGS, LSE 경로에서 모의 응답을 확인할 수 있습니다.
 - `/health`와 `/ready`는 profile 목록, 로드 상태, LoRA weight 설정 여부, 지원 landmark contract를 반환합니다.
 - `scripts/verify_english_asl_profile.sh`로 WebSocket부터 BE, mock GPU, profile echo까지 end-to-end 검증할 수 있습니다.
 
@@ -162,7 +168,7 @@ Kafka 또는 RabbitMQ queue worker 흐름까지 보여주려면 통합 스택 �
 
 ## 현재 완성도와 남은 과제
 
-현재는 bridge, provider routing, mock GPU, Korean/KSL `sign-gemma-ko` 및 English/ASL `sign-gemma` profile registry, profile-aware health/readiness, queue worker contract, broker serializer/converter, platform sample gallery, T2S/STS mock synthesis contract, ASR/T2S HTTP provider 확장점과 playback stub이 준비되어 있습니다. 제품 단계로 가려면 실제 landmark extractor, 실제 SignGemma 또는 SignGemma-compatible weight serving, 실제 ASR/T2S model serving, 사용자 인증이 붙은 WSS endpoint, 운영 대시보드, 개인정보 보호 정책이 추가되어야 합니다.
+현재는 bridge, provider routing, mock GPU, 7개 언어 프로필, profile-aware health/readiness, queue worker contract, broker serializer/converter, platform sample gallery, T2S/STS mock synthesis contract, ASR/T2S HTTP provider 확장점과 playback stub이 준비되어 있습니다. 제품 단계로 가려면 Flutter용 실제 landmark extractor, 실제 SignGemma 또는 SignGemma-compatible weight serving, 실제 ASR/T2S model serving, 사용자 인증이 붙은 WSS endpoint, 운영 대시보드, 개인정보 보호 정책이 추가되어야 합니다.
 
 개발자가 참고할 기준 문서는 `API_SPI_REFERENCE.md`, `MODEL_PROTOCOL.md`, `LANGUAGE_MODEL_GUIDE.md`, `SIGN_SYNTHESIS_DESIGN_KO.md`, `SIGN_SYNTHESIS_DESIGN.md`, `SIGN_GEMMA_RESEARCH_KO.md`, `SIGN_GEMMA_RESEARCH.md`입니다. 이 문서들이 API/SPI 경계, BE-model envelope, 언어별 Sign Gemma 호환 model spec, T2S/STS 설계, 공개 SignGemma 조사와 landmark 지원 범위를 나눠 담당합니다.
 

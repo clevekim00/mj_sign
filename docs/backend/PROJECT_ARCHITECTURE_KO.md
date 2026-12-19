@@ -1,5 +1,7 @@
 # SignBridge 프로젝트 아키텍처
 
+[한국어](../i18n/ko/PROJECT_ARCHITECTURE.md) · [English](../i18n/en/PROJECT_ARCHITECTURE.md) · [日本語](../i18n/ja/PROJECT_ARCHITECTURE.md) · [简体中文](../i18n/zh/PROJECT_ARCHITECTURE.md) · [Français](../i18n/fr/PROJECT_ARCHITECTURE.md) · [Deutsch](../i18n/de/PROJECT_ARCHITECTURE.md) · [Español](../i18n/es/PROJECT_ARCHITECTURE.md)
+
 이 문서는 LinguaSign / SignBridge / SignInputKit 예제와 운영 확장 구조를
 한 장의 기준 아키텍처로 정리합니다. 현재 SignGemma 공식 checkpoint와 입력
 spec이 공개적으로 확정되지 않았기 때문에, 실행 가능한 예제는

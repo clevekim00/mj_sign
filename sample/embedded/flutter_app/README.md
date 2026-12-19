@@ -1,5 +1,7 @@
 # LinguaSign SignInputKit Samples
 
+[한국어](../../../docs/i18n/ko/SAMPLES.md) · [English](../../../docs/i18n/en/SAMPLES.md) · [日本語](../../../docs/i18n/ja/SAMPLES.md) · [简体中文](../../../docs/i18n/zh/SAMPLES.md) · [Français](../../../docs/i18n/fr/SAMPLES.md) · [Deutsch](../../../docs/i18n/de/SAMPLES.md) · [Español](../../../docs/i18n/es/SAMPLES.md)
+
 This example app is a platform sample gallery for the SignInputKit SDK
 (`slr_input_kit`). It shows how the same sign-language input widget can be
 prepared for Android, iPhone, iPad, Web, Windows, macOS/OSX, and Linux while
@@ -26,8 +28,9 @@ The shared runtime architecture and SignGemma-compatible demo flow are documente
 Run the mock GPU server and Spring bridge from the repository root:
 
 ```bash
+./scripts/setup_mock_venv.sh
 cd sample/backend/model_server
-python main.py
+.venv/bin/python main.py
 ```
 
 ```bash

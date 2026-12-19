@@ -6,12 +6,12 @@
 
 | 파일 | 기능 | 주요 선언 | SHA-256 |
 |---|---|---|---|
-| `PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `60ee2bb7f8ed` |
-| `PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `3da0e6e93638` |
-| `README.md` | Embedded documentation | — | `5757d5ebc385` |
-| `SIGN_GEMMA_RESEARCH.md` | SignGemma Research Notes | `LandmarkFrame` | `309cc6f4ece6` |
-| `SIGN_GEMMA_RESEARCH_KO.md` | SignGemma 조사 노트 | `LandmarkFrame` | `8b9fce3878ab` |
-| `SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL_KO.md` | AI 수어 입력 라이브러리 구현 검토 및 청각장애인 활용 제안 | `SignRecognitionMode`, `class` | `ed9ecef61468` |
+| `PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `1d95f166a5a4` |
+| `PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `f2e509cf826b` |
+| `README.md` | Embedded documentation | — | `8161689a1449` |
+| `SIGN_GEMMA_RESEARCH.md` | SignGemma Research Notes | `LandmarkFrame` | `df1ba82112dc` |
+| `SIGN_GEMMA_RESEARCH_KO.md` | SignGemma 조사 노트 | `LandmarkFrame` | `194b348cb0a1` |
+| `SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL_KO.md` | AI 수어 입력 라이브러리 구현 검토 및 청각장애인 활용 제안 | `SignRecognitionMode`, `class` | `29ed5891d88d` |
 
 ## 분석 규칙
 

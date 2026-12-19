@@ -239,13 +239,14 @@ public class AsyncInferenceService {
     }
 
     private boolean shouldRefine(TranslationResult rawResult) {
-        if (!refinementEnabled || !rawResult.getIsFinal() || "mock".equals(rawResult.getEngineMode())) {
+        if (!refinementEnabled || !rawResult.getIsFinal() || !"real".equals(rawResult.getEngineMode())) {
             return false;
         }
         if (rawResult.getText() == null || rawResult.getText().isBlank()) {
             return false;
         }
-        if (rawResult.getConfidence() < minConfidenceForRefinement) {
+        if (!Float.isFinite(rawResult.getConfidence()) || rawResult.getConfidence() > 1.0f
+                || rawResult.getConfidence() < minConfidenceForRefinement) {
             return false;
         }
 

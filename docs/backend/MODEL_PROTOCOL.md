@@ -1,5 +1,7 @@
 # SignBridge Model Protocol
 
+[한국어](../i18n/ko/MODEL_PROTOCOL.md) · [English](../i18n/en/MODEL_PROTOCOL.md) · [日本語](../i18n/ja/MODEL_PROTOCOL.md) · [简体中文](../i18n/zh/MODEL_PROTOCOL.md) · [Français](../i18n/fr/MODEL_PROTOCOL.md) · [Deutsch](../i18n/de/MODEL_PROTOCOL.md) · [Español](../i18n/es/MODEL_PROTOCOL.md)
+
 This document defines the stable contract between the SignBridge backend and
 model-serving backends. The goal is to keep the backend SPI identical across
 spoken languages and sign languages while allowing each model backend to select
@@ -176,6 +178,7 @@ Model backends should return:
   "session_id": "sample-en",
   "text": "Nice to meet you.",
   "is_final": true,
+  "engine_mode": "real",
   "confidence": 0.94,
   "processing_time_ms": 128,
   "model_version": "sign-gemma",
@@ -187,9 +190,7 @@ Model backends should return:
 }
 ```
 
-The current bridge requires `session_id`, `text`, `is_final`, `confidence`, and
-`error`. The protocol metadata fields may be echoed by the model backend for
-observability and debugging.
+Use `engine_mode=real` for trained model output. A successful real response needs a nonempty session ID, an explicit final flag and a finite confidence in [0, 1]. Use `engine_mode=mock` and zero confidence for simulated output. Echoed protocol and language metadata must match the request.
 
 ## Sign Gemma-Compatible Model Spec
 
@@ -336,7 +337,7 @@ The LLM refinement layer uses the same `InferenceContext`.
 
 - `ko`/`ksl` prompts refine sign keywords into natural Korean.
 - `en`/`asl` prompts refine sign keywords into natural English.
-- Refinement is still limited to final, high-confidence, non-system messages.
+- Refinement is still limited to real, final, high-confidence, non-system messages.
 
 ## Versioning Rules
 

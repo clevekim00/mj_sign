@@ -6,19 +6,19 @@
 
 | 파일 | 기능 | 주요 선언 | SHA-256 |
 |---|---|---|---|
-| `API_SPI_REFERENCE.md` | SignBridge API / SPI Reference | `class` | `8c772b8a56fb` |
-| `LANGUAGE_MODEL_GUIDE.md` | Language Model Onboarding Guide | `SignLanguageContext` | `47a692a9b8ec` |
-| `MODEL_PROTOCOL.md` | SignBridge Model Protocol | — | `53f64654f737` |
-| `PROJECT_ARCHITECTURE.md` | SignBridge Project Architecture | — | `81ac845e596a` |
-| `PROJECT_ARCHITECTURE_KO.md` | SignBridge 프로젝트 아키텍처 | — | `f5293a2cceb7` |
-| `PROMPT_LLM_INTEGRATION.md` | Development Prompt: Gemma 2 LLM Integration | — | `206604355256` |
-| `README.md` | Backend documentation | — | `432cbd40ccdc` |
-| `REVIEW_AND_ENHANCEMENT_PLAN.md` | SignBridge Review And Enhancement Plan | — | `544a9ff0e6ac` |
-| `SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL_KO.md` | 서버 스트리밍 수어 인식 구조와 프로토콜 | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `ClientStreamChunkV2` | `1857e79de235` |
-| `SIGN_GEMMA_APP_DEMO.md` | SignGemma Spring Boot + Cross-Platform App Demo | — | `72579621500d` |
-| `SIGN_GEMMA_APP_DEMO_KO.md` | SignGemma Spring Boot + Cross-Platform App Demo | — | `6bde92bdb0f5` |
-| `SIGN_SYNTHESIS_DESIGN.md` | SignBridge T2S / STS Design | — | `0d8d841bc1a2` |
-| `SIGN_SYNTHESIS_DESIGN_KO.md` | SignBridge T2S / STS 설계 | — | `f6f25f59ab6d` |
+| `API_SPI_REFERENCE.md` | SignBridge API / SPI Reference | `class` | `9b55e07cdd9d` |
+| `LANGUAGE_MODEL_GUIDE.md` | Language Model Onboarding Guide | `SignLanguageContext` | `0142a414c78b` |
+| `MODEL_PROTOCOL.md` | SignBridge Model Protocol | — | `2400a10f14b1` |
+| `PROJECT_ARCHITECTURE.md` | SignBridge Project Architecture | — | `dbd22e9b60f0` |
+| `PROJECT_ARCHITECTURE_KO.md` | SignBridge 프로젝트 아키텍처 | — | `bb59c4e895ab` |
+| `PROMPT_LLM_INTEGRATION.md` | Development Prompt: Gemma 2 LLM Integration | — | `154b57c89c21` |
+| `README.md` | Backend documentation | — | `f207fad51c14` |
+| `REVIEW_AND_ENHANCEMENT_PLAN.md` | SignBridge Review And Enhancement Plan | — | `1556ce0c0b27` |
+| `SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL_KO.md` | 서버 스트리밍 수어 인식 구조와 프로토콜 | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `ClientStreamChunkV2` | `7b3e345cea5e` |
+| `SIGN_GEMMA_APP_DEMO.md` | SignGemma Spring Boot + Cross-Platform App Demo | — | `61141707a21c` |
+| `SIGN_GEMMA_APP_DEMO_KO.md` | SignGemma Spring Boot + Cross-Platform App Demo | — | `740f2ba63828` |
+| `SIGN_SYNTHESIS_DESIGN.md` | SignBridge T2S / STS Design | — | `a6c3dc208d41` |
+| `SIGN_SYNTHESIS_DESIGN_KO.md` | SignBridge T2S / STS 설계 | — | `e6940cf54aed` |
 
 ## 분석 규칙
 

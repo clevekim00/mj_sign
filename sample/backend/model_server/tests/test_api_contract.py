@@ -98,6 +98,29 @@ class ApiContractTest(unittest.TestCase):
         self.assertEqual("mock-v1", response["model_version"])
         self.assertEqual("ksl", response["sign_language"])
 
+    def test_seven_mock_routes_do_not_enable_real_languages(self):
+        chunk = landmark_pb2.ClientStreamChunk(session_id="demo")
+        chunk.frames.add(timestamp_ms=1)
+        for sign, language in zip("ksl asl jsl csl lsf dgs lse".split(), "ko en ja zh fr de es".split()):
+            request = main.InferenceRequest(session_id="demo", sign_language=sign,
+                protobuf_b64=base64.b64encode(chunk.SerializeToString()).decode("ascii"))
+            result = asyncio.run(main.recognize_sign(request))
+            self.assertEqual(result["locale"][:2], language)
+            self.assertEqual(result["engine_mode"], "mock")
+            self.assertEqual(result["confidence"], 0)
+        with patch.object(main, "USE_REAL_MODEL", True), patch.dict(main.os.environ, {"SIGN_RECOGNITION_PROFILES": "sign-gemma-ko"}):
+            self.assertEqual(main.health_check()["loaded_profiles"], ["sign-gemma-ko"])
+            with self.assertRaises(HTTPException) as error:
+                asyncio.run(main.recognize_sign(request))
+            self.assertEqual(error.exception.status_code, 400)
+
+    def test_checkpoint_default_only_advertises_enabled_routes(self):
+        with patch.object(main, "USE_REAL_MODEL", True), patch.dict(main.os.environ, {"SIGN_RECOGNITION_PROFILES": "sign-gemma"}):
+            self.assertEqual(main.health_check()["default_profile"], "sign-gemma")
+            main.os.environ["SIGN_RECOGNITION_PROFILES"] = "invalid"
+            self.assertIsNone(main.health_check()["default_profile"])
+            self.assertEqual(main.readiness_check().status_code, 503)
+
     def test_profile_selection_and_segment(self):
         chunk = landmark_pb2.ClientStreamChunk(session_id="one", segment_id="first")
         chunk.frames.add(timestamp_ms=1)

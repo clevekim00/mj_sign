@@ -2,18 +2,13 @@ package com.mj.sign.service
 
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.stereotype.Service
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 
 /**
- * AI 모델(Gemma 2)과의 통신을 담당하는 서비스 인터페이스
- */
-interface AiTranslationProvider {
-    fun generateResponse(systemPrompt: String, userPrompt: String): String
-}
-
-/**
- * Spring AI ChatClient를 사용하여 Ollama 서버의 Gemma 2 모델과 통신하는 구현체
+ * Spring AI ChatClient를 사용하여 Ollama 서버의 Gemma 모델과 통신하는 구현체
  */
 @Service
+@ConditionalOnProperty(name = ["sign.translation.provider"], havingValue = "ollama", matchIfMissing = true)
 class GemmaService(
     chatClientBuilder: ChatClient.Builder
 ) : AiTranslationProvider {
@@ -25,6 +20,6 @@ class GemmaService(
             .system(systemPrompt)
             .user(userPrompt)
             .call()
-            .content() ?: "번역된 문장을 생성할 수 없습니다."
+            .content() ?: ""
     }
 }

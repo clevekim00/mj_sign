@@ -150,7 +150,7 @@ class SignGemmaBridgeEvent {
       engineMode: json['engine_mode'] as String? ?? '',
       modelVersion: json['model_version'] as String? ?? '',
       segmentId: json['segment_id'] as String? ?? '',
-      isFinal: json['is_final'] as bool? ?? eventType != 'status',
+      isFinal: json['is_final'] as bool? ?? false,
       confidence: (json['confidence'] as num?)?.toDouble() ?? 0,
     );
   }

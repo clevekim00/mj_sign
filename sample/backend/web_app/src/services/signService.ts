@@ -1,21 +1,22 @@
+import { profiles, streamQuery, type BridgeEvent, type Profile } from "./input";
 import { HandLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
 import * as $proto from "../proto/landmark";
 
 // 1. WebSocket Bridge Service
 export class SignBridgeClient {
   private socket: WebSocket | null = null;
-  private onMessageCallback: (data: any) => void = () => {};
+  private onMessageCallback: (data: BridgeEvent) => void = () => {};
   private onErrorCallback: (err: any) => void = () => {};
   private onOpenCallback: () => void = () => {};
   private onCloseCallback: () => void = () => {};
   private chunkSequence = 0;
   private segmentId = crypto.randomUUID();
 
-  connect(url?: string) {
+  connect(url?: string, profile: Profile = profiles[0]) {
     const scheme = window.location.protocol === "https:" ? "wss" : "ws";
     const bridgeHost = import.meta.env.VITE_SIGN_BRIDGE_HOST || "127.0.0.1:8080";
     const bridgeUrl = url
-      ?? `${scheme}://${bridgeHost}/ws/sign?locale=ko-KR&sign_language=ksl&model_profile=sign-gemma-ko&protocol_version=signbridge-model-v1&stream_protocol_version=signbridge-stream-v2`;
+      ?? `${scheme}://${bridgeHost}/ws/sign?${streamQuery(profile)}`;
     console.log(`Attempting to connect to Bridge: ${bridgeUrl}`);
     try {
       this.socket = new WebSocket(bridgeUrl);
@@ -27,14 +28,12 @@ export class SignBridgeClient {
       };
     } catch (e: any) {
       console.error("Critical: WebSocket Creation Failed", e);
-      window.alert(`Security Block detected!\nMessage: ${e.message}\nURL: ${bridgeUrl}\n\n이 메시지가 뜨면 브라우저 보안 정책이 로컬 Bridge 접근을 차단한 것입니다.`);
       this.onErrorCallback(e);
       return;
     }
 
     this.socket.onerror = (error) => {
       console.error("%c BRIDGE ERROR ", "background: #ef4444; color: #fff; font-weight: bold;", error);
-      window.alert(`Bridge Connection Failed!\nreadyState: ${this.socket?.readyState}\nURL: ${bridgeUrl}\nError: ${JSON.stringify(error) || "Connection Blocked"}\n\n주의: Mac 방화벽이나 VPN이 켜져 있는지 확인해 주세요.`);
       this.onErrorCallback(error);
     };
 
@@ -54,7 +53,7 @@ export class SignBridgeClient {
     };
   }
 
-  onResult(callback: (data: any) => void) {
+  onResult(callback: (data: BridgeEvent) => void) {
     this.onMessageCallback = callback;
   }
 
@@ -130,19 +129,36 @@ export class SignBridgeClient {
 export class SignMLService {
   private handLandmarker: HandLandmarker | null = null;
 
+  private loading?: Promise<void>;
+  private revision = 0;
+
   async init() {
+    if (!this.loading) this.loading = this.load(this.revision).finally(() => { this.loading = undefined; });
+    return this.loading;
+  }
+
+  close() {
+    this.revision++;
+    this.handLandmarker?.close();
+    this.handLandmarker = null;
+  }
+
+  private async load(revision: number) {
     if (this.handLandmarker) return;
     const vision = await FilesetResolver.forVisionTasks(
       "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.34/wasm"
     );
-    this.handLandmarker = await HandLandmarker.createFromOptions(vision, {
+    const create = (delegate: "GPU" | "CPU") => HandLandmarker.createFromOptions(vision, {
       baseOptions: {
         modelAssetPath: `https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`,
-        delegate: "GPU"
+        delegate
       },
       runningMode: "VIDEO",
       numHands: 2
     });
+    const model = await create("GPU").catch(() => create("CPU"));
+    if (revision !== this.revision) model.close();
+    else this.handLandmarker = model;
   }
 
   detect(video: HTMLVideoElement, timestamp: number) {

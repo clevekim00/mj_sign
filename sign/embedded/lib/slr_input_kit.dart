@@ -1,3 +1,4 @@
+export 'src/sign_input_actions.dart';
 export 'src/sign_gemma_client.dart';
 export 'src/sign_recognition_engine.dart';
 export 'src/sign_bridge_status_client.dart';

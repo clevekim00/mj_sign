@@ -1,5 +1,7 @@
 # 서버 스트리밍 수어 인식 구조와 프로토콜
 
+[한국어](../i18n/ko/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [English](../i18n/en/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [日本語](../i18n/ja/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [简体中文](../i18n/zh/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [Français](../i18n/fr/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [Deutsch](../i18n/de/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md) · [Español](../i18n/es/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md)
+
 ## 1. 문서 목적
 
 이 문서는 `sign/backend`, `sign/common`, `sample/backend`의 실제 구현을 기준으로 다음 내용을 설명한다.
