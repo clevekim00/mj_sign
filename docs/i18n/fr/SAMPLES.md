@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Ouvrez `/input.html` sur le serveur Vite. Insérez une expression, signez ou dictez, puis copiez le message ou écoutez-le. Le sélecteur change les expressions, la voix et le profil serveur. L’interface reste en coréen.
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 Testez avec Node 24. Sur appareil, indiquez dans `VITE_SIGN_BRIDGE_HOST` un hôte et un port accessibles avant la compilation. Configurez WSS et les origines autorisées. Après la copie, ouvrez le projet Android ou iOS.
 
 ```sh

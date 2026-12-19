@@ -8,6 +8,12 @@ Server mode accepts a camera or a playable local video file and sends hand coord
 
 [SignInputTools](src/components/SignInputTools.tsx) connects an existing controlled input or textarea to sign capture, browser dictation and text-to-speech. Microphone support varies by WebView. Speech services may process text or audio remotely. The separate Text-to-Sign preview sends text to the bridge only on request.
 
+## Web input sample
+
+Run `npm run dev` from this directory and open `/input.html` on the local Vite address. The studio links to the same page. [InputComposer.tsx](src/InputComposer.tsx) connects the shared [SignInputTools](src/components/SignInputTools.tsx) controls to a 500-character field. Try inserting a phrase, selecting a word to replace, copying the message and reading it aloud. Changing the language switches the phrase list, voice locale and server profile. The interface stays in Korean.
+
+Run `npm run build:input` to create `dist/LinguaSign.html` for direct opening. The first use of hand tracking requires an internet connection. Use localhost or HTTPS if file permissions prevent media access. The personal vocabulary works without a backend. Server mode needs the configured bridge and an actual model for insertable results.
+
 ## Project Architecture
 
 The shared runtime architecture and SignGemma-compatible demo flow are documented in [PROJECT_ARCHITECTURE.md](../../../docs/backend/PROJECT_ARCHITECTURE.md). The Spring Boot + cross-platform app demo guide is [SIGN_GEMMA_APP_DEMO.md](../../../docs/backend/SIGN_GEMMA_APP_DEMO.md). Korean versions are available in [PROJECT_ARCHITECTURE_KO.md](../../../docs/backend/PROJECT_ARCHITECTURE_KO.md) and [SIGN_GEMMA_APP_DEMO_KO.md](../../../docs/backend/SIGN_GEMMA_APP_DEMO_KO.md).

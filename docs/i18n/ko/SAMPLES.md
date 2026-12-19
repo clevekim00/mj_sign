@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Vite 주소에서 `/input.html`을 열면 웹 입력창을 시험할 수 있습니다. 자주 쓰는 표현을 누르거나 수어·음성으로 입력한 뒤 복사하거나 읽어 보세요. 상단 언어 선택은 표현 목록과 음성, 서버 인식에 적용됩니다. 화면은 한국어입니다.
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 Node 24에서 테스트합니다. 실제 기기는 빌드 전 `VITE_SIGN_BRIDGE_HOST`에 접속 가능한 호스트와 포트를 지정하고 WSS와 허용 출처를 설정합니다. 복사 후 Android 또는 iOS 프로젝트를 엽니다.
 
 ```sh

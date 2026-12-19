@@ -10,9 +10,10 @@ export class SignBridgeClient {
   private onOpenCallback: () => void = () => {};
   private onCloseCallback: () => void = () => {};
   private chunkSequence = 0;
-  private segmentId = crypto.randomUUID();
+  private segmentId = '';
 
   connect(url?: string, profile: Profile = profiles[0]) {
+    this.segmentId = crypto.randomUUID();
     const scheme = window.location.protocol === "https:" ? "wss" : "ws";
     const bridgeHost = import.meta.env.VITE_SIGN_BRIDGE_HOST || "127.0.0.1:8080";
     const bridgeUrl = url
@@ -119,7 +120,7 @@ export class SignBridgeClient {
       this.socket.onopen = this.socket.onmessage = this.socket.onerror = this.socket.onclose = null;
       this.socket.close();
     }
-    this.segmentId = crypto.randomUUID();
+    this.segmentId = '';
     this.socket = null;
     this.chunkSequence = 0;
   }

@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Open `/input.html` on the Vite origin. Insert a phrase, sign or dictate, then copy the message or read it aloud. The selector changes phrases, speech and the server profile. Controls are in Korean.
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 Use Node 24 for tests. For devices, set `VITE_SIGN_BRIDGE_HOST` to a reachable host and port before building. Configure WSS and allowed origins. Open the Android or iOS project after copying.
 
 ```sh

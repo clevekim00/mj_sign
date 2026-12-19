@@ -47,3 +47,5 @@ details svg { width: 100%; max-height: 260px; }
 @media(max-width: 850px) { main { grid-template-columns: minmax(0,1fr); } header { margin-bottom: 16px; } }
 
 .pick:has(input:disabled) { opacity: .55; cursor: default; }
+
+.sample-link { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }

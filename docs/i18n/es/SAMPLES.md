@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Abre `/input.html` en Vite. Prueba frases, signos o dictado y copia el mensaje o escúchalo. El idioma cambia las frases, la voz y el perfil del servidor. La interfaz está en coreano.
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 Usa Node 24 para las pruebas. Para dispositivos físicos, configura un host y puerto accesibles en `VITE_SIGN_BRIDGE_HOST` antes de compilar. Configura WSS y los orígenes permitidos. Tras copiar, abre el proyecto Android o iOS.
 
 ```sh

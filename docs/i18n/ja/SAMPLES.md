@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Viteの `/input.html` で定型文・手話・音声の入力、コピーと読み上げを試せます。言語選択は定型文、音声、サーバー認識に反映されます。画面は韓国語です。
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 テストはNode 24で行います。実機ではビルド前に `VITE_SIGN_BRIDGE_HOST` に接続可能なホストとポートを設定します。WSSと許可オリジンを設定し、コピー後にAndroidかiOSのプロジェクトを開きます。
 
 ```sh

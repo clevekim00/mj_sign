@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+打开 Vite 的 `/input.html`，试用常用语、手语和语音输入，然后复制或朗读消息。语言选项会切换常用语、语音及服务器识别配置。界面为韩语。
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 使用 Node 24 测试。真机运行前，将 `VITE_SIGN_BRIDGE_HOST` 设为可访问的主机和端口，配置 WSS 和允许的来源。构建并复制后打开 Android 或 iOS 项目。
 
 ```sh

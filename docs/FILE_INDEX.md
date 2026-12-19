@@ -37,7 +37,7 @@
 | `i18n/de/PROMPT_LLM_INTEGRATION.md` | Ursprünglicher Gemma-2-Auftrag | — | `d33835b64a90` |
 | `i18n/de/README.md` | SignBridge-Handbuch | — | `04abf5e07afb` |
 | `i18n/de/REVIEW_AND_ENHANCEMENT_PLAN.md` | Technische Prüfung und Prioritäten | — | `c436a938f113` |
-| `i18n/de/SAMPLES.md` | Web- und App-Beispiele ausführen | — | `649c29e36a16` |
+| `i18n/de/SAMPLES.md` | Web- und App-Beispiele ausführen | — | `af6365cf4eba` |
 | `i18n/de/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | Streaming und Fehlerbehebung | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `61ecbf922d2f` |
 | `i18n/de/SIGN_GEMMA_APP_DEMO.md` | Server und App ausprobieren | — | `d271b55de761` |
 | `i18n/de/SIGN_GEMMA_RESEARCH.md` | Recherche zu SignGemma | `LandmarkFrame` | `63a87541b70d` |
@@ -56,7 +56,7 @@
 | `i18n/en/PROMPT_LLM_INTEGRATION.md` | Original Gemma 2 integration brief | — | `8b24592d0474` |
 | `i18n/en/README.md` | SignBridge handbook | — | `db8313d40906` |
 | `i18n/en/REVIEW_AND_ENHANCEMENT_PLAN.md` | Implementation review and priorities | — | `2cfbe55d801f` |
-| `i18n/en/SAMPLES.md` | Run the web and app samples | — | `760f0b0fe5e9` |
+| `i18n/en/SAMPLES.md` | Run the web and app samples | — | `7fb10cb45b46` |
 | `i18n/en/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | Streaming and error recovery | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `6239bb9551cd` |
 | `i18n/en/SIGN_GEMMA_APP_DEMO.md` | Run the server and app demo | — | `fb154ac9ef1b` |
 | `i18n/en/SIGN_GEMMA_RESEARCH.md` | SignGemma research notes | `LandmarkFrame` | `eb4c7c830e77` |
@@ -75,7 +75,7 @@
 | `i18n/es/PROMPT_LLM_INTEGRATION.md` | Propuesta inicial para Gemma 2 | — | `39a28db56940` |
 | `i18n/es/README.md` | Guía de SignBridge | — | `f01b09589e61` |
 | `i18n/es/REVIEW_AND_ENHANCEMENT_PLAN.md` | Revisión y prioridades de mejora | — | `9b49562b8fe2` |
-| `i18n/es/SAMPLES.md` | Ejecutar los ejemplos web y móviles | — | `e06a41ca3567` |
+| `i18n/es/SAMPLES.md` | Ejecutar los ejemplos web y móviles | — | `015afa42ddc8` |
 | `i18n/es/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | Transmisión y recuperación de errores | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `de30265152ea` |
 | `i18n/es/SIGN_GEMMA_APP_DEMO.md` | Demostración del servidor y la aplicación | — | `30bd22d61314` |
 | `i18n/es/SIGN_GEMMA_RESEARCH.md` | Notas de investigación sobre SignGemma | `LandmarkFrame` | `9d230dcadded` |
@@ -94,7 +94,7 @@
 | `i18n/fr/PROMPT_LLM_INTEGRATION.md` | Cahier des charges initial de Gemma 2 | — | `97cecbd6026c` |
 | `i18n/fr/README.md` | Guide de SignBridge | — | `b9505c8919b9` |
 | `i18n/fr/REVIEW_AND_ENHANCEMENT_PLAN.md` | Revue technique et priorités | — | `6dda137b37a2` |
-| `i18n/fr/SAMPLES.md` | Exécuter les exemples web et mobiles | — | `e7040a0e3dbe` |
+| `i18n/fr/SAMPLES.md` | Exécuter les exemples web et mobiles | — | `832bc3e196d1` |
 | `i18n/fr/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | Flux en temps réel et reprise sur erreur | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `903b5742343f` |
 | `i18n/fr/SIGN_GEMMA_APP_DEMO.md` | Démonstration du serveur et de l’application | — | `2aee8a9bab51` |
 | `i18n/fr/SIGN_GEMMA_RESEARCH.md` | Notes de recherche sur SignGemma | `LandmarkFrame` | `bc4a8440b5ba` |
@@ -113,7 +113,7 @@
 | `i18n/ja/PROMPT_LLM_INTEGRATION.md` | 初期のGemma 2開発依頼 | — | `caef7ed15f22` |
 | `i18n/ja/README.md` | SignBridge ガイド | — | `60a14c1ae6e5` |
 | `i18n/ja/REVIEW_AND_ENHANCEMENT_PLAN.md` | 実装レビューと改善の優先順位 | — | `65f49640cb62` |
-| `i18n/ja/SAMPLES.md` | ウェブとアプリのサンプル実行 | — | `b3f0b3d93fa1` |
+| `i18n/ja/SAMPLES.md` | ウェブとアプリのサンプル実行 | — | `545c553bc8ff` |
 | `i18n/ja/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | ストリーミングとエラー対処 | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `ce882271aad8` |
 | `i18n/ja/SIGN_GEMMA_APP_DEMO.md` | サーバーとアプリのデモ | — | `f2b1cb5945dd` |
 | `i18n/ja/SIGN_GEMMA_RESEARCH.md` | SignGemma 調査記録 | `LandmarkFrame` | `559b0a42de28` |
@@ -132,7 +132,7 @@
 | `i18n/ko/PROMPT_LLM_INTEGRATION.md` | 초기 Gemma 2 개발 요청서 | — | `b0930c1200d8` |
 | `i18n/ko/README.md` | SignBridge 안내서 | — | `4032c7040106` |
 | `i18n/ko/REVIEW_AND_ENHANCEMENT_PLAN.md` | 구현 점검과 개선 순서 | — | `b2e9e10bb286` |
-| `i18n/ko/SAMPLES.md` | 웹·앱 샘플 실행 | — | `1d3ece7b36bd` |
+| `i18n/ko/SAMPLES.md` | 웹·앱 샘플 실행 | — | `b60d2a31b526` |
 | `i18n/ko/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | 실시간 전송과 오류 복구 | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `e1d3a04de216` |
 | `i18n/ko/SIGN_GEMMA_APP_DEMO.md` | 서버와 앱 데모 | — | `61b634374695` |
 | `i18n/ko/SIGN_GEMMA_RESEARCH.md` | SignGemma 조사 기록 | `LandmarkFrame` | `1b7b354d3ec6` |
@@ -152,7 +152,7 @@
 | `i18n/zh/PROMPT_LLM_INTEGRATION.md` | 早期 Gemma 2 开发需求 | — | `10f16a59c48b` |
 | `i18n/zh/README.md` | SignBridge 指南 | — | `289a927e15bd` |
 | `i18n/zh/REVIEW_AND_ENHANCEMENT_PLAN.md` | 实现审查与改进顺序 | — | `5a6d41cd61ae` |
-| `i18n/zh/SAMPLES.md` | 运行网页和应用示例 | — | `ec8424d99adb` |
+| `i18n/zh/SAMPLES.md` | 运行网页和应用示例 | — | `9846726e996d` |
 | `i18n/zh/SERVER_STREAMING_ARCHITECTURE_AND_PROTOCOL.md` | 流式传输与错误恢复 | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `44386001bfec` |
 | `i18n/zh/SIGN_GEMMA_APP_DEMO.md` | 运行服务器和应用示例 | — | `8d3681fab17b` |
 | `i18n/zh/SIGN_GEMMA_RESEARCH.md` | SignGemma 调研记录 | `LandmarkFrame` | `298a375ca8d1` |

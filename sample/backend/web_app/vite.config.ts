@@ -14,6 +14,10 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        input: fileURLToPath(new URL('./input.html', import.meta.url)),
+      },
       output: {
         codeSplitting: {
           groups: [

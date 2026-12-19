@@ -1,5 +1,5 @@
 // Bind to an existing controlled input or textarea without replacing the host form.
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Hand, Mic, Volume2, Square, Plus } from 'lucide-react';
 import { insertText } from '../services/input';
 
@@ -25,10 +25,12 @@ type Props = {
   onToggleSign: () => void;
   suggestion: string;
   onAccept: () => void;
+  extraActions?: ReactNode;
+  signPanel?: boolean;
   onListening?: (active: boolean) => void;
 };
 
-export function SignInputTools({field, onChange, locale, active, onToggleSign, suggestion, onAccept, onListening}: Props) {
+export function SignInputTools({field, onChange, locale, active, onToggleSign, suggestion, onAccept, onListening, extraActions, signPanel}: Props) {
   const mic = useRef<Recognizer | null>(null);
   const voice = useRef<SpeechSynthesisUtterance | null>(null);
   const [listening, setListening] = useState(false);
@@ -164,10 +166,11 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
       if (insert(suggestion)) onAccept();
     }}><Plus size={18}/>후보 넣기 · {suggestion}</button>}
     <div className="tool-row">
-      <button type="button" onClick={onToggleSign} disabled={listening} aria-pressed={active}>
-        <Hand size={19}/>{active ? '수어 중지' : '수어 입력'}</button>
+      <button type="button" onClick={() => { setNotice(''); onToggleSign(); }} disabled={listening} aria-pressed={active} aria-expanded={signPanel ? active : undefined}>
+        <Hand size={19}/>{active ? (signPanel ? '수어 닫기' : '수어 중지') : '수어 입력'}</button>
       <button type="button" onClick={dictate} disabled={speaking || active} aria-pressed={listening}>
         <Mic size={19}/>{listening ? '듣기 취소' : '음성 입력'}</button>
+      {extraActions}
       <button type="button" onClick={speak} disabled={listening} aria-pressed={speaking}>
         {speaking ? <Square size={18}/> : <Volume2 size={19}/>}{speaking ? '재생 중지' : '읽어주기'}</button>
     </div>

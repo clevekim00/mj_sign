@@ -14,6 +14,10 @@ npm ci
 npm run dev
 ```
 
+Öffnen Sie `/input.html` auf dem Vite-Server. Nutzen Sie Textbausteine, Gebärden oder Diktat, um die Nachricht zu kopieren oder vorlesen zu lassen. Die Sprachwahl ändert Textbausteine, Sprache und Serverprofil. Die Oberfläche bleibt Koreanisch.
+
+[InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
+
 Testen Sie mit Node 24. Setzen Sie `VITE_SIGN_BRIDGE_HOST` vor dem Build auf einen erreichbaren Host samt Port. Konfigurieren Sie WSS und zulässige Ursprünge. Öffnen Sie nach dem Kopieren das Android- oder iOS-Projekt.
 
 ```sh
