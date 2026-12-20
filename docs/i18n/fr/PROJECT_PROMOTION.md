@@ -4,6 +4,12 @@
 
 [Guide utilisateur et développeur](README.md) · [SignBridge](../../../README_fr.md)
 
+**Pourquoi ajouter un bouton pour signer à côté du micro ?**
+
+En regardant le micro dans une messagerie, je me suis demandé pourquoi on pouvait dicter un message sans pouvoir le signer. Un service qui ne fonctionne qu’à la voix risque d’exclure de la conversation les personnes sourdes qui signent. J’ai pensé à la tristesse ou à la colère que cette exclusion pouvait susciter.
+
+Pour moi, il est juste que chacun puisse participer dans sa langue, qu’on parle ou qu’on signe. J’ai créé LinguaSign pour y contribuer à mon échelle, en commençant par le champ de saisie.
+
 LinguaSign ajoute deux boutons au champ de saisie pour signer ou dicter. Vérifiez le mot proposé, modifiez votre message et choisissez de le faire lire à voix haute si vous le souhaitez.
 
 Enregistrez une salutation habituelle. Refaites le geste, vérifiez le mot proposé et insérez-le dans votre message. Vous gardez la main sur chaque mot avant la lecture vocale.

@@ -4,6 +4,8 @@
 
 **[User and developer guide](docs/i18n/en/README.md)**
 
+**If you can dictate a message, you should be able to sign it, too.** I started SignBridge because I believe Deaf people who sign deserve the same chance to join everyday conversations in their own language. I wanted to help make that possible, even in a small way.
+
 **Sign, review the text and choose whether to read it aloud.** Try the [React and Capacitor sample](sample/backend/web_app/README.md) with your own isolated Korean Sign Language examples. All seven server routes use mock responses by default. Continuous recognition requires a trained model.
 
 [Input guide](docs/i18n/en/SIGN_INPUT_GUIDE.md) · [MJ Hub setup](docs/i18n/en/LLM.md) · [Facebook, X and Threads copy in seven languages](docs/SOCIAL_POSTS.md)

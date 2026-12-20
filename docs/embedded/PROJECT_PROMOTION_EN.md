@@ -2,6 +2,12 @@
 
 [한국어](../i18n/ko/PROJECT_PROMOTION.md) · [English](../i18n/en/PROJECT_PROMOTION.md) · [日本語](../i18n/ja/PROJECT_PROMOTION.md) · [简体中文](../i18n/zh/PROJECT_PROMOTION.md) · [Français](../i18n/fr/PROJECT_PROMOTION.md) · [Deutsch](../i18n/de/PROJECT_PROMOTION.md) · [Español](../i18n/es/PROJECT_PROMOTION.md)
 
+**Why there’s a sign language button next to the microphone**
+
+Looking at the microphone in a message box, I wondered why I could speak a message but couldn’t sign one. I thought about how a voice-only service can leave Deaf signers out of the conversation, and how hurtful or frustrating that exclusion might feel.
+
+To me, fairness means having the same chance to take part, whether you speak or sign. I started LinguaSign to make a small contribution toward that goal, starting with the message box.
+
 A sign button next to the microphone lets users review a suggestion, edit their message and choose whether to hear it aloud. The web prototype matches individual Korean Sign Language examples recorded by the user. Seven server routes are available for integration tests. Continuous translation remains experimental and needs separate model weights.
 
 [Web demo](../../sample/backend/web_app/README.md) · [Social copy in seven languages](../SOCIAL_POSTS.md)
@@ -21,10 +27,7 @@ troubleshooting.
 
 ## One-Line Pitch
 
-LinguaSign is a cross-platform sign language input product powered by the
-SignBridge platform. It connects sign input to mobile, web, desktop, and backend
-services while leaving room for language-specific SignGemma-compatible model
-profiles.
+Our goal for LinguaSign is a sign language button beside the microphone wherever people can dictate a message.
 
 ## Promotion Message
 
@@ -235,6 +238,4 @@ operational dashboards, and dataset-backed evaluation.
 
 ## Message
 
-LinguaSign is not just a sign-recognition model demo. Its goal is to make the
-whole path usable: sign input on real devices, stable SignBridge routing,
-swappable model serving, and natural text output that applications can adopt.
+The person writing a message should get to choose the language, the words and whether the message is read aloud. Our goal is to give people who sign those same choices on the web and in apps.

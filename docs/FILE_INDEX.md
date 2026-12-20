@@ -20,8 +20,8 @@
 | `backend/SIGN_SYNTHESIS_DESIGN.md` | SignBridge T2S / STS Design | — | `a6c3dc208d41` |
 | `backend/SIGN_SYNTHESIS_DESIGN_KO.md` | SignBridge T2S / STS 설계 | — | `e6940cf54aed` |
 | `DUAL_MODE_SIGN_RECOGNITION_DESIGN_KO.md` | SignBridge 이중 실행 모드 개선 설계 | — | `1a398dc0f8d8` |
-| `embedded/PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `1d95f166a5a4` |
-| `embedded/PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `f2e509cf826b` |
+| `embedded/PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `42417925928e` |
+| `embedded/PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `dac423297c11` |
 | `embedded/README.md` | Embedded documentation | — | `8161689a1449` |
 | `embedded/SIGN_GEMMA_RESEARCH.md` | SignGemma Research Notes | `LandmarkFrame` | `df1ba82112dc` |
 | `embedded/SIGN_GEMMA_RESEARCH_KO.md` | SignGemma 조사 노트 | `LandmarkFrame` | `194b348cb0a1` |
@@ -33,7 +33,7 @@
 | `i18n/de/MODEL_PROTOCOL.md` | Protokoll des Modellservers | `recognize` | `173e441bccde` |
 | `i18n/de/OPERATIONS.md` | Betrieb und Prüfung | — | `2b31832acba0` |
 | `i18n/de/PROJECT_ARCHITECTURE.md` | Systemarchitektur | — | `0b600c631dd7` |
-| `i18n/de/PROJECT_PROMOTION.md` | LinguaSign kennenlernen | — | `37cb7cddb72b` |
+| `i18n/de/PROJECT_PROMOTION.md` | LinguaSign kennenlernen | — | `8d42b3a7ff12` |
 | `i18n/de/PROMPT_LLM_INTEGRATION.md` | Ursprünglicher Gemma-2-Auftrag | — | `d33835b64a90` |
 | `i18n/de/README.md` | SignBridge-Handbuch | — | `04abf5e07afb` |
 | `i18n/de/REVIEW_AND_ENHANCEMENT_PLAN.md` | Technische Prüfung und Prioritäten | — | `c436a938f113` |
@@ -44,7 +44,7 @@
 | `i18n/de/SIGN_INPUT_GUIDE.md` | Nachrichten mit Gebärden oder Diktat schreiben | — | `da2c29b84494` |
 | `i18n/de/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | Barrierefreiheit und Evaluation | — | `2f1cc2cd2ca6` |
 | `i18n/de/SIGN_SYNTHESIS_DESIGN.md` | Gebärden aus Text oder Sprache erzeugen | — | `15fd2393daa3` |
-| `i18n/de/SOCIAL_POSTS.md` | Entwürfe für soziale Medien | — | `306d2db5bde6` |
+| `i18n/de/SOCIAL_POSTS.md` | Entwürfe für soziale Medien | — | `5b8e7594b719` |
 | `i18n/en/API_SPI_REFERENCE.md` | Input integration and API/SPI reference | `class` | `201cceb49172` |
 | `i18n/en/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | Switch between on-device and server recognition | — | `2d54295fb760` |
 | `i18n/en/LANGUAGE_MODEL_GUIDE.md` | Add a language and model | — | `9a612975c630` |
@@ -52,7 +52,7 @@
 | `i18n/en/MODEL_PROTOCOL.md` | Model server protocol | `recognize` | `a8cf414dfa7e` |
 | `i18n/en/OPERATIONS.md` | Operations and verification | — | `8ffa564dc8b5` |
 | `i18n/en/PROJECT_ARCHITECTURE.md` | System architecture | — | `e72e9d2c1b5e` |
-| `i18n/en/PROJECT_PROMOTION.md` | Introducing LinguaSign | — | `64984d5abbd7` |
+| `i18n/en/PROJECT_PROMOTION.md` | Introducing LinguaSign | — | `e1566e92f886` |
 | `i18n/en/PROMPT_LLM_INTEGRATION.md` | Original Gemma 2 integration brief | — | `8b24592d0474` |
 | `i18n/en/README.md` | SignBridge handbook | — | `db8313d40906` |
 | `i18n/en/REVIEW_AND_ENHANCEMENT_PLAN.md` | Implementation review and priorities | — | `2cfbe55d801f` |
@@ -63,7 +63,7 @@
 | `i18n/en/SIGN_INPUT_GUIDE.md` | Write a message by signing or dictating | — | `e2bd167f70a7` |
 | `i18n/en/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | Accessibility design and evaluation | — | `c0d7bed4939d` |
 | `i18n/en/SIGN_SYNTHESIS_DESIGN.md` | Generate signing motion from text or speech | — | `1a5888f84be6` |
-| `i18n/en/SOCIAL_POSTS.md` | Social media drafts | — | `5ca2d267d720` |
+| `i18n/en/SOCIAL_POSTS.md` | Social media drafts | — | `406a01463ea1` |
 | `i18n/es/API_SPI_REFERENCE.md` | Integración del campo y referencia de API y SPI | `class` | `0ec616f83a87` |
 | `i18n/es/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | Alternar entre reconocimiento local y remoto | — | `726cef2288cf` |
 | `i18n/es/LANGUAGE_MODEL_GUIDE.md` | Añadir un idioma y un modelo | — | `25ce1a0fa300` |
@@ -71,7 +71,7 @@
 | `i18n/es/MODEL_PROTOCOL.md` | Protocolo del servidor de modelos | `recognize` | `a2bfd8851afe` |
 | `i18n/es/OPERATIONS.md` | Operación y verificación | — | `178dc98fa855` |
 | `i18n/es/PROJECT_ARCHITECTURE.md` | Arquitectura del sistema | — | `64ad9a286ce4` |
-| `i18n/es/PROJECT_PROMOTION.md` | Presentación de LinguaSign | — | `5047e31a83a0` |
+| `i18n/es/PROJECT_PROMOTION.md` | Presentación de LinguaSign | — | `22568ce09f04` |
 | `i18n/es/PROMPT_LLM_INTEGRATION.md` | Propuesta inicial para Gemma 2 | — | `39a28db56940` |
 | `i18n/es/README.md` | Guía de SignBridge | — | `f01b09589e61` |
 | `i18n/es/REVIEW_AND_ENHANCEMENT_PLAN.md` | Revisión y prioridades de mejora | — | `9b49562b8fe2` |
@@ -82,7 +82,7 @@
 | `i18n/es/SIGN_INPUT_GUIDE.md` | Escribir mensajes con signos o dictado | — | `aa8be9be36b5` |
 | `i18n/es/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | Accesibilidad y evaluación | — | `d857f2e89369` |
 | `i18n/es/SIGN_SYNTHESIS_DESIGN.md` | Generar movimientos de signos a partir de texto o voz | — | `bc28f13fef13` |
-| `i18n/es/SOCIAL_POSTS.md` | Borradores para redes sociales | — | `f7348236762e` |
+| `i18n/es/SOCIAL_POSTS.md` | Borradores para redes sociales | — | `c2c1bd0e8860` |
 | `i18n/fr/API_SPI_REFERENCE.md` | Intégration du champ et référence API/SPI | `class` | `373ea590ebe8` |
 | `i18n/fr/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | Passer du traitement local au serveur | — | `9fd7a5a5c7c7` |
 | `i18n/fr/LANGUAGE_MODEL_GUIDE.md` | Ajouter une langue et un modèle | — | `dcda3aff2b62` |
@@ -90,7 +90,7 @@
 | `i18n/fr/MODEL_PROTOCOL.md` | Protocole du serveur de modèles | `recognize` | `e16652f19b51` |
 | `i18n/fr/OPERATIONS.md` | Exploitation et vérification | — | `3eeed3425352` |
 | `i18n/fr/PROJECT_ARCHITECTURE.md` | Architecture du système | — | `3dfe9cac86ca` |
-| `i18n/fr/PROJECT_PROMOTION.md` | Découvrir LinguaSign | — | `e8dd3ae0d27b` |
+| `i18n/fr/PROJECT_PROMOTION.md` | Découvrir LinguaSign | — | `cb24f5c295dd` |
 | `i18n/fr/PROMPT_LLM_INTEGRATION.md` | Cahier des charges initial de Gemma 2 | — | `97cecbd6026c` |
 | `i18n/fr/README.md` | Guide de SignBridge | — | `b9505c8919b9` |
 | `i18n/fr/REVIEW_AND_ENHANCEMENT_PLAN.md` | Revue technique et priorités | — | `6dda137b37a2` |
@@ -101,7 +101,7 @@
 | `i18n/fr/SIGN_INPUT_GUIDE.md` | Écrire un message en signant ou en dictant | — | `08050692cea5` |
 | `i18n/fr/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | Accessibilité et évaluation | — | `bdc2d335ddb7` |
 | `i18n/fr/SIGN_SYNTHESIS_DESIGN.md` | Générer des gestes à partir de texte ou de parole | — | `010a42ca5ea7` |
-| `i18n/fr/SOCIAL_POSTS.md` | Propositions de publications | — | `26a36c4483f5` |
+| `i18n/fr/SOCIAL_POSTS.md` | Propositions de publications | — | `0b3f207ba91f` |
 | `i18n/ja/API_SPI_REFERENCE.md` | 入力欄の統合とAPI・SPI | `class` | `a83c91e20aed` |
 | `i18n/ja/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | 端末内認識とサーバー認識の切り替え | — | `50fde3023126` |
 | `i18n/ja/LANGUAGE_MODEL_GUIDE.md` | 言語とモデルの追加 | — | `a2294d468c06` |
@@ -109,7 +109,7 @@
 | `i18n/ja/MODEL_PROTOCOL.md` | モデルサーバー通信仕様 | `recognize` | `a606b903a54c` |
 | `i18n/ja/OPERATIONS.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `77e48d7aa602` |
 | `i18n/ja/PROJECT_ARCHITECTURE.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `57be2aec301c` |
-| `i18n/ja/PROJECT_PROMOTION.md` | LinguaSignの紹介 | — | `cfbe4e5941c0` |
+| `i18n/ja/PROJECT_PROMOTION.md` | LinguaSignの紹介 | — | `33bec411b8ae` |
 | `i18n/ja/PROMPT_LLM_INTEGRATION.md` | 初期のGemma 2開発依頼 | — | `caef7ed15f22` |
 | `i18n/ja/README.md` | SignBridge ガイド | — | `60a14c1ae6e5` |
 | `i18n/ja/REVIEW_AND_ENHANCEMENT_PLAN.md` | 実装レビューと改善の優先順位 | — | `65f49640cb62` |
@@ -120,7 +120,7 @@
 | `i18n/ja/SIGN_INPUT_GUIDE.md` | 手話や音声でメッセージを書く | — | `98713cdd672d` |
 | `i18n/ja/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | アクセシビリティ設計と評価 | — | `e074c238780f` |
 | `i18n/ja/SIGN_SYNTHESIS_DESIGN.md` | テキスト・音声から手話動作を生成 | — | `0b3d4a526813` |
-| `i18n/ja/SOCIAL_POSTS.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `34556e9cefb3` |
+| `i18n/ja/SOCIAL_POSTS.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `b776340032f2` |
 | `i18n/ko/API_SPI_REFERENCE.md` | 입력창 통합과 API·SPI | `class` | `8b40ff52bc6a` |
 | `i18n/ko/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | 기기 내 인식과 서버 인식 전환 | — | `442149f3ca6a` |
 | `i18n/ko/LANGUAGE_MODEL_GUIDE.md` | 언어와 모델 추가 | — | `9392685407e0` |
@@ -128,7 +128,7 @@
 | `i18n/ko/MODEL_PROTOCOL.md` | 모델 서버 통신 규약 | `recognize` | `86a23c4204c6` |
 | `i18n/ko/OPERATIONS.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `3a34b217da19` |
 | `i18n/ko/PROJECT_ARCHITECTURE.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `9234ef2717c1` |
-| `i18n/ko/PROJECT_PROMOTION.md` | LinguaSign 소개 | — | `0b2015107203` |
+| `i18n/ko/PROJECT_PROMOTION.md` | LinguaSign 소개 | — | `96f35f28a0d5` |
 | `i18n/ko/PROMPT_LLM_INTEGRATION.md` | 초기 Gemma 2 개발 요청서 | — | `b0930c1200d8` |
 | `i18n/ko/README.md` | SignBridge 안내서 | — | `4032c7040106` |
 | `i18n/ko/REVIEW_AND_ENHANCEMENT_PLAN.md` | 구현 점검과 개선 순서 | — | `b2e9e10bb286` |
@@ -139,7 +139,7 @@
 | `i18n/ko/SIGN_INPUT_GUIDE.md` | 수어와 음성으로 메시지 쓰기 | — | `b90af0fdfd67` |
 | `i18n/ko/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | 접근성 설계와 평가 | — | `8c0c63980657` |
 | `i18n/ko/SIGN_SYNTHESIS_DESIGN.md` | 텍스트·음성에서 수어 동작으로 | — | `ccd1355b6304` |
-| `i18n/ko/SOCIAL_POSTS.md` | 홍보 게시글 초안 | — | `dbed59d152ec` |
+| `i18n/ko/SOCIAL_POSTS.md` | 홍보 게시글 초안 | — | `7b37e9add9be` |
 | `i18n/mock_profiles.json` | 빌드 또는 런타임 구성을 선언한다. | — | `0723fb311b2b` |
 | `i18n/zh/API_SPI_REFERENCE.md` | 输入框集成与 API、SPI | `class` | `3ddd5bc5e710` |
 | `i18n/zh/DUAL_MODE_SIGN_RECOGNITION_DESIGN.md` | 切换端侧和服务器识别 | — | `f91f5e088fd2` |
@@ -148,7 +148,7 @@
 | `i18n/zh/MODEL_PROTOCOL.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | `recognize` | `2b99eb518d9a` |
 | `i18n/zh/OPERATIONS.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `fa7447bd4547` |
 | `i18n/zh/PROJECT_ARCHITECTURE.md` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `36b603581e8e` |
-| `i18n/zh/PROJECT_PROMOTION.md` | LinguaSign 简介 | — | `8ca87edc8c74` |
+| `i18n/zh/PROJECT_PROMOTION.md` | LinguaSign 简介 | — | `6b2ef4e97e00` |
 | `i18n/zh/PROMPT_LLM_INTEGRATION.md` | 早期 Gemma 2 开发需求 | — | `10f16a59c48b` |
 | `i18n/zh/README.md` | SignBridge 指南 | — | `289a927e15bd` |
 | `i18n/zh/REVIEW_AND_ENHANCEMENT_PLAN.md` | 实现审查与改进顺序 | — | `5a6d41cd61ae` |
@@ -159,10 +159,10 @@
 | `i18n/zh/SIGN_INPUT_GUIDE.md` | 用手语或语音输入消息 | — | `a7550aefd4ad` |
 | `i18n/zh/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md` | 无障碍设计与评估 | — | `c0bd4b09961d` |
 | `i18n/zh/SIGN_SYNTHESIS_DESIGN.md` | 从文本或语音生成手语动作 | — | `74bbdfe054a1` |
-| `i18n/zh/SOCIAL_POSTS.md` | 社交平台文案草稿 | — | `cffd1004774f` |
+| `i18n/zh/SOCIAL_POSTS.md` | 社交平台文案草稿 | — | `9c27ce8c56a0` |
 | `README.md` | Documentation | — | `f7d5c80ddd36` |
 | `SIGN_INPUT_GUIDE.md` | LinguaSign 수어·음성 입력 가이드 | — | `32caf018dba9` |
-| `SOCIAL_POSTS.md` | LinguaSign 홍보 게시글 | — | `dc654f86271f` |
+| `SOCIAL_POSTS.md` | LinguaSign 홍보 게시글 | — | `28179479f3e9` |
 
 ## 하위 인덱스
 

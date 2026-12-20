@@ -7,7 +7,9 @@
 ## Facebook
 
 ```text
-Wie wäre es mit einer Taste für Gebärden direkt neben dem Mikrofon im Chat?
+Warum kann ich im Chat eine Nachricht diktieren, aber nicht in Gebärdensprache eingeben?
+
+Wenn nur gesprochene Sprache zählt, können gehörlose Menschen, die gebärden, vom Gespräch ausgeschlossen sein. Ich musste daran denken, wie traurig oder wütend das machen kann. Alle sollten die gleiche Chance haben, sich in ihrer Sprache zu beteiligen. Deshalb habe ich LinguaSign gestartet.
 
 Im Webprototyp von LinguaSign lassen sich einzelne Gebärden der Koreanischen Gebärdensprache mit der Kamera aufnehmen. Wer die Gebärde wiederholt, bekommt anhand von Handform und Bewegung einen Wortvorschlag. Diesen kann man in die Nachricht einfügen, den Text bearbeiten und bei Bedarf vorlesen lassen.
 
@@ -21,15 +23,15 @@ In welcher App würdet ihr die Taste zuerst ausprobieren?
 ## X
 
 ```text
-Eine Taste für Gebärden neben dem Mikrofon. Der Webprototyp von LinguaSign vergleicht Handbewegungen mit selbst erfassten Einzelgebärden der Koreanischen Gebärdensprache. Wort auswählen, Text ändern und bei Bedarf vorlesen lassen. #Barrierefreiheit
+Wo man Nachrichten diktieren kann, sollte man sie auch in Gebärdensprache eingeben können. Deshalb gibt es bei LinguaSign eine Taste neben dem Mikrofon. Der Webprototyp vergleicht Handbewegungen mit selbst erfassten Gebärden der Koreanischen Gebärdensprache.
 ```
 
 ## Threads
 
 ```text
-Du gebärdest „Danke“ und dein Handy liest etwas ganz anderes vor. Wie lässt sich das vermeiden?
+Ich möchte, dass man sich im Chat genauso leicht für Gebärdensprache entscheiden kann wie fürs Diktieren. Deshalb habe ich LinguaSign gestartet.
 
-Bei LinguaSign kannst du den Vorschlag erst prüfen. Du entscheidest, wann der Text vorgelesen wird. Wir erproben das mit selbst aufgenommenen Einzelgebärden der Koreanischen Gebärdensprache.
+Auch danach entscheidest du selbst. Du kannst den Vorschlag prüfen, den Text ändern und ihn bei Bedarf vorlesen lassen. Wir testen das mit einzelnen Gebärden der Koreanischen Gebärdensprache, die du selbst aufnimmst.
 
 Wenn die Erkennung unsicher ist, würdest du lieber aus mehreren Wörtern wählen oder noch einmal gebärden?
 ```

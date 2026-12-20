@@ -7,7 +7,9 @@
 ## Facebook
 
 ```text
-What if the microphone in a message box had a sign language button next to it?
+Why can I dictate a message but not sign one?
+
+I kept thinking about how a voice-only service can leave Deaf signers out of a conversation. That can hurt. I believe people should have the same chance to take part in their own language. I started LinguaSign to help, beginning with a button beside the mic.
 
 In the LinguaSign web prototype, you can record examples of a Korean Sign Language word you use often. Sign it again and the app compares the movement and shape of your hands with the examples. You decide whether to insert the suggestion, edit the message or have it read aloud.
 
@@ -21,15 +23,15 @@ Where would you want to try a sign input button first?
 ## X
 
 ```text
-A sign button beside the mic. Our LinguaSign web prototype matches hand movements to Korean Sign Language words you register. Review a suggestion, edit your message and play it aloud if you choose. Where would you try it first? #Accessibility
+If you can dictate a message, you should be able to sign it, too. That’s why I put a sign button beside the mic. The LinguaSign web prototype suggests words by matching signs you record in Korean Sign Language. #Accessibility
 ```
 
 ## Threads
 
 ```text
-Imagine signing “thank you” and hearing the wrong words come out of your phone.
+I started LinguaSign because I want people who sign to have the same chance to join a conversation as people who dictate a message.
 
-That’s why LinguaSign lets you check a suggestion before adding it to your message. Reading it aloud is a separate tap. We’re testing this with individual Korean Sign Language words people record themselves.
+That includes deciding what the app says for you. You can check a suggestion, edit it and choose whether to play it aloud. We’re testing this with individual Korean Sign Language signs you record yourself.
 
 If a match is uncertain, would you prefer a short list of options or a prompt to sign again?
 ```

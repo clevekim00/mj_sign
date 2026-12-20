@@ -4,6 +4,8 @@
 
 **[Guide utilisateur et développeur](docs/i18n/fr/README.md)**
 
+**Partout où l’on peut dicter un message, on devrait aussi pouvoir le signer.** J’ai lancé SignBridge pour que les personnes sourdes qui signent aient les mêmes chances de participer aux échanges du quotidien dans leur langue. Je voulais y contribuer, même modestement.
+
 LinguaSign ajoute deux boutons au champ de saisie pour signer ou dicter. Vérifiez le mot proposé, modifiez votre message et choisissez de le faire lire à voix haute si vous le souhaitez.
 
 Le lexique personnel de la version web compare les mouvements des mains à des signes isolés de la langue des signes coréenne que vous enregistrez. Les sept profils du serveur renvoient des réponses simulées par défaut. Aucun modèle entraîné pour la traduction en continu n’est fourni.

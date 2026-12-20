@@ -4,6 +4,12 @@
 
 [User and developer guide](README.md) · [SignBridge](../../../README_en.md)
 
+**Why there’s a sign language button next to the microphone**
+
+Looking at the microphone in a message box, I wondered why I could speak a message but couldn’t sign one. I thought about how a voice-only service can leave Deaf signers out of the conversation, and how hurtful or frustrating that exclusion might feel.
+
+To me, fairness means having the same chance to take part, whether you speak or sign. I started LinguaSign to make a small contribution toward that goal, starting with the message box.
+
 LinguaSign puts sign and voice input beside the message field. Review a suggested word, edit your message and choose whether to read it aloud.
 
 Record a greeting you often use. The next time you sign it, review the suggestion and insert it into your message. You can edit every word before choosing to read it aloud.

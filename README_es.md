@@ -4,6 +4,8 @@
 
 **[Guía de uso y desarrollo](docs/i18n/es/README.md)**
 
+**Donde se pueda dictar un mensaje, también debería ser posible signarlo.** Empecé SignBridge para aportar mi granito de arena y que las personas sordas que usan la lengua de signos puedan participar en las conversaciones cotidianas en su propia lengua y en igualdad de condiciones.
+
 LinguaSign añade al campo de mensajes dos botones para signar o dictar. Revisa la palabra sugerida, edita el mensaje y decide si quieres que el dispositivo lo lea en voz alta.
 
 El vocabulario personal de la web compara movimientos con signos aislados de la lengua de signos coreana que tú registras. Los siete perfiles del servidor devuelven respuestas simuladas por defecto. El proyecto no incluye modelos entrenados para traducir conversaciones continuas.

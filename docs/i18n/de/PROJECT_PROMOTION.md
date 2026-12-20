@@ -4,6 +4,12 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+**Warum es neben dem Mikrofon eine Taste für Gebärdensprache gibt**
+
+Beim Blick auf das Mikrofon im Nachrichtenfeld fragte ich mich, warum man eine Nachricht diktieren, aber nicht in Gebärdensprache eingeben kann. Ein Dienst, der nur auf gesprochene Sprache reagiert, kann gehörlose Menschen, die gebärden, vom Gespräch ausschließen. Ich habe daran gedacht, wie traurig oder wütend das machen kann.
+
+Für mich bedeutet Fairness, dass alle die gleiche Chance haben, in ihrer eigenen Sprache am Gespräch teilzunehmen. Mit LinguaSign möchte ich dazu einen kleinen Beitrag leisten. Angefangen habe ich beim Nachrichtenfeld.
+
 LinguaSign ergänzt das Nachrichtenfeld um Tasten für Gebärden und Spracheingabe. Prüfen Sie den Wortvorschlag, bearbeiten Sie den Text und lassen Sie ihn bei Bedarf vorlesen.
 
 Nehmen Sie einen häufigen Gruß auf. Wenn Sie die Gebärde wiederholen, können Sie den Vorschlag prüfen und in Ihre Nachricht einfügen. Vor dem Vorlesen lässt sich jedes Wort ändern.

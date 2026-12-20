@@ -7,7 +7,9 @@
 ## Facebook
 
 ```text
-¿Y si junto al micrófono del chat hubiera un botón para escribir en lengua de signos?
+Si puedo dictar un mensaje, ¿por qué no puedo signarlo?
+
+Un servicio que solo admite la voz puede dejar fuera de la conversación a las personas sordas que signan. Pensé en la tristeza o la rabia que eso podría causar. Me parece justo que todos podamos participar en nuestra propia lengua. Empecé LinguaSign para contribuir, aunque fuera un poco.
 
 En el prototipo web de LinguaSign puedes grabar con la cámara un signo que uses a menudo en lengua de signos coreana. Al repetirlo, la aplicación compara la forma y el movimiento de las manos y propone una palabra. Tú decides si la añades al mensaje, corriges el texto o lo escuchas en voz alta.
 
@@ -21,15 +23,15 @@ En el modo de vocabulario personal, las coordenadas de las manos se procesan en 
 ## X
 
 ```text
-Un botón para signar junto al micrófono. El prototipo web de LinguaSign compara tus movimientos con signos sueltos que registras en lengua de signos coreana. Elige la palabra, edita el mensaje y decide si quieres escucharlo. #Accesibilidad
+Si puedes dictar un mensaje, lo justo es que también puedas signarlo. Por eso añadí un botón junto al micrófono. El prototipo web de LinguaSign compara tus movimientos con signos que tú registras en lengua de signos coreana. #Accesibilidad
 ```
 
 ## Threads
 
 ```text
-Imagínate que haces el signo de «gracias» y el móvil dice otra cosa.
+Empecé LinguaSign porque me gustaría que elegir la lengua de signos en un chat fuera tan fácil como tocar el micrófono para dictar.
 
-En LinguaSign puedes revisar la palabra sugerida antes de añadirla al mensaje. La lectura en voz alta se activa por separado. Lo estamos probando con signos aislados de la lengua de signos coreana.
+Tú decides qué palabra usar, cómo editar el mensaje y si quieres que el móvil lo lea en voz alta. Estamos probando la idea con signos sueltos que grabas en lengua de signos coreana.
 
 Si hay dudas, ¿preferirías elegir entre varias palabras o repetir el signo?
 ```

@@ -4,6 +4,12 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+**Por qué puse un botón para signar junto al micrófono**
+
+Al ver el micrófono del chat, me pregunté por qué podía dictar un mensaje y no podía signarlo. Cuando un servicio solo admite la voz, las personas sordas que se comunican en lengua de signos pueden quedarse fuera de la conversación. Pensé en la tristeza o la rabia que podría causar esa exclusión.
+
+Para mí, lo justo es que todos tengamos las mismas oportunidades de participar en nuestra propia lengua, tanto si hablamos como si signamos. Quería contribuir, aunque fuera un poco. Así nació LinguaSign, empezando por el campo de mensajes.
+
 LinguaSign añade al campo de mensajes dos botones para signar o dictar. Revisa la palabra sugerida, edita el mensaje y decide si quieres que el dispositivo lo lea en voz alta.
 
 Registra un saludo habitual. Al repetir el signo, revisa la sugerencia e insértala en el mensaje. Puedes editar cada palabra antes de leerlo en voz alta.

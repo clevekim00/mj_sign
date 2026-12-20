@@ -4,6 +4,8 @@
 
 **[Handbuch für Anwender und Entwickler](docs/i18n/de/README.md)**
 
+**Wo man eine Nachricht diktieren kann, sollte man sie auch in Gebärdensprache eingeben können.** Ich habe SignBridge gestartet, weil ich einen kleinen Beitrag dazu leisten möchte, dass gehörlose Menschen, die gebärden, in ihrer eigenen Sprache gleichberechtigt an Alltagsgesprächen teilnehmen können.
+
 LinguaSign ergänzt das Nachrichtenfeld um Tasten für Gebärden und Spracheingabe. Prüfen Sie den Wortvorschlag, bearbeiten Sie den Text und lassen Sie ihn bei Bedarf vorlesen.
 
 Das persönliche Wörterbuch im Web vergleicht Handbewegungen mit selbst erfassten Einzelgebärden der Koreanischen Gebärdensprache. Die sieben Serverprofile liefern standardmäßig simulierte Antworten. Trainierte Modelle für fortlaufendes Gebärden sind nicht enthalten.

@@ -6,8 +6,8 @@
 
 | 파일 | 기능 | 주요 선언 | SHA-256 |
 |---|---|---|---|
-| `PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `1d95f166a5a4` |
-| `PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `f2e509cf826b` |
+| `PROJECT_PROMOTION_EN.md` | LinguaSign Product Overview | — | `42417925928e` |
+| `PROJECT_PROMOTION_KO.md` | LinguaSign 제품 소개서 | — | `dac423297c11` |
 | `README.md` | Embedded documentation | — | `8161689a1449` |
 | `SIGN_GEMMA_RESEARCH.md` | SignGemma Research Notes | `LandmarkFrame` | `df1ba82112dc` |
 | `SIGN_GEMMA_RESEARCH_KO.md` | SignGemma 조사 노트 | `LandmarkFrame` | `194b348cb0a1` |
