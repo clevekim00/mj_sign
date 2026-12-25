@@ -4,6 +4,10 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+**A medida que se extiende el uso de los comandos de voz, las personas sordas y las demás personas que signan deberían poder realizar las mismas tareas en su propia lengua.**
+
+[Idea central](CORE_IDEA.md) · [Arquitectura](PROJECT_ARCHITECTURE.md) · [Ejemplos](SAMPLES.md) · [Glosario](GLOSSARY.md)
+
 LinguaSign añade al campo de mensajes dos botones para signar o dictar. Revisa la palabra sugerida, edita el mensaje y decide si quieres que el dispositivo lo lea en voz alta.
 
 El vocabulario personal de la web compara movimientos con signos aislados de la lengua de signos coreana que tú registras. Los siete perfiles del servidor devuelven respuestas simuladas por defecto. El proyecto no incluye modelos entrenados para traducir conversaciones continuas.
@@ -18,6 +22,10 @@ npm ci
 npm run dev
 ```
 
+[Entrada web](http://localhost:5173/input.html?lang=es) · [Estudio](http://localhost:5173/?lang=es) · [Vite](../../../sample/backend/web_app/README.md)
+
+Ambos ejemplos ofrecen siete idiomas de interfaz. Cambiar el idioma de la pantalla mantiene la lengua de signos, la voz y el perfil de servidor elegidos.
+
 Usa Node 24 y abre la dirección localhost que muestra Vite. En otro dispositivo, usa HTTPS para acceder a la cámara. Al iniciar por primera vez se descargan el modelo de MediaPipe y los archivos WASM.
 
 ## Registrar un signo con la cámara
@@ -31,17 +39,17 @@ Usa Node 24 y abre la dirección localhost que muestra Vite. En otro dispositivo
 
 Registra un vídeo de unos dos segundos con un solo signo y prueba con otra grabación. Se usan entre 8 y 32 fotogramas con seguimiento de manos y se detiene al llegar a 32. El algoritmo DTW compara la forma de las manos y la trayectoria de las muñecas. Repite la toma si las manos se ocultan o hay dudas.
 
-## Controles en la interfaz coreana
+## 한국어 ↔ Español
 
 | 한국어 | Español |
 | --- | --- |
-| 내 한국수어 단어장 | Mi vocabulario de KSL |
-| 수어 입력 | Entrada de signos |
-| 동작 등록 | Registrar movimiento |
+| 내 한국수어 단어장 | Mi vocabulario KSL |
+| 수어 입력 | Signar |
+| 동작 등록 | Guardar signo |
 | 단어 인식 | Reconocer palabra |
-| 영상으로 등록 | Registrar vídeo |
+| 영상으로 등록 | Guardar desde vídeo |
 | 영상에서 인식 | Reconocer en vídeo |
-| 후보 넣기 | Insertar sugerencia |
+| 후보 넣기 | Insertar |
 | 음성 입력 | Dictar |
 | 읽어주기 | Leer en voz alta |
 | 서버 인식 | Reconocimiento en servidor |

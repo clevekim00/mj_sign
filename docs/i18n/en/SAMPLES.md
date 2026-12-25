@@ -4,7 +4,31 @@
 
 [User and developer guide](README.md) · [SignBridge](../../../README_en.md)
 
+[Core idea](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Glossary](GLOSSARY.md)
+
+[Serving sign recognition models · KSL / ASL](../../../sample/backend/model_server/sign_video/README.md) · [FastAPI](../../../sample/backend/model_server/sign_video/api.py)
+
 Start each command block in a separate terminal at the repository root.
+
+## Sign video server
+
+Both samples offer seven interface languages. Changing the display language keeps your selected sign language, voice and server settings.
+
+The video server, web input and studio use the first supported language from the URL’s `lang` parameter, your saved display language and your browser’s language preferences, in that order. If none match, the interface opens in English.
+
+`?lang=en` · 한국어 · English · 日本語 · 简体中文 · Français · Deutsch · Español
+
+```sh
+cd sample/backend/model_server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-video.txt
+SIGN_VIDEO_PROVIDER=preview python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+[Open the video sample after starting the server](http://127.0.0.1:8765/?lang=en)
+
+Preview mode only checks the video. For recognition, connect a model that supports Korean Sign Language (KSL) or American Sign Language (ASL).
 
 ## React · Capacitor
 
@@ -14,7 +38,9 @@ npm ci
 npm run dev
 ```
 
-Open `/input.html` on the Vite origin. Insert a phrase, sign or dictate, then copy the message or read it aloud. The selector changes phrases, speech and the server profile. Controls are in Korean.
+[Web input](http://localhost:5173/input.html?lang=en) · [Studio](http://localhost:5173/?lang=en) · [Vite](../../../sample/backend/web_app/README.md)
+
+Insert a phrase, sign or dictate, then copy the message or read it aloud. Dictation and voice availability depend on your browser and device.
 
 [InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
 

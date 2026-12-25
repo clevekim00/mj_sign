@@ -4,6 +4,10 @@
 
 [Guide utilisateur et développeur](README.md) · [SignBridge](../../../README_fr.md)
 
+**À mesure que les commandes vocales se généralisent, les personnes sourdes et les autres personnes qui signent doivent pouvoir accomplir les mêmes tâches dans leur langue.**
+
+[Idée centrale](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Exemples](SAMPLES.md) · [Glossaire](GLOSSARY.md)
+
 LinguaSign ajoute deux boutons au champ de saisie pour signer ou dicter. Vérifiez le mot proposé, modifiez votre message et choisissez de le faire lire à voix haute si vous le souhaitez.
 
 Le lexique personnel de la version web compare les mouvements des mains à des signes isolés de la langue des signes coréenne que vous enregistrez. Les sept profils du serveur renvoient des réponses simulées par défaut. Aucun modèle entraîné pour la traduction en continu n’est fourni.
@@ -18,6 +22,10 @@ npm ci
 npm run dev
 ```
 
+[Saisie web](http://localhost:5173/input.html?lang=fr) · [Studio](http://localhost:5173/?lang=fr) · [Vite](../../../sample/backend/web_app/README.md)
+
+Les deux exemples proposent sept langues d’affichage. Changer de langue d’affichage conserve la langue des signes, la voix et le profil serveur choisis.
+
 Utilisez Node 24. Ouvrez l’adresse localhost indiquée par Vite. Sur un autre appareil, passez par HTTPS pour la caméra. Au premier lancement, le navigateur télécharge le modèle MediaPipe et les fichiers WASM.
 
 ## Enregistrer un signe avec la caméra
@@ -31,20 +39,20 @@ Utilisez Node 24. Ouvrez l’adresse localhost indiquée par Vite. Sur un autre 
 
 Enregistrez une vidéo d’environ deux secondes contenant un seul signe, puis testez une autre prise. Le système utilise 8 à 32 images où les mains sont suivies et s’arrête à 32. L’algorithme DTW compare la forme des mains et le trajet des poignets. Recommencez si les mains sont cachées ou si plusieurs mots se ressemblent.
 
-## Repérer les commandes en coréen
+## 한국어 ↔ Français
 
 | 한국어 | Français |
 | --- | --- |
-| 내 한국수어 단어장 | Mon lexique de KSL |
-| 수어 입력 | Saisie en langue des signes |
-| 동작 등록 | Enregistrer un exemple |
+| 내 한국수어 단어장 | Mon lexique KSL |
+| 수어 입력 | Signer |
+| 동작 등록 | Enregistrer le signe |
 | 단어 인식 | Reconnaître le mot |
-| 영상으로 등록 | Enregistrer une vidéo |
-| 영상에서 인식 | Reconnaître dans une vidéo |
-| 후보 넣기 | Insérer le mot |
+| 영상으로 등록 | Enregistrer depuis la vidéo |
+| 영상에서 인식 | Reconnaître sur vidéo |
+| 후보 넣기 | Insérer |
 | 음성 입력 | Dicter |
 | 읽어주기 | Lire à voix haute |
-| 서버 인식 | Reconnaissance sur serveur |
+| 서버 인식 | Reconnaissance serveur |
 | 영상 열기 | Ouvrir une vidéo |
 
 ## Données et autorisations

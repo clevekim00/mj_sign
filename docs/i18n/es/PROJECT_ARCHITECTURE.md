@@ -4,6 +4,12 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+[Idea central](CORE_IDEA.md) · [Ejemplos](SAMPLES.md) · [Glosario](GLOSSARY.md)
+
+SignBridge ofrece modelos de reconocimiento de lengua de signos mediante una API. Las aplicaciones envían vídeos o coordenadas de puntos clave y reciben texto para que lo revise el usuario.
+
+[Servicio de modelos de reconocimiento de signos](../../../sample/backend/model_server/README.md) · [KSL / ASL](../../../sample/backend/model_server/sign_video/README.md)
+
 El cliente web extrae coordenadas de las manos de la cámara o un archivo. El vocabulario personal compara en el navegador. El modo servidor envía lotes de coordenadas. La aplicación Flutter elige el extractor y el motor.
 
 ```mermaid

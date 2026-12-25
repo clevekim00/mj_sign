@@ -4,7 +4,15 @@
 
 **[User and developer guide](docs/i18n/en/README.md)**
 
-**If you can dictate a message, you should be able to sign it, too.** I started SignBridge because I believe Deaf people who sign deserve the same chance to join everyday conversations in their own language. I wanted to help make that possible, even in a small way.
+SignBridge serves sign recognition models through an API. Web and mobile apps submit sign videos or landmarks and receive suggested text for the user to review.
+
+[Serving sign recognition models](sample/backend/model_server/sign_video/README.md) · [FastAPI](sample/backend/model_server/main.py)
+
+**As voice commands become more common, Deaf people and other signers should have an equal chance to get things done in their own language.** If you can set a timer with a few spoken words but have to navigate several menus when you sign, the same feature takes more effort to use. I started SignBridge to help close that gap.
+
+[Core idea](docs/i18n/en/CORE_IDEA.md) · [Architecture](docs/i18n/en/PROJECT_ARCHITECTURE.md) · [Samples](docs/i18n/en/SAMPLES.md) · [Glossary](docs/i18n/en/GLOSSARY.md)
+
+The sign video server, web input and studio offer seven interface languages. Display language and sign recognition settings are independent.
 
 **Sign, review the text and choose whether to read it aloud.** Try the [React and Capacitor sample](sample/backend/web_app/README.md) with your own isolated Korean Sign Language examples. All seven server routes use mock responses by default. Continuous recognition requires a trained model.
 

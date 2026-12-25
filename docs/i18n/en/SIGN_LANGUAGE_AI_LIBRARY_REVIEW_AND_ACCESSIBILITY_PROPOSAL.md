@@ -4,6 +4,10 @@
 
 [User and developer guide](README.md) · [SignBridge](../../../README_en.md)
 
+**As voice commands become more common, Deaf people and other signers should have an equal chance to get things done in their own language.**
+
+[Core idea](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Samples](SAMPLES.md) · [Glossary](GLOSSARY.md)
+
 Hand tracking alone can miss gaze, expression and body direction. Show the camera boundaries and let people edit, reject or retry suggestions while writing. Make speech playback optional.
 
 ## Evaluation method

@@ -135,3 +135,16 @@ dialog .privacy { border-top: 1px solid var(--line); padding-top: 15px; font-siz
   .tool-row button:nth-child(3) { padding: 0 3px; }
   .tool-row button { padding: 0 4px; font-size: 12px; }
 }
+
+/* Keep display language separate from the speech and recognition profile. */
+.ui-language { display:flex; align-items:center; gap:6px; font-size:14px; color:#44536c; }
+.ui-language select { font:inherit; color:inherit; background:white; border:1px solid #ccd6ea; border-radius:9px; padding:8px; }
+header, .menu, .tool-row, .sources, .modes, .ksl-practice > div { flex-wrap:wrap; }
+.menu { justify-content:flex-end; }
+button, .pick, .menu, .language, .ui-language { max-width:100%; overflow-wrap:anywhere; }
+@media (max-width:850px) {
+  header { row-gap:12px; }
+  .menu { justify-content:flex-start; }
+  .menu::before { display:none; }
+  .tool-row button { white-space:normal; }
+}

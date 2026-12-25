@@ -4,13 +4,21 @@
 
 **[Handbuch für Anwender und Entwickler](docs/i18n/de/README.md)**
 
-**Wo man eine Nachricht diktieren kann, sollte man sie auch in Gebärdensprache eingeben können.** Ich habe SignBridge gestartet, weil ich einen kleinen Beitrag dazu leisten möchte, dass gehörlose Menschen, die gebärden, in ihrer eigenen Sprache gleichberechtigt an Alltagsgesprächen teilnehmen können.
+SignBridge stellt Modelle zur Gebärdenspracherkennung über eine API bereit. Apps senden Videos oder Koordinaten von Bewegungspunkten und erhalten Textvorschläge zur Prüfung.
+
+[Modelle zur Gebärdenspracherkennung bereitstellen](sample/backend/model_server/sign_video/README.md) · [FastAPI](sample/backend/model_server/main.py)
+
+**Je mehr sich per Sprachbefehl erledigen lässt, desto wichtiger ist es, dass gehörlose Menschen und alle anderen, die gebärden, dieselben Aufgaben in ihrer eigenen Sprache erledigen können.** Ein kurzer Satz genügt, um einen Timer zu stellen. Wer dafür mehrere Menüs öffnen muss, hat trotz gleicher Funktion mehr Aufwand. Ich habe SignBridge gestartet, um diesen Unterschied zu verringern.
+
+[Grundidee](docs/i18n/de/CORE_IDEA.md) · [Architektur](docs/i18n/de/PROJECT_ARCHITECTURE.md) · [Beispiele](docs/i18n/de/SAMPLES.md) · [Glossar](docs/i18n/de/GLOSSARY.md)
 
 LinguaSign ergänzt das Nachrichtenfeld um Tasten für Gebärden und Spracheingabe. Prüfen Sie den Wortvorschlag, bearbeiten Sie den Text und lassen Sie ihn bei Bedarf vorlesen.
 
 Das persönliche Wörterbuch im Web vergleicht Handbewegungen mit selbst erfassten Einzelgebärden der Koreanischen Gebärdensprache. Die sieben Serverprofile liefern standardmäßig simulierte Antworten. Trainierte Modelle für fortlaufendes Gebärden sind nicht enthalten.
 
-Die Weboberfläche ist überwiegend auf Koreanisch. Die [Eingabehilfe](docs/i18n/de/SIGN_INPUT_GUIDE.md) übersetzt die Schaltflächen. Verfügbare Sprachen für Diktat und Vorlesen hängen von Browser und Gerät ab.
+Beide Beispiele bieten sieben Anzeigesprachen. Beim Wechsel bleiben Gebärdensprache, Stimme und Serverprofil erhalten. Verfügbare Sprachen für Diktat und Vorlesen hängen von Browser und Gerät ab.
+
+[Eingabehilfe](docs/i18n/de/SIGN_INPUT_GUIDE.md)
 
 ## Schnellstart
 

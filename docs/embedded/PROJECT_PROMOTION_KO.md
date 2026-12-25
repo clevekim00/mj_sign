@@ -2,17 +2,29 @@
 
 [한국어](../i18n/ko/PROJECT_PROMOTION.md) · [English](../i18n/en/PROJECT_PROMOTION.md) · [日本語](../i18n/ja/PROJECT_PROMOTION.md) · [简体中文](../i18n/zh/PROJECT_PROMOTION.md) · [Français](../i18n/fr/PROJECT_PROMOTION.md) · [Deutsch](../i18n/de/PROJECT_PROMOTION.md) · [Español](../i18n/es/PROJECT_PROMOTION.md)
 
+**음성 명령으로 할 수 있는 일이 늘어날수록, 농인과 수어 사용자도 같은 일을 자신의 언어로 할 수 있어야 공평합니다.**
+
+[핵심 아이디어](../i18n/ko/CORE_IDEA.md) · [핵심 구조](../i18n/ko/PROJECT_ARCHITECTURE.md) · [샘플](../i18n/ko/SAMPLES.md) · [용어 정리](../i18n/ko/GLOSSARY.md)
+
 **마이크 옆에 수어 버튼을 둔 이유**
 
 메시지 입력창의 마이크를 보다가 문득 궁금해졌습니다. 말로는 바로 메시지를 쓸 수 있는데, 수어로는 왜 그럴 수 없을까? 음성만 지원하는 서비스에서 수어를 쓰는 농인들이 대화에 끼지 못한다면 어떤 기분일지 생각해 봤습니다. 그때 느낄 수 있는 슬픔과 분노가 마음에 걸렸습니다.
 
 말을 하든 수어를 쓰든, 누구나 자신의 언어로 대화에 참여할 기회가 있어야 공정하다고 믿습니다. 그 기회를 조금이라도 넓히고 싶어 LinguaSign을 만들기 시작했습니다.
 
+제가 생각하는 공평한 사용자 경험은 수어로도 원하는 일을 처음부터 끝까지 직접 할 수 있는 것입니다. 명령을 내리고, 화면에서 결과를 확인하고, 잘못 인식된 내용을 고치거나 취소하는 과정까지 포함합니다.
+
 마이크 옆 수어 버튼을 누르고, 인식 후보를 골라 문장을 완성한 뒤 필요하면 읽어주기를 누릅니다. 웹 실험판은 사용자가 직접 등록한 한국수어 단어를 비교합니다. 7개 언어의 서버 설정과 실제 통역 성능은 구분해 소개합니다.
 
 [시연과 지원 범위](../SIGN_INPUT_GUIDE.md) · [채널별 홍보 문안](../SOCIAL_POSTS.md)
 
 English version: [PROJECT_PROMOTION_EN.md](./PROJECT_PROMOTION_EN.md)
+
+## 샘플 실행
+
+[샘플 실행](../i18n/ko/SAMPLES.md) · [수어 영상 서버](../../sample/backend/model_server/sign_video/README.md) · [웹 입력창](../../sample/backend/web_app/README.md)
+
+두 샘플의 화면 언어는 7가지입니다. 화면 언어를 바꿔도 선택한 수어나 음성·서버 설정은 유지됩니다.
 
 ## Project Architecture / 프로젝트 아키텍처
 

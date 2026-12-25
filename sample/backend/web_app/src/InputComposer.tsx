@@ -1,3 +1,5 @@
+import { LanguagePicker } from './components/LanguagePicker';
+import { useUi, type Status } from './uiLanguage';
 // Standalone message field with on-demand camera, video, dictation and speech.
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -39,12 +41,13 @@ function Greeting() {
 }
 
 export default function InputSample() {
-  const [profile, setProfile] = useState(profiles[0]);
+  const { t, describe, lang } = useUi();
+  const [profile, setProfile] = useState(() => profiles.find(p => p.locale.startsWith(lang + '-')) ?? profiles[0]);
   const [local, setLocal] = useState(true);
   const [message, setMessage] = useState('');
   const [panel, setPanel] = useState(false);
   const [listening, setListening] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<Status>('');
   const field = useRef<HTMLTextAreaElement>(null);
   const help = useRef<HTMLDialogElement>(null);
   const composer = useRef<HTMLElement>(null);
@@ -71,7 +74,7 @@ export default function InputSample() {
   function addPhrase(phrase: string) {
     const el = field.current!;
     const result = insertText(message, el.selectionStart, el.selectionEnd, phrase, profile.locale);
-    if (result.text.length > el.maxLength) return setNotice('500자까지 입력할 수 있습니다.');
+    if (result.text.length > el.maxLength) return setNotice('limit');
     edit(result.text);
     el.focus();
     requestAnimationFrame(() => {
@@ -80,13 +83,13 @@ export default function InputSample() {
   }
 
   async function copy() {
-    if (!message.trim()) return setNotice('복사할 메시지를 입력해 주세요.');
+    if (!message.trim()) return setNotice('copyEmpty');
     try {
       await navigator.clipboard.writeText(message);
-      setNotice('메시지를 복사했습니다.');
+      setNotice('copied');
     } catch {
       field.current?.select();
-      setNotice('선택된 문장을 기기의 복사 기능으로 복사해 주세요.');
+      setNotice('manualCopy');
     }
   }
 
@@ -106,8 +109,9 @@ export default function InputSample() {
     <header>
       <div className="brand"><span><AudioLines size={24} strokeWidth={2.5}/></span>LinguaSign</div>
       <div className="menu">
-        <label className="language"><Globe2 size={17}/>{profile.label}<ChevronDown size={14}/>
-          <select value={profile.locale} disabled={listening || live} aria-label="음성 및 서버 인식 언어" title="음성 및 서버 인식 언어"
+        <LanguagePicker composer/>
+        <label className="language"><Globe2 size={17}/>{t('speechLabel')} · {profile.label}<ChevronDown size={14}/>
+          <select value={profile.locale} disabled={listening || live} aria-label={t('profile')} title={t('profile')}
             onChange={event => {
               setProfile(profiles.find(p => p.locale === event.target.value)!);
               setSuggestion('');
@@ -117,7 +121,7 @@ export default function InputSample() {
             {profiles.map(p => <option key={p.locale} value={p.locale}>{p.label}</option>)}
           </select>
         </label>
-        <button onClick={() => help.current?.showModal()} aria-label="사용 방법"><CircleHelp size={19}/><span>사용 방법</span></button>
+        <button onClick={() => help.current?.showModal()} aria-label={t('help')}><CircleHelp size={19}/><span>{t('help')}</span></button>
       </div>
     </header>
     <main onKeyDown={event => {
@@ -125,15 +129,15 @@ export default function InputSample() {
     }}>
       <section className="intro">
         <Greeting/>
-        <h1>무엇을 전하고 싶으세요?</h1>
-        <p>직접 쓰거나 수어와 음성으로 메시지를 만들어 보세요.</p>
+        <h1>{t('intro')}</h1>
+        <p>{t('subtitle')}</p>
       </section>
-      <section className="composer" aria-label="메시지 작성" ref={composer}>
-        <textarea ref={field} lang={profile.locale} maxLength={500} aria-label="메시지"
-          placeholder="메시지를 입력하세요…" value={message} onChange={e => edit(e.target.value)}/>
+      <section className="composer" aria-label={t('compose')} ref={composer}>
+        <textarea ref={field} lang={profile.locale} maxLength={500} aria-label={t('message')}
+          placeholder={t('placeholder')} value={message} onChange={e => edit(e.target.value)}/>
         <div className="meta">
-          <span role="status">{notice}</span>
-          {message && <button aria-label="메시지 지우기" title="메시지 지우기" onClick={() => {
+          <span role="status">{describe(notice)}</span>
+          {message && <button aria-label={t('clear')} title={t('clear')} onClick={() => {
             edit(''); field.current?.focus();
           }}><Trash2 size={17}/></button>}
           <span>{message.length} / 500</span>
@@ -141,32 +145,32 @@ export default function InputSample() {
         <SignInputTools key={profile.locale} locale={profile.locale} field={field} onChange={edit}
           active={panel} signPanel onToggleSign={togglePanel} onListening={setListening}
           suggestion={firstSuggestion ?? ''} onAccept={nextSuggestion}
-          extraActions={<button type="button" title="메시지 복사" aria-label="메시지 복사" onClick={copy}><Copy size={19}/></button>}/>
-        {suggestions.length > 0 && <button className="skip" onClick={nextSuggestion}>후보 건너뛰기 ({suggestions.length})</button>}
+          extraActions={<button type="button" title={t('copy')} aria-label={t('copy')} onClick={copy}><Copy size={19}/></button>}/>
+        {suggestions.length > 0 && <button className="skip" onClick={nextSuggestion}>{t('skip')} ({suggestions.length})</button>}
       </section>
-      <section ref={capture} hidden={!panel} className="capture-box" aria-label="수어 입력">
+      <section ref={capture} hidden={!panel} className="capture-box" aria-label={t('sign')}>
         <div className="bar">
-          <strong><Hand size={20}/>수어 입력</strong>
-          <button aria-label="수어 입력 닫기" onClick={togglePanel}><X size={20}/></button>
+          <strong><Hand size={20}/>{t('sign')}</strong>
+          <button aria-label={t('closePanel')} onClick={togglePanel}><X size={20}/></button>
         </div>
         <div className="modes">
           {[true, false].map(personal => <button key={String(personal)} disabled={live}
             aria-pressed={local === personal} onClick={() => {
               if (personal === local) return;
               setLocal(personal); setStatus(''); setSuggestion('');
-            }}>{personal ? '내 한국수어 단어장' : '서버 인식 · ' + profile.sign_language.toUpperCase()}</button>)}
+            }}>{personal ? t('vocab') : t('serverLabel') + profile.sign_language.toUpperCase()}</button>)}
         </div>
-        <p>{local ? '먼저 한 단어를 등록한 뒤 같은 동작을 해 보세요. 예시는 이 페이지에서만 유지되며 모드를 바꾸면 사라집니다.'
-          : '손 좌표를 SignBridge 서버로 보냅니다. 모의 응답은 메시지에 넣을 수 없습니다.'}</p>
+        <p>{local ? t('vocabHelp')
+          : t('serverHelp')}</p>
         <div className="stage" hidden={!live}>
-          <video ref={video} muted playsInline aria-label="수어 영상"/>
+          <video ref={video} muted playsInline aria-label={t('video')}/>
           <canvas ref={canvas} aria-hidden="true"/>
         </div>
         <div className="sources">
-          {live ? <button onClick={() => stop()}><Square size={16}/>{fileMode ? '영상 닫기' : '카메라 중지'}</button>
-            : <button onClick={() => start()}><Camera size={18}/>카메라 시작</button>}
-          {!live && !local && <label className="pick"><FileVideo size={18}/>영상 열기
-            <input type="file" accept="video/*" aria-label="영상 열기" onChange={event => {
+          {live ? <button onClick={() => stop()}><Square size={16}/>{fileMode ? t('closeVideo') : t('stopCamera')}</button>
+            : <button onClick={() => start()}><Camera size={18}/>{t('startCamera')}</button>}
+          {!live && !local && <label className="pick"><FileVideo size={18}/>{t('openVideo')}
+            <input type="file" accept="video/*" aria-label={t('openVideo')} onChange={event => {
               const file = event.target.files?.[0];
               if (file) void start(file);
               event.target.value = '';
@@ -175,26 +179,26 @@ export default function InputSample() {
         </div>
         {local && <KslPractice frames={frames} live={ready} canOpenFile={!live && !listening}
           openFile={start} display={setStatus} onMatch={setSuggestion}/>}
-        {status && <p className="status" role="status">{status}</p>}
+        {status && <p className="status" role="status">{describe(status)}</p>}
       </section>
-      <section className="presets" aria-label="자주 쓰는 표현">
-        <h2><Zap size={17} fill="currentColor"/>자주 쓰는 표현</h2>
+      <section className="presets" aria-label={t('phrases')}>
+        <h2><Zap size={17} fill="currentColor"/>{t('phrases')}</h2>
         <div lang={profile.locale}>{expressions[profile.locale].map(phrase =>
           <button key={phrase} onClick={() => addPhrase(phrase)}><Plus size={15}/>{phrase}</button>
         )}</div>
       </section>
     </main>
     <dialog ref={help} aria-labelledby="help-title">
-      <div className="bar"><h2 id="help-title">입력창 사용 방법</h2>
-        <button onClick={() => help.current?.close()} aria-label="사용 방법 닫기"><X size={20}/></button>
+      <div className="bar"><h2 id="help-title">{t('how')}</h2>
+        <button onClick={() => help.current?.close()} aria-label={t('closeHelp')}><X size={20}/></button>
       </div>
-      <strong><Hand size={20}/>수어 입력</strong>
-      <p>단어를 적고 카메라에서 ‘동작 등록’을 누르세요. 1초 후부터 2초간 손을 보여 주세요. ‘단어 인식’으로 다시 표현한 뒤 후보를 확인하고 넣으세요. 짧은 영상 두 개로도 시도할 수 있어요.</p>
-      <strong><Mic size={20}/>음성 입력</strong>
-      <p>상단에서 언어를 선택하고 마이크를 눌러 말하세요. 수어 창이 열려 있다면 먼저 닫아 주세요.</p>
-      <strong><Volume2 size={20}/>편집과 읽어주기</strong>
-      <p>자주 쓰는 표현과 인식 결과는 커서 위치에 들어가며 선택한 글자를 바꿉니다. 문장을 확인한 후 읽어주기를 눌러 재생하거나 멈추세요.</p>
-      <p className="privacy">카메라와 마이크는 버튼을 눌러야 시작됩니다. 손 추적 모델은 처음에 내려받으며 음성 기능은 기기나 브라우저의 외부 서비스를 이용할 수 있습니다.</p>
+      <strong><Hand size={20}/>{t('sign')}</strong>
+      <p>{t('guideSign')}</p>
+      <strong><Mic size={20}/>{t('voice')}</strong>
+      <p>{t('guideVoice')}</p>
+      <strong><Volume2 size={20}/>{t('editing')}</strong>
+      <p>{t('guideEdit')}</p>
+      <p className="privacy">{t('privacy')}</p>
     </dialog>
   </>;
 }

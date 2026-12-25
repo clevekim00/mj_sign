@@ -4,11 +4,17 @@
 
 [SignBridge](../../../README_de.md)
 
+**Je mehr sich per Sprachbefehl erledigen lässt, desto wichtiger ist es, dass gehörlose Menschen und alle anderen, die gebärden, dieselben Aufgaben in ihrer eigenen Sprache erledigen können.**
+
+[Grundidee](CORE_IDEA.md) · [Architektur](PROJECT_ARCHITECTURE.md) · [Beispiele](SAMPLES.md) · [Glossar](GLOSSARY.md)
+
 LinguaSign ergänzt das Nachrichtenfeld um Tasten für Gebärden und Spracheingabe. Prüfen Sie den Wortvorschlag, bearbeiten Sie den Text und lassen Sie ihn bei Bedarf vorlesen.
 
 Das persönliche Wörterbuch im Web vergleicht Handbewegungen mit selbst erfassten Einzelgebärden der Koreanischen Gebärdensprache. Die sieben Serverprofile liefern standardmäßig simulierte Antworten. Trainierte Modelle für fortlaufendes Gebärden sind nicht enthalten.
 
-Die Weboberfläche ist überwiegend auf Koreanisch. Die [Eingabehilfe](SIGN_INPUT_GUIDE.md) übersetzt die Schaltflächen. Verfügbare Sprachen für Diktat und Vorlesen hängen von Browser und Gerät ab.
+Beide Beispiele bieten sieben Anzeigesprachen. Beim Wechsel bleiben Gebärdensprache, Stimme und Serverprofil erhalten. Verfügbare Sprachen für Diktat und Vorlesen hängen von Browser und Gerät ab.
+
+[Eingabehilfe](SIGN_INPUT_GUIDE.md) · [Beispiele](SAMPLES.md)
 
 ## Schnellstart
 

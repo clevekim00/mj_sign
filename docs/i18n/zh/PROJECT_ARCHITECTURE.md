@@ -4,6 +4,12 @@
 
 [用户与开发者指南](README.md) · [SignBridge](../../../README_zh.md)
 
+[核心理念](CORE_IDEA.md) · [示例](SAMPLES.md) · [术语表](GLOSSARY.md)
+
+SignBridge 通过 API 提供手语识别模型服务。网页和应用发送手语视频或关键点坐标，接收供用户核对的候选文本。
+
+[手语识别模型服务](../../../sample/backend/model_server/README.md) · [KSL / ASL](../../../sample/backend/model_server/sign_video/README.md)
+
 网页从摄像头或文件提取手部坐标。个人词库在浏览器内匹配，服务器模式分批发送坐标。Flutter 宿主应用选择提取器和运行方式。
 
 ```mermaid

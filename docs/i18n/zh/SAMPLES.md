@@ -4,7 +4,31 @@
 
 [用户与开发者指南](README.md) · [SignBridge](../../../README_zh.md)
 
+[核心理念](CORE_IDEA.md) · [核心架构](PROJECT_ARCHITECTURE.md) · [术语表](GLOSSARY.md)
+
+[手语识别模型服务 · KSL / ASL](../../../sample/backend/model_server/sign_video/README.md) · [FastAPI](../../../sample/backend/model_server/sign_video/api.py)
+
 每个命令块都从仓库根目录开始，在单独的终端中运行。
+
+## 手语视频服务器
+
+两个示例均提供七种界面语言。切换界面语言会保留已选的手语、语音和服务器设置。
+
+视频服务器、网页输入框和工作室依次检查网址中的 `lang` 参数、已保存的界面语言和浏览器的首选语言列表，使用第一个受支持的语言。若均不匹配，界面默认使用英语。
+
+`?lang=zh` · 한국어 · English · 日本語 · 简体中文 · Français · Deutsch · Español
+
+```sh
+cd sample/backend/model_server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-video.txt
+SIGN_VIDEO_PROVIDER=preview python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+[启动服务器后打开视频示例](http://127.0.0.1:8765/?lang=zh)
+
+预览模式只检查视频。要识别韩国手语（KSL）或美国手语（ASL），请连接支持相应手语的模型。
 
 ## React · Capacitor
 
@@ -14,7 +38,9 @@ npm ci
 npm run dev
 ```
 
-打开 Vite 的 `/input.html`，试用常用语、手语和语音输入，然后复制或朗读消息。语言选项会切换常用语、语音及服务器识别配置。界面为韩语。
+[网页输入框](http://localhost:5173/input.html?lang=zh) · [工作室](http://localhost:5173/?lang=zh) · [Vite](../../../sample/backend/web_app/README.md)
+
+试用常用语、手语和语音输入，然后复制或朗读消息。听写和朗读支持的语言因浏览器和设备而异。
 
 [InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
 

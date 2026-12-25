@@ -4,12 +4,14 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+[Grundidee](CORE_IDEA.md) · [Architektur](PROJECT_ARCHITECTURE.md) · [Beispiele](SAMPLES.md) · [Glossar](GLOSSARY.md)
+
 ## Facebook
 
 ```text
-Warum kann ich im Chat eine Nachricht diktieren, aber nicht in Gebärdensprache eingeben?
+„Stell den Timer auf fünf Minuten.“ Warum müssen Menschen, die gebärden, mehrere Menüs öffnen, wenn ein gesprochener Satz genügt?
 
-Wenn nur gesprochene Sprache zählt, können gehörlose Menschen, die gebärden, vom Gespräch ausgeschlossen sein. Ich musste daran denken, wie traurig oder wütend das machen kann. Alle sollten die gleiche Chance haben, sich in ihrer Sprache zu beteiligen. Deshalb habe ich LinguaSign gestartet.
+Immer mehr Geräte lassen sich per Sprachbefehl bedienen. Gehörlose Menschen und alle anderen, die gebärden, sollten dieselben Dinge in ihrer Sprache erledigen können. Darum habe ich LinguaSign gestartet. Der erste Schritt war eine Taste für Gebärden neben dem Mikrofon im Chat.
 
 Im Webprototyp von LinguaSign lassen sich einzelne Gebärden der Koreanischen Gebärdensprache mit der Kamera aufnehmen. Wer die Gebärde wiederholt, bekommt anhand von Handform und Bewegung einen Wortvorschlag. Diesen kann man in die Nachricht einfügen, den Text bearbeiten und bei Bedarf vorlesen lassen.
 
@@ -18,22 +20,29 @@ Im persönlichen Wörterbuch bleiben die Handkoordinaten auf dem Gerät. Derzeit
 In welcher App würdet ihr die Taste zuerst ausprobieren?
 
 #Gebärdensprache #Barrierefreiheit #LinguaSign
+
+https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/de/README.md
+Beispiele https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/de/SAMPLES.md
 ```
 
 ## X
 
 ```text
-Wo man Nachrichten diktieren kann, sollte man sie auch in Gebärdensprache eingeben können. Deshalb gibt es bei LinguaSign eine Taste neben dem Mikrofon. Der Webprototyp vergleicht Handbewegungen mit selbst erfassten Gebärden der Koreanischen Gebärdensprache.
+Immer mehr geht per Sprachbefehl. Gehörlose Menschen sollten dieselben Möglichkeiten in Gebärdensprache haben. LinguaSign beginnt im Chat. Im Web kannst du die Eingabe mit eigenen Beispielen der Koreanischen Gebärdensprache testen.
+
+Beispiele https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/de/SAMPLES.md
 ```
 
 ## Threads
 
 ```text
-Ich möchte, dass man sich im Chat genauso leicht für Gebärdensprache entscheiden kann wie fürs Diktieren. Deshalb habe ich LinguaSign gestartet.
+Ein Sprachbefehl oder drei Menüs. Ist das fair, wenn immer diejenigen mehr tun müssen, die gebärden?
 
-Auch danach entscheidest du selbst. Du kannst den Vorschlag prüfen, den Text ändern und ihn bei Bedarf vorlesen lassen. Wir testen das mit einzelnen Gebärden der Koreanischen Gebärdensprache, die du selbst aufnimmst.
+Mit LinguaSign fangen wir im Chat an. Du kannst Vorschläge für selbst aufgenommene Gebärden der Koreanischen Gebärdensprache prüfen und den Text ändern. Geräte per Gebärde zu steuern ist ein Ziel für später.
 
-Wenn die Erkennung unsicher ist, würdest du lieber aus mehreren Wörtern wählen oder noch einmal gebärden?
+Welchen Befehl würdest du am liebsten zuerst in Gebärdensprache geben?
+
+Beispiele https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/de/SAMPLES.md
 ```
 
 [LinguaSign kennenlernen](PROJECT_PROMOTION.md) · [Nachrichten mit Gebärden oder Diktat schreiben](SIGN_INPUT_GUIDE.md)

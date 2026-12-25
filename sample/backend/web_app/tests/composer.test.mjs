@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
 import { profiles } from '../src/services/input.ts';
 
-test('web composer renders all profiles and keeps camera controls hidden until requested', async () => {
+test('web composer defaults to English, renders all profiles and keeps camera controls hidden until requested', async () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const dir = await mkdtemp(join(root, 'node_modules', '.composer-test-'));
   try {
@@ -22,13 +22,14 @@ test('web composer renders all profiles and keeps camera controls hidden until r
     await writeFile(entry, result.output.find(chunk => chunk.isEntry).code);
     const { default: Composer } = await import(pathToFileURL(entry).href);
     const html = renderToStaticMarkup(createElement(Composer));
+    assert.match(html, /<option [^>]*value="en" selected="">English/);
     assert.match(html, /<textarea [^>]*maxLength="500"/i);
-    assert.match(html, /<section [^>]*hidden=""[^>]*aria-label="수어 입력"/);
+    assert.match(html, /<section [^>]*hidden=""[^>]*aria-label="Sign"/);
     for (const {locale} of profiles) assert.ok(html.includes('value="' + locale + '"'));
-    for (const label of ['수어 입력', '음성 입력', '읽어주기', '감사합니다']) {
+    for (const label of ['Sign', 'Dictate', 'Read aloud', 'Thank you']) {
       assert.ok(html.includes(label + '</button>'), label);
     }
-    assert.match(html, /aria-label="메시지 복사"/);
+    assert.match(html, /aria-label="Copy message"/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

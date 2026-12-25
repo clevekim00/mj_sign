@@ -4,7 +4,31 @@
 
 [사용자·개발자 안내서](README.md) · [SignBridge](../../../README_ko.md)
 
+[핵심 아이디어](CORE_IDEA.md) · [핵심 구조](PROJECT_ARCHITECTURE.md) · [용어 정리](GLOSSARY.md)
+
+[수어 인식 모델 서빙 · KSL / ASL](../../../sample/backend/model_server/sign_video/README.md) · [FastAPI](../../../sample/backend/model_server/sign_video/api.py)
+
 저장소 루트에서 시작합니다. 아래 블록은 각각 새 터미널에서 실행하세요.
+
+## 수어 영상 서버
+
+두 샘플의 화면 언어는 7가지입니다. 화면 언어를 바꿔도 선택한 수어나 음성·서버 설정은 유지됩니다.
+
+영상 서버, 웹 입력창, 스튜디오는 주소의 `lang` 값, 저장한 화면 언어, 브라우저의 선호 언어 목록 순으로 처음 지원하는 언어를 선택합니다. 일치하는 언어가 없으면 영어로 열립니다.
+
+`?lang=ko` · 한국어 · English · 日本語 · 简体中文 · Français · Deutsch · Español
+
+```sh
+cd sample/backend/model_server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-video.txt
+SIGN_VIDEO_PROVIDER=preview python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+[서버를 시작한 뒤 영상 샘플 열기](http://127.0.0.1:8765/?lang=ko)
+
+미리보기 모드에서는 영상만 검사합니다. 한국수어(KSL)나 미국수어(ASL)를 인식하려면 해당 수어를 지원하는 모델을 연결하세요.
 
 ## React · Capacitor
 
@@ -14,7 +38,9 @@ npm ci
 npm run dev
 ```
 
-Vite 주소에서 `/input.html`을 열면 웹 입력창을 시험할 수 있습니다. 자주 쓰는 표현을 누르거나 수어·음성으로 입력한 뒤 복사하거나 읽어 보세요. 상단 언어 선택은 표현 목록과 음성, 서버 인식에 적용됩니다. 화면은 한국어입니다.
+[웹 입력창](http://localhost:5173/input.html?lang=ko) · [스튜디오](http://localhost:5173/?lang=ko) · [Vite](../../../sample/backend/web_app/README.md)
+
+자주 쓰는 표현을 누르거나 수어·음성으로 입력한 뒤 복사하거나 읽어 보세요. 음성 입력과 읽어주기의 지원 범위는 브라우저와 기기에 따라 달라집니다.
 
 [InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
 

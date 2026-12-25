@@ -4,6 +4,10 @@
 
 [User and developer guide](README.md) · [SignBridge](../../../README_en.md)
 
+**As voice commands become more common, Deaf people and other signers should have an equal chance to get things done in their own language.**
+
+[Core idea](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Samples](SAMPLES.md) · [Glossary](GLOSSARY.md)
+
 LinguaSign puts sign and voice input beside the message field. Review a suggested word, edit your message and choose whether to read it aloud.
 
 The web vocabulary tool matches hand movements to isolated Korean Sign Language examples you register. The seven server routes return simulated responses by default. Trained models for continuous signing are not included.
@@ -18,6 +22,10 @@ npm ci
 npm run dev
 ```
 
+[Web input](http://localhost:5173/input.html?lang=en) · [Studio](http://localhost:5173/?lang=en) · [Vite](../../../sample/backend/web_app/README.md)
+
+Both samples offer seven interface languages. Changing the display language keeps your selected sign language, voice and server settings.
+
 Use Node 24. Open the localhost address Vite prints. Use HTTPS for camera access on another device. The first run downloads the MediaPipe model and WASM files.
 
 ## Record a single sign
@@ -31,17 +39,17 @@ Use Node 24. Open the localhost address Vite prints. Use HTTPS for camera access
 
 Register a clip of one sign lasting about two seconds, then test a different recording. The matcher uses 8–32 tracked frames and stops at 32. Dynamic time warping compares hand shape and wrist paths. Record again if hands are occluded or matches are ambiguous.
 
-## Find the controls in the Korean interface
+## 한국어 ↔ English
 
 | 한국어 | English |
 | --- | --- |
 | 내 한국수어 단어장 | My KSL vocabulary |
-| 수어 입력 | Sign input |
-| 동작 등록 | Record example |
+| 수어 입력 | Sign |
+| 동작 등록 | Save sign |
 | 단어 인식 | Recognize word |
-| 영상으로 등록 | Register video |
-| 영상에서 인식 | Match video |
-| 후보 넣기 | Insert suggestion |
+| 영상으로 등록 | Save from video |
+| 영상에서 인식 | Recognize from video |
+| 후보 넣기 | Insert |
 | 음성 입력 | Dictate |
 | 읽어주기 | Read aloud |
 | 서버 인식 | Server recognition |

@@ -2,6 +2,10 @@
 
 [한국어](i18n/ko/SIGN_INPUT_GUIDE.md) · [English](i18n/en/SIGN_INPUT_GUIDE.md) · [日本語](i18n/ja/SIGN_INPUT_GUIDE.md) · [简体中文](i18n/zh/SIGN_INPUT_GUIDE.md) · [Français](i18n/fr/SIGN_INPUT_GUIDE.md) · [Deutsch](i18n/de/SIGN_INPUT_GUIDE.md) · [Español](i18n/es/SIGN_INPUT_GUIDE.md)
 
+**음성 명령으로 할 수 있는 일이 늘어날수록, 농인과 수어 사용자도 같은 일을 자신의 언어로 할 수 있어야 공평합니다.**
+
+[핵심 아이디어](i18n/ko/CORE_IDEA.md) · [핵심 구조](i18n/ko/PROJECT_ARCHITECTURE.md) · [샘플](i18n/ko/SAMPLES.md) · [용어 정리](i18n/ko/GLOSSARY.md)
+
 메시지 입력창에 수어와 음성 버튼을 함께 붙이는 개발용 프로토타입입니다. 지금 직접 체험하기 좋은 경로는 **웹 개인 단어장 → 후보 확인 → 편집 → 읽어주기**입니다.
 
 [홍보 문안 21개](SOCIAL_POSTS.md) · [웹 소스](../sample/backend/web_app/src/App.tsx) · [Flutter SDK](../sign/embedded/lib/src/sign_input_actions.dart) · [모델 서버](../sample/backend/model_server/README.md)
@@ -53,7 +57,7 @@ npm run dev
 | 독일어 | 독일수어 DGS | de-DE | sign-gemma-de |
 | 스페인어 | 스페인수어 LSE | es-ES | sign-gemma-es |
 
-위 표는 요청을 분기하는 설정입니다. 7개 경로에서 모의 응답과 출력 언어 지시를 제공합니다. UI는 주로 한국어입니다. Google SignGemma 가중치나 각 수어의 학습된 통역 모델은 포함되어 있지 않습니다.
+위 표는 요청을 분기하는 설정입니다. 7개 경로에서 모의 응답과 출력 언어 지시를 제공합니다. 웹 입력창과 스튜디오의 화면 언어는 7개입니다. 영상 서버, 웹 입력창, 스튜디오는 주소의 `lang` 값, 저장한 화면 언어, 브라우저의 선호 언어 목록 순으로 처음 지원하는 언어를 선택합니다. 일치하는 언어가 없으면 영어로 열립니다. [샘플 안내](i18n/ko/SAMPLES.md)에서 실행한 뒤 화면 언어와 음성·서버 설정을 따로 고르세요. Google SignGemma 가중치나 각 수어의 학습된 통역 모델은 포함되어 있지 않습니다.
 
 - 서버 시작은 [모델 실행 안내](../sample/backend/model_server/README.md)를 따릅니다. 브리지는 `sign/backend/bridge`에서 `./gradlew bootRun`으로 실행합니다. 웹 개발 기본 주소는 `127.0.0.1:8080`이며 `VITE_SIGN_BRIDGE_HOST`에 호스트와 포트를 지정할 수 있습니다.
 - 실제 모델은 `SIGN_USE_REAL_MODEL=true`, `SIGN_RECOGNITION_ENGINE_FACTORY`, `SIGN_RECOGNITION_CHECKPOINT_PATH`가 필요합니다. `SIGN_RECOGNITION_PROFILES`에는 해당 체크포인트가 실제로 다루는 프로필만 쉼표로 구분해 넣습니다. 생략하면 기본 프로필 하나만 허용됩니다. `/ready`의 `mode`와 `loaded_profiles`를 확인하세요.

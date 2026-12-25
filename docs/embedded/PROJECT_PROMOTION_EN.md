@@ -2,17 +2,29 @@
 
 [한국어](../i18n/ko/PROJECT_PROMOTION.md) · [English](../i18n/en/PROJECT_PROMOTION.md) · [日本語](../i18n/ja/PROJECT_PROMOTION.md) · [简体中文](../i18n/zh/PROJECT_PROMOTION.md) · [Français](../i18n/fr/PROJECT_PROMOTION.md) · [Deutsch](../i18n/de/PROJECT_PROMOTION.md) · [Español](../i18n/es/PROJECT_PROMOTION.md)
 
+**As voice commands become more common, Deaf people and other signers should have an equal chance to get things done in their own language.**
+
+[Core idea](../i18n/en/CORE_IDEA.md) · [Architecture](../i18n/en/PROJECT_ARCHITECTURE.md) · [Samples](../i18n/en/SAMPLES.md) · [Glossary](../i18n/en/GLOSSARY.md)
+
 **Why there’s a sign language button next to the microphone**
 
 Looking at the microphone in a message box, I wondered why I could speak a message but couldn’t sign one. I thought about how a voice-only service can leave Deaf signers out of the conversation, and how hurtful or frustrating that exclusion might feel.
 
 To me, fairness means having the same chance to take part, whether you speak or sign. I started LinguaSign to make a small contribution toward that goal, starting with the message box.
 
+To me, equal access means being able to finish a task independently in sign language. That includes giving a command, seeing what the app understood and correcting or cancelling it.
+
 A sign button next to the microphone lets users review a suggestion, edit their message and choose whether to hear it aloud. The web prototype matches individual Korean Sign Language examples recorded by the user. Seven server routes are available for integration tests. Continuous translation remains experimental and needs separate model weights.
 
 [Web demo](../../sample/backend/web_app/README.md) · [Social copy in seven languages](../SOCIAL_POSTS.md)
 
 Korean version: [PROJECT_PROMOTION_KO.md](./PROJECT_PROMOTION_KO.md)
+
+## Run samples
+
+[Run samples](../i18n/en/SAMPLES.md) · [Sign video server](../../sample/backend/model_server/sign_video/README.md) · [Web input](../../sample/backend/web_app/README.md)
+
+Both samples offer seven interface languages. Changing the display language keeps your selected sign language, voice and server settings.
 
 ## Project Architecture
 

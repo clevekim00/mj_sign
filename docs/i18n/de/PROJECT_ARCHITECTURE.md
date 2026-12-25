@@ -4,6 +4,12 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+[Grundidee](CORE_IDEA.md) · [Beispiele](SAMPLES.md) · [Glossar](GLOSSARY.md)
+
+SignBridge stellt Modelle zur Gebärdenspracherkennung über eine API bereit. Apps senden Videos oder Koordinaten von Bewegungspunkten und erhalten Textvorschläge zur Prüfung.
+
+[Modelle zur Gebärdenspracherkennung bereitstellen](../../../sample/backend/model_server/README.md) · [KSL / ASL](../../../sample/backend/model_server/sign_video/README.md)
+
 Der Webclient ermittelt Handkoordinaten aus Kamera oder Datei. Das Wörterbuch vergleicht sie im Browser. Der Servermodus übermittelt sie in Stapeln. Die Flutter-App wählt Extraktor und Laufzeitumgebung.
 
 ```mermaid

@@ -4,11 +4,17 @@
 
 [SignBridge](../../../README_en.md)
 
+**As voice commands become more common, Deaf people and other signers should have an equal chance to get things done in their own language.**
+
+[Core idea](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Samples](SAMPLES.md) · [Glossary](GLOSSARY.md)
+
 LinguaSign puts sign and voice input beside the message field. Review a suggested word, edit your message and choose whether to read it aloud.
 
 The web vocabulary tool matches hand movements to isolated Korean Sign Language examples you register. The seven server routes return simulated responses by default. Trained models for continuous signing are not included.
 
-The web interface is mainly in Korean. The [input guide](SIGN_INPUT_GUIDE.md) pairs each Korean control with its English label. Dictation and voice availability depend on your browser and device.
+Both samples offer seven interface languages. Changing the display language keeps your selected sign language, voice and server settings. Dictation and voice availability depend on your browser and device.
+
+[input guide](SIGN_INPUT_GUIDE.md) · [Run samples](SAMPLES.md)
 
 ## Quick start
 

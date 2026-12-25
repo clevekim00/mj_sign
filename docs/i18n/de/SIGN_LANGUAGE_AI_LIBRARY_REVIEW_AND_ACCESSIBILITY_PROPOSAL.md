@@ -4,6 +4,10 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+**Je mehr sich per Sprachbefehl erledigen lässt, desto wichtiger ist es, dass gehörlose Menschen und alle anderen, die gebärden, dieselben Aufgaben in ihrer eigenen Sprache erledigen können.**
+
+[Grundidee](CORE_IDEA.md) · [Architektur](PROJECT_ARCHITECTURE.md) · [Beispiele](SAMPLES.md) · [Glossar](GLOSSARY.md)
+
 Die Hände allein erfassen Blick, Mimik und Körperrichtung nicht vollständig. Zeigen Sie den Bildausschnitt. Vorschläge sollten sich ändern, ablehnen oder erneut aufnehmen lassen. Vorlesen bleibt freiwillig.
 
 ## Prüfverfahren

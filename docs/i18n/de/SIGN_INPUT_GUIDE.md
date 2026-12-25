@@ -4,6 +4,10 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+**Je mehr sich per Sprachbefehl erledigen lässt, desto wichtiger ist es, dass gehörlose Menschen und alle anderen, die gebärden, dieselben Aufgaben in ihrer eigenen Sprache erledigen können.**
+
+[Grundidee](CORE_IDEA.md) · [Architektur](PROJECT_ARCHITECTURE.md) · [Beispiele](SAMPLES.md) · [Glossar](GLOSSARY.md)
+
 LinguaSign ergänzt das Nachrichtenfeld um Tasten für Gebärden und Spracheingabe. Prüfen Sie den Wortvorschlag, bearbeiten Sie den Text und lassen Sie ihn bei Bedarf vorlesen.
 
 Das persönliche Wörterbuch im Web vergleicht Handbewegungen mit selbst erfassten Einzelgebärden der Koreanischen Gebärdensprache. Die sieben Serverprofile liefern standardmäßig simulierte Antworten. Trainierte Modelle für fortlaufendes Gebärden sind nicht enthalten.
@@ -18,6 +22,10 @@ npm ci
 npm run dev
 ```
 
+[Web-Eingabefeld](http://localhost:5173/input.html?lang=de) · [Studio](http://localhost:5173/?lang=de) · [Vite](../../../sample/backend/web_app/README.md)
+
+Beide Beispiele bieten sieben Anzeigesprachen. Beim Wechsel bleiben Gebärdensprache, Stimme und Serverprofil erhalten.
+
 Verwenden Sie Node 24 und öffnen Sie die von Vite angezeigte localhost-Adresse. Auf anderen Geräten erfordert die Kamera HTTPS. Beim ersten Start lädt der Browser das MediaPipe-Modell und die WASM-Dateien herunter.
 
 ## Eine Gebärde aufnehmen
@@ -31,17 +39,17 @@ Verwenden Sie Node 24 und öffnen Sie die von Vite angezeigte localhost-Adresse.
 
 Registrieren Sie einen etwa zwei Sekunden langen Clip mit einer Gebärde und testen Sie eine andere Aufnahme. Das Verfahren nutzt 8 bis 32 Bilder mit erkannten Händen und stoppt bei 32. DTW vergleicht Handformen und die Bewegung der Handgelenke. Wiederholen Sie die Aufnahme bei verdeckten Händen oder mehrdeutigen Treffern.
 
-## Bedienung der koreanischen Oberfläche
+## 한국어 ↔ Deutsch
 
 | 한국어 | Deutsch |
 | --- | --- |
 | 내 한국수어 단어장 | Mein KSL-Wörterbuch |
-| 수어 입력 | Gebärdeneingabe |
-| 동작 등록 | Beispiel aufnehmen |
+| 수어 입력 | Gebärden |
+| 동작 등록 | Gebärde speichern |
 | 단어 인식 | Wort erkennen |
-| 영상으로 등록 | Video registrieren |
-| 영상에서 인식 | Video abgleichen |
-| 후보 넣기 | Vorschlag einfügen |
+| 영상으로 등록 | Aus Video speichern |
+| 영상에서 인식 | Im Video erkennen |
+| 후보 넣기 | Einfügen |
 | 음성 입력 | Diktieren |
 | 읽어주기 | Vorlesen |
 | 서버 인식 | Servererkennung |

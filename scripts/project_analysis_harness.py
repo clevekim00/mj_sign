@@ -170,7 +170,14 @@ def describe(path: Path) -> tuple[str, list[str]]:
 
 
 def indexed_files(directory: Path) -> list[Path]:
-    if directory == ROOT:
+    # Keep ignored local builds and settings out of the published indexes.
+    if (ROOT / ".git").exists():
+        paths = subprocess.check_output(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=directory,
+        ).decode().split("\0")
+        candidates = (directory / name for name in paths if name and (directory != ROOT or "/" not in name))
+    elif directory == ROOT:
         candidates = directory.iterdir()
     else:
         candidates = directory.rglob("*")

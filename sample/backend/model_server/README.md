@@ -1,8 +1,13 @@
-# SignGemma-Compatible Mock Server
+# SignBridge sign recognition model server
 
 [한국어](../../../docs/i18n/ko/MODEL_PROTOCOL.md) · [English](../../../docs/i18n/en/MODEL_PROTOCOL.md) · [日本語](../../../docs/i18n/ja/MODEL_PROTOCOL.md) · [简体中文](../../../docs/i18n/zh/MODEL_PROTOCOL.md) · [Français](../../../docs/i18n/fr/MODEL_PROTOCOL.md) · [Deutsch](../../../docs/i18n/de/MODEL_PROTOCOL.md) · [Español](../../../docs/i18n/es/MODEL_PROTOCOL.md)
 
-This FastAPI service is a contract-validation backend for SignBridge. It accepts
+This service exposes sign language recognition to apps through two input contracts.
+
+- `POST /api/v2/recognize` accepts landmark batches. It runs a mock by default or a configured recognition checkpoint.
+- [Optional video recognition](sign_video/README.md) accepts one isolated sign per clip at `POST /api/v2/recognize/video/{sign_language}`. Choose a local model, the hosted Astra adapter or validation only. No video route is enabled by default.
+
+The existing SignBridge landmark path accepts
 the `GpuInferenceRequest` envelope, decodes protobuf landmark batches, resolves
 the requested model profile, and returns a SignGemma-compatible recognition
 response.

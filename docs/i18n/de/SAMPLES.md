@@ -4,7 +4,31 @@
 
 [Handbuch für Anwender und Entwickler](README.md) · [SignBridge](../../../README_de.md)
 
+[Grundidee](CORE_IDEA.md) · [Architektur](PROJECT_ARCHITECTURE.md) · [Glossar](GLOSSARY.md)
+
+[Modelle zur Gebärdenspracherkennung bereitstellen · KSL / ASL](../../../sample/backend/model_server/sign_video/README.md) · [FastAPI](../../../sample/backend/model_server/sign_video/api.py)
+
 Führen Sie jeden Block in einem eigenen Terminal im Stammverzeichnis des Repositorys aus.
+
+## Videoserver für Gebärdensprache
+
+Beide Beispiele bieten sieben Anzeigesprachen. Beim Wechsel bleiben Gebärdensprache, Stimme und Serverprofil erhalten.
+
+Videoserver, Web-Eingabefeld und Studio prüfen zuerst den URL-Parameter `lang`, dann die gespeicherte Anzeigesprache und schließlich die Sprachliste des Browsers. Sie verwenden die erste unterstützte Sprache. Gibt es keinen Treffer, erscheint die Oberfläche auf Englisch.
+
+`?lang=de` · 한국어 · English · 日本語 · 简体中文 · Français · Deutsch · Español
+
+```sh
+cd sample/backend/model_server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-video.txt
+SIGN_VIDEO_PROVIDER=preview python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+[Videobeispiel nach dem Serverstart öffnen](http://127.0.0.1:8765/?lang=de)
+
+Die Vorschau prüft nur das Video. Für die Erkennung benötigen Sie ein Modell für Koreanische Gebärdensprache (KSL) oder Amerikanische Gebärdensprache (ASL).
 
 ## React · Capacitor
 
@@ -14,7 +38,9 @@ npm ci
 npm run dev
 ```
 
-Öffnen Sie `/input.html` auf dem Vite-Server. Nutzen Sie Textbausteine, Gebärden oder Diktat, um die Nachricht zu kopieren oder vorlesen zu lassen. Die Sprachwahl ändert Textbausteine, Sprache und Serverprofil. Die Oberfläche bleibt Koreanisch.
+[Web-Eingabefeld](http://localhost:5173/input.html?lang=de) · [Studio](http://localhost:5173/?lang=de) · [Vite](../../../sample/backend/web_app/README.md)
+
+Nutzen Sie Textbausteine, Gebärden oder Diktat und kopieren Sie die Nachricht oder lassen Sie sie vorlesen. Verfügbare Sprachen für Diktat und Vorlesen hängen von Browser und Gerät ab.
 
 [InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
 

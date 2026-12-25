@@ -7,16 +7,16 @@
 | 파일 | 기능 | 주요 선언 | SHA-256 |
 |---|---|---|---|
 | `.gitignore` | gitignore 구현 또는 지원 요소를 제공한다. | — | `002b090b7080` |
-| `AGENTS.md` | Project analysis entrypoint | — | `823f41930f5a` |
+| `AGENTS.md` | Project analysis entrypoint | — | `1f6dd59e0846` |
 | `blueprint-dual-mode-sign-recognition.md` | Dual Mode Sign Recognition Codex Automation Blueprint | — | `2821aff6b384` |
-| `README.md` | SignBridge | — | `ff2aec739836` |
-| `README_de.md` | SignBridge | — | `5d8e731f1e76` |
-| `README_en.md` | SignBridge | — | `5dcf84119261` |
-| `README_es.md` | SignBridge | — | `3e0abcced4a6` |
-| `README_fr.md` | SignBridge | — | `8841ba81f0fd` |
-| `README_ja.md` | SignBridge | — | `5bbfa201c1e1` |
-| `README_ko.md` | SignBridge | — | `f331345143a9` |
-| `README_zh.md` | SignBridge | — | `76e4df14c87c` |
+| `README.md` | SignBridge | — | `d13dc56b9683` |
+| `README_de.md` | SignBridge | — | `186ff7cf429a` |
+| `README_en.md` | SignBridge | — | `94acbe964d8e` |
+| `README_es.md` | SignBridge | — | `874a2a804834` |
+| `README_fr.md` | SignBridge | — | `69c8d63b1b33` |
+| `README_ja.md` | SignBridge | — | `6bdf7fba0acc` |
+| `README_ko.md` | SignBridge | — | `755bcb3d58dd` |
+| `README_zh.md` | SignBridge | — | `0eead90a1124` |
 | `starter.zip` | starter 구현 또는 지원 요소를 제공한다. | — | `4734e6710bd5` |
 
 ## 하위 인덱스

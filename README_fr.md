@@ -4,13 +4,21 @@
 
 **[Guide utilisateur et développeur](docs/i18n/fr/README.md)**
 
-**Partout où l’on peut dicter un message, on devrait aussi pouvoir le signer.** J’ai lancé SignBridge pour que les personnes sourdes qui signent aient les mêmes chances de participer aux échanges du quotidien dans leur langue. Je voulais y contribuer, même modestement.
+SignBridge expose des modèles de reconnaissance des langues des signes via une API. Les applications envoient une vidéo ou les coordonnées de points clés et reçoivent un texte à vérifier.
+
+[Service de reconnaissance des signes](sample/backend/model_server/sign_video/README.md) · [FastAPI](sample/backend/model_server/main.py)
+
+**À mesure que les commandes vocales se généralisent, les personnes sourdes et les autres personnes qui signent doivent pouvoir accomplir les mêmes tâches dans leur langue.** Quelques mots suffisent pour régler un minuteur à la voix. Si une personne qui signe doit parcourir plusieurs menus, le même geste du quotidien lui demande plus d’efforts. J’ai lancé SignBridge pour réduire cet écart.
+
+[Idée centrale](docs/i18n/fr/CORE_IDEA.md) · [Architecture](docs/i18n/fr/PROJECT_ARCHITECTURE.md) · [Exemples](docs/i18n/fr/SAMPLES.md) · [Glossaire](docs/i18n/fr/GLOSSARY.md)
 
 LinguaSign ajoute deux boutons au champ de saisie pour signer ou dicter. Vérifiez le mot proposé, modifiez votre message et choisissez de le faire lire à voix haute si vous le souhaitez.
 
 Le lexique personnel de la version web compare les mouvements des mains à des signes isolés de la langue des signes coréenne que vous enregistrez. Les sept profils du serveur renvoient des réponses simulées par défaut. Aucun modèle entraîné pour la traduction en continu n’est fourni.
 
-L’interface web est principalement en coréen. Le [guide de saisie](docs/i18n/fr/SIGN_INPUT_GUIDE.md) donne la traduction des boutons. Les langues de dictée et de lecture vocale dépendent du navigateur et de l’appareil.
+Les deux exemples proposent sept langues d’affichage. Changer de langue d’affichage conserve la langue des signes, la voix et le profil serveur choisis. Les langues de dictée et de lecture vocale dépendent du navigateur et de l’appareil.
+
+[guide de saisie](docs/i18n/fr/SIGN_INPUT_GUIDE.md)
 
 ## Démarrage rapide
 

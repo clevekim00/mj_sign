@@ -4,11 +4,17 @@
 
 [SignBridge](../../../README_fr.md)
 
+**À mesure que les commandes vocales se généralisent, les personnes sourdes et les autres personnes qui signent doivent pouvoir accomplir les mêmes tâches dans leur langue.**
+
+[Idée centrale](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Exemples](SAMPLES.md) · [Glossaire](GLOSSARY.md)
+
 LinguaSign ajoute deux boutons au champ de saisie pour signer ou dicter. Vérifiez le mot proposé, modifiez votre message et choisissez de le faire lire à voix haute si vous le souhaitez.
 
 Le lexique personnel de la version web compare les mouvements des mains à des signes isolés de la langue des signes coréenne que vous enregistrez. Les sept profils du serveur renvoient des réponses simulées par défaut. Aucun modèle entraîné pour la traduction en continu n’est fourni.
 
-L’interface web est principalement en coréen. Le [guide de saisie](SIGN_INPUT_GUIDE.md) donne la traduction des boutons. Les langues de dictée et de lecture vocale dépendent du navigateur et de l’appareil.
+Les deux exemples proposent sept langues d’affichage. Changer de langue d’affichage conserve la langue des signes, la voix et le profil serveur choisis. Les langues de dictée et de lecture vocale dépendent du navigateur et de l’appareil.
+
+[guide de saisie](SIGN_INPUT_GUIDE.md) · [Exemples](SAMPLES.md)
 
 ## Démarrage rapide
 

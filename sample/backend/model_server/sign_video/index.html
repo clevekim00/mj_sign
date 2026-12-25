@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaSign · Sign recognition server</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#162b47;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:1000px;padding:36px 22px;margin:auto}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #d4dcea;padding-bottom:16px}
+strong{color:#304eb7}#mode{background:#e4ebff;color:#26428c;font-size:.88rem;padding:4px 12px;border-radius:20px}
+h1{margin:28px 0 4px;font-size:clamp(1.6rem,4vw,2.1rem);letter-spacing:-.05em}
+p{margin:0 0 16px;color:#475c76}h2{font-size:1.1rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 16px}
+section{background:white;padding:22px;border:1px solid #dce3ec;border-radius:18px;min-width:0}
+select,textarea,button,.pick{font:inherit;color:inherit;border:1px solid #bcc9db;background:white;border-radius:10px;padding:10px 14px;max-width:100%}
+select,textarea{width:100%}textarea{resize:vertical;min-height:130px}
+button,.pick{cursor:pointer;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:#304eb7;color:white;border-color:#304eb7}
+button:focus-visible,.pick:focus-within,select:focus-visible,textarea:focus-visible{outline:3px solid #17878a;outline-offset:3px}
+.pick{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}
+video{display:block;width:100%;background:#17263c;border-radius:12px;aspect-ratio:16/10;margin:16px 0;object-fit:contain}
+small{color:#52647f;display:block;margin-top:10px}
+label.agree{display:flex;align-items:flex-start;gap:8px;margin:16px 0;font-size:.94rem}
+input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#304eb7}
+#status{padding:14px;background:#eef3ff;color:#233c77;border-radius:10px;min-height:70px;margin:16px 0}
+#submit{width:100%}a{color:#304eb7}#hint{min-height:3em}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:16px}section{padding:16px}.row{gap:8px}}
+header select{padding:6px 8px;font-size:.93rem}
+header label{display:flex;gap:8px;align-items:center;font-size:.88rem}
+header .row{gap:8px}
+button,.pick,label,select,small,p,#status{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:580px){header{align-items:flex-start}header .row{width:100%;justify-content:space-between}h1{line-height:1.28}}
+</style>
+<main>
+<header><strong>LinguaSign &nbsp; / &nbsp; <span data-i18n="brand"></span></strong>
+<div class="row"><label><span data-i18n="language"></span><select id="language">
+<option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+<option value="zh">简体中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option>
+</select></label><span id="mode"></span></div></header>
+<h1 data-i18n="title"></h1>
+<p data-i18n="intro"></p>
+<div class="grid">
+<section>
+<h2><label for="task" data-i18n="select"></label></h2>
+<select id="task">
+<option value="ksl" data-i18n="ksl"></option>
+<option value="asl" data-i18n="asl"></option>
+</select>
+<small data-i18n="hint"></small>
+<video id="video" muted playsinline controls data-aria="video"></video>
+<div class="row">
+<button id="record"></button>
+<label class="pick"><span data-i18n="pick"></span><input id="file" type="file" accept="video/mp4,video/webm" data-aria="pick"></label>
+<button id="clear" data-i18n="clear"></button>
+</div>
+<small data-i18n="limits"></small>
+</section>
+<section>
+<h2 data-i18n="confirm"></h2>
+<p id="info"></p>
+<label class="agree"><input id="consent" type="checkbox" disabled><span id="agreement"></span></label>
+<button class="primary" id="submit" disabled></button>
+<div role="status" aria-live="polite" id="status"></div>
+<div id="review" hidden>
+<label for="answer"><b data-i18n="candidate"></b> · <span data-i18n="edit"></span></label>
+<textarea id="answer" maxlength="500"></textarea>
+<div class="row"><button class="primary" id="copy" data-i18n="copy"></button><button id="discard" data-i18n="discard"></button></div>
+</div>
+<small data-i18n="caution"></small>
+</section>
+</div>
+<a href="/docs" data-i18n="docs"></a>
+</main>
+<script>
+// Columns match the interface picker, independent of the model's sign languages.
+const catalog = {
+  language: ["화면 언어", "Interface language", "表示言語", "界面语言", "Langue de l’interface", "Anzeigesprache", "Idioma de la interfaz"],
+  brand: ["수어 인식 모델 서버", "Sign recognition server", "手話認識モデルサーバー", "手语识别模型服务器", "Serveur de reconnaissance des signes", "Server für Gebärdenerkennung", "Servidor de reconocimiento de signos"],
+  checking: ["서버 확인 중…", "Checking server…", "サーバーを確認中…", "正在检查服务器…", "Vérification du serveur…", "Server wird geprüft…", "Comprobando servidor…"],
+  title: ["수어 영상으로 인식 모델 시험하기", "Test a model with a signed word", "手話の動画で認識モデルを試す", "用手语视频测试识别模型", "Tester un modèle avec un signe", "Gebärdenmodell mit einem Video testen", "Prueba el modelo con un signo"],
+  intro: ["수어 한 단어를 촬영하거나 파일을 선택하세요. 서버가 제안한 단어는 직접 확인하고 고칠 수 있습니다.", "Record one sign or choose a video. You can review and edit the suggested word.", "手話の単語を一つ撮影するか動画を選び、候補を確認して編集できます。", "录制一个手语词或选择视频。你可以核对并修改候选词。", "Filmez un signe ou choisissez une vidéo. Vous pourrez vérifier et modifier le mot proposé.", "Nimm eine Gebärde auf oder wähle ein Video. Du kannst den Vorschlag prüfen und ändern.", "Graba un signo o elige un vídeo. Puedes revisar y editar la palabra sugerida."],
+  select: ["1. 수어 언어와 영상 선택", "1. Choose a sign language and video", "1. 手話言語と動画を選ぶ", "1. 选择手语和视频", "1. Choisir la langue des signes et la vidéo", "1. Gebärdensprache und Video wählen", "1. Elige la lengua de signos y el vídeo"],
+  ksl: ["한국수어 (KSL) → 한국어", "Korean Sign Language (KSL) → Korean", "韓国手話 (KSL) → 韓国語", "韩国手语 (KSL) → 韩语", "Langue des signes coréenne (KSL) → coréen", "Koreanische Gebärdensprache (KSL) → Koreanisch", "Lengua de signos coreana (KSL) → coreano"],
+  asl: ["미국수어 (ASL) → 영어", "American Sign Language (ASL) → English", "アメリカ手話 (ASL) → 英語", "美国手语 (ASL) → 英语", "Langue des signes américaine (ASL) → anglais", "Amerikanische Gebärdensprache (ASL) → Englisch", "Lengua de signos estadounidense (ASL) → inglés"],
+  hint: ["얼굴과 양손, 상체가 모두 보이게 한 단어를 표현하세요.", "Keep your face, both hands and upper body in view as you sign.", "顔、両手、上半身が映るようにしてください。", "请让脸、双手和上半身都出现在画面中。", "Gardez le visage, les deux mains et le haut du corps dans le cadre.", "Gesicht, beide Hände und Oberkörper sollten zu sehen sein.", "Mantén la cara, ambas manos y el torso a la vista."],
+  video: ["선택한 영상 미리보기", "Video preview", "動画のプレビュー", "视频预览", "Aperçu vidéo", "Videovorschau", "Vista previa del vídeo"],
+  record: ["무음 촬영", "Record without sound", "音声なしで撮影", "无声录制", "Filmer sans son", "Ohne Ton aufnehmen", "Grabar sin sonido"],
+  stop: ["촬영 종료", "Stop recording", "撮影終了", "停止录制", "Arrêter la vidéo", "Aufnahme beenden", "Detener grabación"],
+  pick: ["파일 선택", "Choose file", "ファイルを選ぶ", "选择文件", "Choisir un fichier", "Datei wählen", "Elegir archivo"],
+  clear: ["지우기", "Clear", "クリア", "清除", "Effacer", "Entfernen", "Borrar"],
+  limits: ["촬영은 6초 후 종료됩니다. MP4 또는 WebM 파일은 최대 8초, 12 MiB입니다.", "Recording stops after 6 seconds. MP4 or WebM files up to 8 seconds and 12 MiB.", "撮影は6秒で終了します。MP4・WebMは8秒、12 MiBまで。", "录制将在 6 秒后停止。MP4 或 WebM 文件限 8 秒、12 MiB。", "La prise s’arrête après 6 s. Fichiers MP4 ou WebM de 8 s et 12 Mio maximum.", "Die Aufnahme endet nach 6 Sekunden. MP4 oder WebM mit bis zu 8 Sekunden und 12 MiB.", "La grabación se detiene a los 6 s. MP4 o WebM de hasta 8 s y 12 MiB."],
+  confirm: ["2. 영상 확인 후 분석", "2. Review and analyze", "2. 動画を確認して解析", "2. 确认并分析视频", "2. Vérifier et analyser", "2. Prüfen und analysieren", "2. Revisa y analiza"],
+  candidate: ["입력 후보", "Suggested word", "入力候補", "候选词", "Mot proposé", "Vorschlag", "Palabra sugerida"],
+  edit: ["확인하고 수정하세요.", "Review and edit as needed.", "確認して修正してください。", "请核对并修改。", "Vérifiez et corrigez si besoin.", "Prüfen und bei Bedarf ändern.", "Revisa y corrige si es necesario."],
+  copy: ["확인 후 복사", "Review and copy", "確認してコピー", "确认后复制", "Vérifier et copier", "Prüfen und kopieren", "Revisar y copiar"],
+  discard: ["후보 삭제", "Discard suggestion", "候補を削除", "删除候选词", "Supprimer la suggestion", "Vorschlag verwerfen", "Descartar sugerencia"],
+  caution: ["손 모양, 움직임, 표정에 따라 인식 결과가 달라질 수 있습니다. 결과는 자동 전송되거나 명령으로 실행되지 않습니다.", "Handshape, movement and facial expression can affect the result. Suggestions are never sent or executed automatically.", "手の形や動き、表情で結果が変わります。候補は自動送信・実行されません。", "手形、动作和表情会影响识别结果。候选词不会自动发送或执行。", "La forme des mains, le mouvement et l’expression du visage influencent le résultat. Aucun envoi ni aucune exécution automatique.", "Handform, Bewegung und Mimik beeinflussen das Ergebnis. Vorschläge werden nie automatisch gesendet oder ausgeführt.", "La forma de las manos, el movimiento y la expresión facial influyen en el resultado. Nada se envía ni se ejecuta automáticamente."],
+  docs: ["개발자용 API 명세", "API reference", "API リファレンス", "API 文档", "Référence API", "API-Dokumentation", "Referencia de la API"],
+  preview: ["전처리 점검 · 모델 미연결", "Preprocessing only · No model", "前処理のみ・モデル未接続", "仅预处理 · 未连接模型", "Prétraitement seul · Aucun modèle", "Nur Vorverarbeitung · Kein Modell", "Solo preprocesamiento · Sin modelo"],
+  local: ["자체 모델", "Local model", "ローカルモデル", "本地模型", "Modèle local", "Lokales Modell", "Modelo local"],
+  previewInfo: ["이 서버에서 영상 형식과 무음 변환만 점검합니다. 입력 후보를 받으려면 수어 인식 모델을 연결하세요.", "This server checks the format and removes audio. Connect a sign recognition model to get suggestions.", "このサーバーで形式の確認と音声の除去を行います。候補を得るには手話認識モデルを接続してください。", "服务器仅检查格式并移除音频。连接手语识别模型后才能获取候选词。", "Le serveur vérifie le format et retire le son. Connectez un modèle de reconnaissance des signes pour obtenir des suggestions.", "Der Server prüft das Format und entfernt den Ton. Für Vorschläge brauchst du ein Modell zur Gebärdenerkennung.", "El servidor verifica el formato y elimina el audio. Conecta un modelo de reconocimiento de signos para recibir sugerencias."],
+  localInfo: ["이 서버에 설치한 수어 인식 모델로 무음 영상을 분석합니다.", "The sign recognition model on this server analyzes the silent video.", "このサーバーの手話認識モデルで無音の動画を解析します。", "本服务器上的手语识别模型将分析无声视频。", "Le modèle de ce serveur analyse la vidéo sans son.", "Das Modell auf diesem Server analysiert das Video ohne Ton.", "El modelo de este servidor analiza el vídeo sin sonido."],
+  cloudInfo: ["서버가 소리를 제거하고 얼굴과 손이 보이는 영상을 OpenAI로 전송합니다. API 비용이 발생합니다.", "The server removes audio and sends video showing your face and hands to OpenAI. API charges apply.", "音声を除去し、顔と手が映った動画をOpenAIに送信します。API料金が発生します。", "服务器会移除音频，将包含面部和双手的视频发送给 OpenAI。会产生 API 费用。", "Le serveur retire le son et envoie à OpenAI la vidéo montrant votre visage et vos mains. L’API est payante.", "Der Server entfernt den Ton und sendet das Video mit Gesicht und Händen an OpenAI. Es entstehen API-Kosten.", "El servidor elimina el audio y envía a OpenAI el vídeo con la cara y las manos. Se aplican tarifas de API."],
+  cloudConsent: ["영상 속 당사자의 동의를 받았으며 OpenAI 전송에 동의합니다.", "Everyone shown has consented and I agree to send the video to OpenAI.", "映っている人の同意を得たうえで、OpenAIへの送信に同意します。", "已获得出镜者许可，我同意将视频发送至 OpenAI。", "Les personnes filmées ont donné leur accord et j’accepte l’envoi à OpenAI.", "Alle gezeigten Personen sind einverstanden. Ich stimme der Übermittlung an OpenAI zu.", "Las personas grabadas han dado su permiso y acepto el envío a OpenAI."],
+  consent: ["이 영상을 모델 서버에서 처리하는 데 동의합니다.", "I agree to processing this video on the model server.", "モデルサーバーでの動画の処理に同意します。", "我同意在模型服务器上处理此视频。", "J’accepte le traitement de la vidéo sur le serveur du modèle.", "Ich stimme der Verarbeitung auf dem Modellserver zu.", "Acepto que el servidor del modelo procese este vídeo."],
+  run: ["수어 인식 요청", "Recognize sign", "手話を認識", "识别手语", "Reconnaître le signe", "Gebärde erkennen", "Reconocer signo"],
+  validate: ["무음 영상 변환 점검", "Test audio removal", "無音変換を確認", "测试去除音频", "Tester le retrait du son", "Tonentfernung testen", "Probar eliminación del audio"],
+  empty: ["영상을 선택하거나 직접 촬영하세요.", "Choose or record a video.", "動画を選ぶか撮影してください。", "请选择或录制视频。", "Choisissez ou filmez une vidéo.", "Video auswählen oder aufnehmen.", "Elige o graba un vídeo."],
+  ready: ["영상을 확인하고 전송에 동의한 뒤 진행하세요.", "Review the video and consent before sending.", "動画を確認し送信に同意してください。", "请核对视频并同意发送。", "Vérifiez la vidéo et donnez votre accord avant l’envoi.", "Prüfe das Video und stimme der Übertragung zu.", "Revisa el vídeo y acepta su envío."],
+  changed: ["수어 언어를 바꿨습니다. 영상을 다시 확인하세요.", "Sign language changed. Review your video again.", "手話言語を変更しました。動画を再確認してください。", "手语已更改，请重新核对视频。", "Langue des signes modifiée. Vérifiez la vidéo.", "Gebärdensprache geändert. Prüfe das Video erneut.", "Cambió la lengua de signos. Revisa el vídeo."],
+  recording: ["촬영 중입니다. 끝나면 촬영 종료를 누르세요.", "Recording. Press Stop when done.", "撮影中です。終わったら撮影終了を押してください。", "正在录制，完成后请停止。", "Enregistrement en cours. Arrêtez une fois terminé.", "Aufnahme läuft. Zum Beenden auf Stopp drücken.", "Grabando. Pulsa detener cuando termines."],
+  camera: ["카메라를 열 수 없습니다. 권한을 확인하거나 파일을 선택하세요.", "Camera unavailable. Check permissions or choose a file.", "カメラを開けません。権限を確認するかファイルを選んでください。", "无法打开相机。请检查权限或选择文件。", "Caméra indisponible. Vérifiez les autorisations ou choisissez un fichier.", "Kamera nicht verfügbar. Prüfe die Berechtigungen oder wähle eine Datei.", "Cámara no disponible. Revisa los permisos o elige un archivo."],
+  analyzing: ["수어를 인식하고 있습니다…", "Recognizing sign…", "手話を認識中…", "正在识别手语…", "Reconnaissance du signe…", "Gebärde wird erkannt…", "Reconociendo signo…"],
+  validating: ["영상 점검 중…", "Checking video…", "動画を確認中…", "正在检查视频…", "Vérification de la vidéo…", "Video wird geprüft…", "Comprobando vídeo…"],
+  validated: ["무음 영상 {n}프레임을 준비했습니다. 외부 전송과 모델 호출은 하지 않았습니다.", "Prepared {n} silent frames. No external upload or model call.", "無音の動画を{n}フレーム処理しました。外部送信やモデル呼び出しはありません。", "已处理 {n} 帧无声画面。未外传或调用模型。", "{n} images préparées sans son. Aucun envoi externe ni appel au modèle.", "{n} Bilder ohne Ton vorbereitet. Kein externer Upload oder Modellaufruf.", "Se prepararon {n} fotogramas sin audio. Sin envío externo ni llamada al modelo."],
+  uncertain: ["판독이 어렵습니다. 다시 촬영해 보세요.", "No clear match. Try recording again.", "認識できません。撮り直してください。", "无法识别，请重新录制。", "Signe incertain. Réessayez.", "Kein eindeutiger Treffer. Nimm erneut auf.", "No se pudo reconocer. Vuelve a grabar."],
+  warning: ["OpenAI 파일 삭제 미확인. 1시간 만료를 요청했습니다.", "OpenAI file deletion unconfirmed. A one-hour expiry was requested.", "OpenAIでの削除は未確認です。1時間での期限切れを依頼しました。", "未确认 OpenAI 文件删除。已请求 1 小时后过期。", "Suppression du fichier OpenAI non confirmée. Expiration demandée après une heure.", "Löschung bei OpenAI unbestätigt. Ablauf nach einer Stunde angefordert.", "El borrado en OpenAI no se confirmó. Se solicitó que caduque en una hora."],
+  deleted: ["후보를 삭제했습니다.", "Suggestion discarded.", "候補を削除しました。", "已删除候选词。", "Suggestion supprimée.", "Vorschlag verworfen.", "Sugerencia eliminada."],
+  copied: ["확인한 내용을 복사했습니다.", "Text copied.", "コピーしました。", "已复制文本。", "Texte copié.", "Text kopiert.", "Texto copiado."],
+  manual: ["선택한 문장을 직접 복사하세요.", "Copy the selected text manually.", "選択した文をコピーしてください。", "请手动复制所选文字。", "Copiez le texte sélectionné.", "Kopiere den markierten Text.", "Copia el texto seleccionado."],
+  offline: ["서버 연결을 확인하세요.", "Check your server connection.", "サーバー接続を確認してください。", "请检查服务器连接。", "Vérifiez la connexion au serveur.", "Serververbindung prüfen.", "Comprueba la conexión al servidor."],
+  forbidden: ["현재 처리 방식에 다시 동의하세요.", "Confirm consent for this processing mode.", "処理方法を確認し再度同意してください。", "请重新确认处理方式并同意。", "Confirmez votre accord pour ce mode.", "Bitte diesem Modus erneut zustimmen.", "Confirma el consentimiento para este modo."],
+  tooLarge: ["12 MiB 이하의 영상을 선택하세요.", "Choose a video up to 12 MiB.", "12 MiB以下の動画を選んでください。", "视频不能超过 12 MiB。", "Limite de 12 Mio par vidéo.", "Video mit maximal 12 MiB wählen.", "Elige un vídeo de hasta 12 MiB."],
+  invalid: ["8초 이내의 MP4 또는 WebM을 선택하세요.", "Choose a valid MP4 or WebM up to 8 seconds.", "8秒以内のMP4またはWebMを選んでください。", "请选择 8 秒以内的 MP4 或 WebM。", "Choisissez un MP4 ou WebM de 8 s maximum.", "MP4 oder WebM mit maximal 8 Sekunden wählen.", "Elige un MP4 o WebM de hasta 8 segundos."],
+  limit: ["요청이 많습니다. 잠시 후 다시 시도하세요.", "Request limit reached. Try again later.", "上限に達しました。後でお試しください。", "请求过多，请稍后再试。", "Limite atteinte. Réessayez plus tard.", "Limit erreicht. Später erneut versuchen.", "Límite alcanzado. Inténtalo más tarde."],
+  server: ["모델 서버에서 요청을 처리하지 못했습니다.", "The model server could not process the request.", "モデルサーバーで処理できませんでした。", "模型服务器无法处理请求。", "Le serveur du modèle n’a pas pu traiter la demande.", "Modellserver konnte die Anfrage nicht verarbeiten.", "El servidor del modelo no pudo procesar la solicitud."],
+  key: ["서버에 OPENAI_API_KEY를 설정하세요.", "Set OPENAI_API_KEY on the server.", "サーバーにOPENAI_API_KEYを設定してください。", "请在服务器上配置 OPENAI_API_KEY。", "Configurez OPENAI_API_KEY sur le serveur.", "OPENAI_API_KEY auf dem Server setzen.", "Configura OPENAI_API_KEY en el servidor."],
+  timeout: ["응답 시간이 초과되었습니다.", "The request timed out.", "時間切れです。", "请求超时。", "Délai dépassé.", "Zeitüberschreitung.", "Se agotó el tiempo de espera."],
+}
+const el = id => document.getElementById(id)
+const player = el('video'), task = el('task'), consent = el('consent'), submit = el('submit')
+let config, clip, url, recorder, timer, busy = false
+const language = el('language')
+const codes = Array.from(language.options, option => option.value)
+let stored
+try {stored = localStorage.getItem('linguasign.ui')} catch { /* Optional preference */ }
+const browser = navigator.languages?.length ? navigator.languages : [navigator.language]
+const preferred = [new URLSearchParams(location.search).get('lang'), stored, ...browser]
+  .map(value => value?.split('-')[0].toLowerCase()).find(code => codes.includes(code))
+language.value = preferred || 'en'
+const t = key => catalog[key][language.selectedIndex]
+let statusKey = 'empty', frameCount, deletionWarning
+function say(key, count, warn = false) {
+  statusKey = key
+  frameCount = count
+  deletionWarning = warn
+  el('status').textContent = t(key).replace('{n}', count) + (warn ? ' '+t('warning') : '')
+}
+function renderLanguage() {
+  document.documentElement.lang = language.value === 'zh' ? 'zh-CN' : language.value
+  document.title = 'LinguaSign · '+t('brand')
+  document.querySelectorAll('[data-i18n]').forEach(node => {node.textContent = t(node.dataset.i18n)})
+  document.querySelectorAll('[data-aria]').forEach(node => node.setAttribute('aria-label', t(node.dataset.aria)))
+  const cloud = config?.provider === 'astra', local = config?.provider === 'checkpoint'
+  el('mode').textContent = !config ? t('checking') : cloud ? 'OpenAI · '+config.model :
+    local ? t('local')+' · '+config.model : t('preview')
+  el('info').textContent = !config ? '' : t(cloud ? 'cloudInfo' : local ? 'localInfo' : 'previewInfo')
+  el('agreement').textContent = !config ? t('checking') : t(cloud ? 'cloudConsent' : 'consent')
+  submit.textContent = !config ? t('checking') : t(cloud || local ? 'run' : 'validate')
+  say(statusKey,frameCount,deletionWarning)
+  refresh()
+}
+language.onchange = () => {
+  try {localStorage.setItem('linguasign.ui', language.value)} catch { /* Optional preference */ }
+  const link = new URL(location.href)
+  link.searchParams.set('lang', language.value)
+  history.replaceState(null,'',link)
+  consent.checked = false
+  renderLanguage()
+}
+function refresh() {
+  const recording = recorder != null
+  for (const id of ['task','file','clear','consent']) el(id).disabled = busy || recording
+  el('record').disabled = busy || !window.MediaRecorder || !navigator.mediaDevices
+  submit.disabled = busy || recording || !clip || !consent.checked || !config || (config.provider !== 'preview' && !config.inference_configured)
+  el('record').textContent = t(recording ? 'stop' : 'record')
+  if (!config) consent.disabled = true
+}
+function forget() {
+  el('answer').value = ''
+  el('review').hidden = true
+  consent.checked = false
+}
+function selectClip(data) {
+  forget()
+  if (url) URL.revokeObjectURL(url)
+  player.removeAttribute('src')
+  player.srcObject = null
+  player.load()
+  clip = data
+  if (clip && clip.size > 12 * 1024 * 1024) {
+    clip = null
+    say('tooLarge')
+  } else if (clip) {
+    player.src = url = URL.createObjectURL(clip)
+    say('ready')
+  } else say('empty')
+  refresh()
+}
+el('file').onchange = e => {
+  if (e.target.files.length) selectClip(e.target.files[0])
+  e.target.value = ''
+}
+el('clear').onclick = () => selectClip(null)
+consent.onchange = refresh
+task.onchange = () => {forget(); say('changed');refresh()}
+el('record').onclick = async () => {
+  if (recorder) {if (recorder.state !== 'inactive') recorder.stop();return}
+  selectClip(null)
+  busy = true
+  refresh()
+  let stream
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:540}},audio:false})
+    player.srcObject = stream
+    await player.play()
+    const parts = []
+    const mimeType = ['video/webm;codecs=vp8','video/mp4;codecs=avc1.42E01E','video/mp4']
+      .find(type => MediaRecorder.isTypeSupported(type))
+    recorder = new MediaRecorder(stream,{videoBitsPerSecond:2500000,...(mimeType ? {mimeType} : {})})
+    recorder.ondataavailable = e => {if (e.data.size) parts.push(e.data)}
+    recorder.onstop = () => {
+      clearTimeout(timer)
+      stream.getTracks().forEach(track => track.stop())
+      const type = (parts[0]?.type || recorder.mimeType).split(';')[0]
+      recorder = null
+      selectClip(parts.length ? new Blob(parts,{type}) : null)
+    }
+    recorder.start()
+    timer = setTimeout(() => {if (recorder?.state === 'recording') recorder.stop()},6000)
+    say('recording')
+  } catch {
+    stream?.getTracks().forEach(track => track.stop())
+    recorder = null
+    player.srcObject = null
+    say('camera')
+  } finally {busy = false;refresh()}
+}
+submit.onclick = async () => {
+  busy = true
+  forget()
+  refresh()
+  say(config.provider !== 'preview' ? 'analyzing' : 'validating')
+  try {
+    const res = await fetch('/api/v2/recognize/video/'+task.value,{method:'POST',body:clip,
+      headers:{'Content-Type':clip.type.split(';')[0], 'X-Video-Consent':config.provider}})
+    const data = await res.json()
+    if (!res.ok) {
+      const errors = {403:'forbidden',413:'tooLarge',415:'invalid',422:'invalid',429:'limit',503:'key',504:'timeout'}
+      say(errors[res.status] || 'server')
+      return
+    }
+    if (data.status === 'validated') {
+      say('validated',data.frames)
+      return
+    }
+    say(data.candidate ? 'edit' : 'uncertain', undefined, data.file_deleted === false)
+    if (data.candidate) {
+      el('answer').lang = data.locale
+      el('answer').value = data.candidate
+      el('review').hidden = false
+    }
+  } catch {say('offline')}
+  finally {busy = false;refresh()}
+}
+el('discard').onclick = () => {forget();say('deleted');refresh()}
+el('copy').onclick = async () => {
+  try {await navigator.clipboard.writeText(el('answer').value);say('copied')}
+  catch {el('answer').select();say('manual')}
+}
+renderLanguage()
+fetch('/api/v2/video/health').then(r=>r.json()).then(c=>{
+  config = c
+  for (const option of Array.from(task.options)) {
+    if (!c.sign_languages.includes(option.value)) option.remove()
+  }
+  if (c.provider === 'astra' && !c.inference_configured) say('key')
+  renderLanguage()
+}).catch(()=>say('offline'))
+</script>
+</html>

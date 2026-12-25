@@ -15,17 +15,24 @@
 | `model_server/Dockerfile` | FROM python:3.11-slim | — | `f920dec570cb` |
 | `model_server/Dockerfile.real` | FROM python:3.11-slim | — | `cb11deaf5ebd` |
 | `model_server/logger_config.py` | Logging configuration | — | `abf92135cd1e` |
-| `model_server/main.py` | app = FastAPI(title="SignBridge Inference Server") | `InferenceRequest`, `real_model_enabled`, `enabled_profiles`, `startup_event`, `health_check`, `readiness_check`, `recognize_sign` | `9166e28642b5` |
-| `model_server/mock_gpu.log` | INFO:     Started server process [32830] | — | `48b428be99de` |
+| `model_server/main.py` | app = FastAPI(title="SignBridge Inference Server") | `InferenceRequest`, `real_model_enabled`, `enabled_profiles`, `startup_event`, `health_check`, `readiness_check`, `recognize_sign` | `709b1d96246d` |
 | `model_server/profile_registry.py` | SUPPORTED_LANDMARKS = [ | `SignGemmaProfile`, `SignGemmaProfileRegistry`, `normalize_protocol_version`, `metadata`, `keyword_hint`, `prompt_for_keywords`, `__init__`, `get` | `c53c7f378507` |
-| `model_server/README.md` | SignGemma-Compatible Mock Server | `recognize` | `326c1d458849` |
+| `model_server/README.md` | SignBridge sign recognition model server | `recognize` | `121f6bbed71c` |
 | `model_server/recognition_engine.py` | recognition engine 기능과 관련 타입을 구현한다. | `RecognitionEngine`, `MockRecognitionEngine`, `PluggableCheckpointRecognitionEngine`, `ready`, `metadata`, `recognize`, `__init__`, `_load` | `97de2acccc78` |
 | `model_server/requirements-real.txt` | -r requirements.txt | — | `96d7ed0f5fd5` |
+| `model_server/requirements-video.txt` | -r requirements.txt | — | `fab996560850` |
 | `model_server/requirements.txt` | 설계, 사용법 또는 운영 지식을 문서화한다. | — | `ddf6fb61572f` |
 | `model_server/schema/landmark_pb2.py` | -*- coding: utf-8 -*- | — | `cde938521dae` |
 | `model_server/sign_gemma_model.py` | Set Keras backend to JAX (as used in the notebook) | `SignGemmaEngine`, `SignGemmaEngineRegistry`, `__init__`, `load_model`, `generate`, `get_engine`, `load_profile`, `is_loaded` | `5612150e3f6b` |
+| `model_server/sign_video/__init__.py` | """Optional video-based sign recognition for the SignBridge model server.""" | — | `77a6935aa2ad` |
+| `model_server/sign_video/api.py` | """Sign-language video endpoint. One provider per process, no implicit cloud fallback.""" | `VideoCheckpoint`, `__init__`, `recognize`, `validate_candidate`, `require_local_host`, `video_router`, `configured`, `page` | `6994eb5a256e` |
+| `model_server/sign_video/astra.py` | """Hosted Astra adapter for isolated KSL / ASL sign recognition.""" | `candidate_from`, `recognize`, `openai_client` | `aa6a3aa1494c` |
+| `model_server/sign_video/index.html` | <!doctype html> | `catalog`, `el`, `player`, `language`, `codes`, `browser`, `preferred`, `t` | `81732e28cf45` |
+| `model_server/sign_video/README.md` | 수어 인식 모델 서빙 · 영상 API | `SignModel`, `recognize` | `4f810e3c9737` |
+| `model_server/sign_video/test_api.py` | """Exercise real video conversion and the HTTP contract without any paid calls.""" | `VideoApi`, `LocalModel`, `fixture`, `answer`, `setUpClass`, `setUp`, `use_provider`, `send` | `041c9eda050f` |
+| `model_server/sign_video/video.py` | """Validate short clips and build a silent video from decoded pixels only.""" | `silent_mp4` | `0f8cabeabd62` |
 | `model_server/tests/test_api_contract.py` | MODEL_SERVER_ROOT = Path(__file__).resolve().parents[1] | `TestCheckpoint`, `ApiContractTest`, `__init__`, `recognize`, `test_checkpoint_metadata_and_invalid_scores`, `test_real_model_flag_precedence_and_legacy_fallback`, `test_rejects_invalid_base64`, `test_rejects_envelope_and_protobuf_session_mismatch` | `e9e2d5e81974` |
-| `README.md` | Backend samples | — | `236db20a97aa` |
+| `README.md` | Backend samples | — | `1933278241a7` |
 | `web/app.js` | LinguaSign Web Sample - Application Logic | `LandmarkVisualizer`, `SystemMetrics`, `TranslationFeed`, `container`, `time`, `scale`, `offsetX`, `offsetY` | `5254ac5f3ce2` |
 | `web/DETAILED_GUIDE.md` | SignBridge / LinguaSign: 상세 기술 명세 및 통합 가이드 (Detailed Technical Guide) | `socket`, `result` | `c85918bb7560` |
 | `web/index.html` | <!DOCTYPE html> | — | `bd15bd753d85` |
@@ -39,20 +46,6 @@
 | `web_app/android/app/proguard-rules.pro` | Add project specific ProGuard rules here. | — | `1cf8c57e8f79` |
 | `web_app/android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java` | Instrumented test, which will execute on an Android device. | `ExampleInstrumentedTest` | `ff50b4c110a7` |
 | `web_app/android/app/src/main/AndroidManifest.xml` | <?xml version="1.0" encoding="utf-8"?> | — | `e4ec465bee45` |
-| `web_app/android/app/src/main/assets/capacitor.config.json` | 빌드 또는 런타임 구성을 선언한다. | — | `eb858d21f348` |
-| `web_app/android/app/src/main/assets/capacitor.plugins.json` | 빌드 또는 런타임 구성을 선언한다. | — | `37517e5f3dc6` |
-| `web_app/android/app/src/main/assets/public/assets/index-FoiXRAYm.css` | :root{color:#f5f7ff;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--line:#30415a;--accent:#74e2ce;background:#0a1221;font-family:Inter,-apple-system,system-u | — | `950e1e303513` |
-| `web_app/android/app/src/main/assets/public/assets/index-L5U6zLFx.js` | import{n as e}from"./rolldown-runtime-DF2fYuay.js";import{n as t,r as n,t as r}from"./vendor-react-D3gwk_Mt.js";import{n as i,t as a}from"./vendor-mediapipe-5zLePy35.js";import{t a | — | `bee7717084ce` |
-| `web_app/android/app/src/main/assets/public/assets/rolldown-runtime-DF2fYuay.js` | var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t)=>()=>(t | — | `03a76345c69f` |
-| `web_app/android/app/src/main/assets/public/assets/vendor-mediapipe-5zLePy35.js` | var e=typeof self<`u`?self:{};function t(t,n){t:{for(var r=[`CLOSURE_FLAGS`],i=e,a=0;a<r.length;a++)if((i=i[r[a]])==null){r=null;break t}r=i}return(t=r&&r[t])??n}function n(){throw | — | `dd4f54dd8286` |
-| `web_app/android/app/src/main/assets/public/assets/vendor-protobuf-DTEXNg6F.js` | import{t as e}from"./rolldown-runtime-DF2fYuay.js";var t=e(((e,t)=>{t.exports=n;function n(e,t){for(var n=Array(arguments.length-1),r=0,i=2,a=!0;i<arguments.length;)n[r++]=argument | — | `2698c1f5ab33` |
-| `web_app/android/app/src/main/assets/public/assets/vendor-react-D3gwk_Mt.js` | import{t as e}from"./rolldown-runtime-DF2fYuay.js";var t=e((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.portal`),r=Symbol.for(`react.fragment`),i=Symbol. | — | `7a68668a81f5` |
-| `web_app/android/app/src/main/assets/public/cordova.js` | cordova 기능과 관련 타입을 구현한다. | — | `e3b0c44298fc` |
-| `web_app/android/app/src/main/assets/public/cordova_plugins.js` | cordova plugins 기능과 관련 타입을 구현한다. | — | `e3b0c44298fc` |
-| `web_app/android/app/src/main/assets/public/favicon.svg` | <svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.2 | — | `61bc9a161de5` |
-| `web_app/android/app/src/main/assets/public/icons.svg` | <svg xmlns="http://www.w3.org/2000/svg"> | — | `b45fa506195c` |
-| `web_app/android/app/src/main/assets/public/icons/sign-input-icon.svg` | <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg"> | — | `145ca0288cd0` |
-| `web_app/android/app/src/main/assets/public/index.html` | <!doctype html> | — | `a9766238c9c6` |
 | `web_app/android/app/src/main/java/com/mj/signweb/MainActivity.java` | public class MainActivity extends BridgeActivity {} | `MainActivity` | `658321cc60c2` |
 | `web_app/android/app/src/main/res/drawable-land-hdpi/splash.png` | splash 구현 또는 지원 요소를 제공한다. | — | `08cc34ad7713` |
 | `web_app/android/app/src/main/res/drawable-land-mdpi/splash.png` | splash 구현 또는 지원 요소를 제공한다. | — | `5cf98b4451bd` |
@@ -88,15 +81,9 @@
 | `web_app/android/app/src/main/res/values/ic_launcher_background.xml` | <?xml version="1.0" encoding="utf-8"?> | — | `cd40bafe618f` |
 | `web_app/android/app/src/main/res/values/strings.xml` | <?xml version='1.0' encoding='utf-8'?> | — | `70a5fc41c025` |
 | `web_app/android/app/src/main/res/values/styles.xml` | <?xml version="1.0" encoding="utf-8"?> | — | `18ebba36575e` |
-| `web_app/android/app/src/main/res/xml/config.xml` | <?xml version='1.0' encoding='utf-8'?> | — | `e9dcda493e66` |
 | `web_app/android/app/src/main/res/xml/file_paths.xml` | <?xml version="1.0" encoding="utf-8"?> | — | `a46ed43ef65c` |
 | `web_app/android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java` | Example local unit test, which will execute on the development machine (host). | `ExampleUnitTest` | `d4045ae8fac1` |
 | `web_app/android/build.gradle` | Top-level build file where you can add configuration options common to all sub-projects/modules. | — | `46ade7db7afe` |
-| `web_app/android/capacitor-cordova-android-plugins/build.gradle` | build 구현 또는 지원 요소를 제공한다. | — | `28e3fa281f4d` |
-| `web_app/android/capacitor-cordova-android-plugins/cordova.variables.gradle` | DO NOT EDIT THIS FILE! IT IS GENERATED EACH TIME "capacitor update" IS RUN | — | `b13104b34f77` |
-| `web_app/android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml` | <?xml version='1.0' encoding='utf-8'?> | — | `2e3e383475f0` |
-| `web_app/android/capacitor-cordova-android-plugins/src/main/java/.gitkeep` | gitkeep 구현 또는 지원 요소를 제공한다. | — | `e3b0c44298fc` |
-| `web_app/android/capacitor-cordova-android-plugins/src/main/res/.gitkeep` | gitkeep 구현 또는 지원 요소를 제공한다. | — | `01ba4719c80b` |
 | `web_app/android/capacitor.settings.gradle` | DO NOT EDIT THIS FILE! IT IS GENERATED EACH TIME "capacitor update" IS RUN | — | `b488e162f552` |
 | `web_app/android/gradle.properties` | Project-wide Gradle settings. | — | `3bab15c5b8bc` |
 | `web_app/android/gradle/wrapper/gradle-wrapper.jar` | gradle wrapper 구현 또는 지원 요소를 제공한다. | — | `7d3a4ac4de1c` |
@@ -108,8 +95,8 @@
 | `web_app/build-input.mjs` | Package the sample for file:// without changing the regular Vite/Capacitor build. | `result`, `chunks`, `styles`, `template`, `html` | `1e757f2ec4b7` |
 | `web_app/capacitor.config.ts` | capacitor config 컴포넌트와 인프라 설정을 구성한다. | `config` | `d4ddd2292008` |
 | `web_app/eslint.config.js` | eslint config 컴포넌트와 인프라 설정을 구성한다. | — | `594a36765a44` |
-| `web_app/index.html` | <!doctype html> | — | `07637865c89c` |
-| `web_app/input.html` | <!doctype html> | — | `59eeeb153039` |
+| `web_app/index.html` | <!doctype html> | — | `4a4561fb7cbc` |
+| `web_app/input.html` | <!doctype html> | — | `16a16973dfc3` |
 | `web_app/ios/.gitignore` | App/build | — | `2b7132a9943d` |
 | `web_app/ios/App/App.xcodeproj/project.pbxproj` | !$*UTF8*$! | — | `3a4d2fb62e0b` |
 | `web_app/ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` | <?xml version="1.0" encoding="UTF-8"?> | — | `dfa0f9bb85b9` |
@@ -123,44 +110,23 @@
 | `web_app/ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png` | splash 2732 x 2732 구현 또는 지원 요소를 제공한다. | — | `1b5002b74a55` |
 | `web_app/ios/App/App/Base.lproj/LaunchScreen.storyboard` | <?xml version="1.0" encoding="UTF-8"?> | — | `87a42e842164` |
 | `web_app/ios/App/App/Base.lproj/Main.storyboard` | <?xml version="1.0" encoding="UTF-8"?> | — | `7b7dc7acc671` |
-| `web_app/ios/App/App/capacitor.config.json` | 빌드 또는 런타임 구성을 선언한다. | — | `af28d1f24a5c` |
-| `web_app/ios/App/App/config.xml` | <?xml version='1.0' encoding='utf-8'?> | — | `e9dcda493e66` |
 | `web_app/ios/App/App/Info.plist` | <?xml version="1.0" encoding="UTF-8"?> | — | `6938922e48bb` |
-| `web_app/ios/App/App/public/assets/index-FoiXRAYm.css` | :root{color:#f5f7ff;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--line:#30415a;--accent:#74e2ce;background:#0a1221;font-family:Inter,-apple-system,system-u | — | `950e1e303513` |
-| `web_app/ios/App/App/public/assets/index-L5U6zLFx.js` | import{n as e}from"./rolldown-runtime-DF2fYuay.js";import{n as t,r as n,t as r}from"./vendor-react-D3gwk_Mt.js";import{n as i,t as a}from"./vendor-mediapipe-5zLePy35.js";import{t a | — | `bee7717084ce` |
-| `web_app/ios/App/App/public/assets/rolldown-runtime-DF2fYuay.js` | var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t)=>()=>(t | — | `03a76345c69f` |
-| `web_app/ios/App/App/public/assets/vendor-mediapipe-5zLePy35.js` | var e=typeof self<`u`?self:{};function t(t,n){t:{for(var r=[`CLOSURE_FLAGS`],i=e,a=0;a<r.length;a++)if((i=i[r[a]])==null){r=null;break t}r=i}return(t=r&&r[t])??n}function n(){throw | — | `dd4f54dd8286` |
-| `web_app/ios/App/App/public/assets/vendor-protobuf-DTEXNg6F.js` | import{t as e}from"./rolldown-runtime-DF2fYuay.js";var t=e(((e,t)=>{t.exports=n;function n(e,t){for(var n=Array(arguments.length-1),r=0,i=2,a=!0;i<arguments.length;)n[r++]=argument | — | `2698c1f5ab33` |
-| `web_app/ios/App/App/public/assets/vendor-react-D3gwk_Mt.js` | import{t as e}from"./rolldown-runtime-DF2fYuay.js";var t=e((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.portal`),r=Symbol.for(`react.fragment`),i=Symbol. | — | `7a68668a81f5` |
-| `web_app/ios/App/App/public/cordova.js` | cordova 기능과 관련 타입을 구현한다. | — | `e3b0c44298fc` |
-| `web_app/ios/App/App/public/cordova_plugins.js` | cordova plugins 기능과 관련 타입을 구현한다. | — | `e3b0c44298fc` |
-| `web_app/ios/App/App/public/favicon.svg` | <svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.2 | — | `61bc9a161de5` |
-| `web_app/ios/App/App/public/icons.svg` | <svg xmlns="http://www.w3.org/2000/svg"> | — | `b45fa506195c` |
-| `web_app/ios/App/App/public/icons/sign-input-icon.svg` | <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg"> | — | `145ca0288cd0` |
-| `web_app/ios/App/App/public/index.html` | <!doctype html> | — | `a9766238c9c6` |
 | `web_app/ios/App/CapApp-SPM/.gitignore` | .DS_Store | — | `4b958e2b4dd5` |
 | `web_app/ios/App/CapApp-SPM/Package.swift` | swift-tools-version: 5.9 | — | `642ed7dd6022` |
 | `web_app/ios/App/CapApp-SPM/README.md` | CapApp-SPM | — | `42c535861f4a` |
 | `web_app/ios/App/CapApp-SPM/Sources/CapApp-SPM/CapApp-SPM.swift` | public let isCapacitorApp = true | — | `70bf9dafddc3` |
-| `web_app/ios/capacitor-cordova-ios-plugins/CordovaPluginsResources.podspec` | Pod::Spec.new do \|s\| | — | `6ace787f88f8` |
-| `web_app/ios/capacitor-cordova-ios-plugins/resources/.gitkeep` | gitkeep 구현 또는 지원 요소를 제공한다. | — | `01ba4719c80b` |
-| `web_app/ios/capacitor-cordova-ios-plugins/sources/.gitkeep` | gitkeep 구현 또는 지원 요소를 제공한다. | — | `01ba4719c80b` |
 | `web_app/ios/debug.xcconfig` | CAPACITOR_DEBUG = true | — | `4838938a72b9` |
 | `web_app/package-lock.json` | 빌드 또는 런타임 구성을 선언한다. | — | `23b7f110a22b` |
 | `web_app/package.json` | 빌드 또는 런타임 구성을 선언한다. | — | `b6a8c9e56f5a` |
 | `web_app/public/favicon.svg` | <svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.2 | — | `61bc9a161de5` |
 | `web_app/public/icons.svg` | <svg xmlns="http://www.w3.org/2000/svg"> | — | `b45fa506195c` |
 | `web_app/public/icons/sign-input-icon.svg` | <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg"> | — | `145ca0288cd0` |
-| `web_app/README.md` | LinguaSign Web App | — | `1ecc1389168b` |
+| `web_app/README.md` | LinguaSign Web App | — | `923b588e413d` |
 | `web_app/src-tauri/.gitignore` | Generated by Cargo | — | `646a917f23a3` |
 | `web_app/src-tauri/build.rs` | build 구현 또는 지원 요소를 제공한다. | — | `b01bb80b6491` |
 | `web_app/src-tauri/capabilities/default.json` | 빌드 또는 런타임 구성을 선언한다. | — | `63d7f21c273b` |
 | `web_app/src-tauri/Cargo.lock` | This file is automatically @generated by Cargo. | — | `682a1f9c8dad` |
 | `web_app/src-tauri/Cargo.toml` | [package] | — | `f6903a458442` |
-| `web_app/src-tauri/gen/schemas/acl-manifests.json` | {"core":{"default_permission":{"identifier":"default","description":"Default core plugins set.","permissions":["core:path:default","core:event:default","core:window:default","core: | — | `deffde16956b` |
-| `web_app/src-tauri/gen/schemas/capabilities.json` | {"default":{"identifier":"default","description":"enables the default permissions","local":true,"windows":["main"],"permissions":["core:default"]}} | — | `56619d4c6246` |
-| `web_app/src-tauri/gen/schemas/desktop-schema.json` | 빌드 또는 런타임 구성을 선언한다. | — | `b8827ed4dd4f` |
-| `web_app/src-tauri/gen/schemas/macOS-schema.json` | 빌드 또는 런타임 구성을 선언한다. | — | `b8827ed4dd4f` |
 | `web_app/src-tauri/icons/128x128.png` | 128 x 128 구현 또는 지원 요소를 제공한다. | — | `eeebf55d8ffe` |
 | `web_app/src-tauri/icons/128x128@2x.png` | 128 x 128 2 x 구현 또는 지원 요소를 제공한다. | — | `2998b41d0c92` |
 | `web_app/src-tauri/icons/32x32.png` | 32 x 32 구현 또는 지원 요소를 제공한다. | — | `aaa96d0c53b7` |
@@ -181,18 +147,20 @@
 | `web_app/src-tauri/src/main.rs` | Prevents additional console window on Windows in release, DO NOT REMOVE!! | — | `0a49dbe44ba9` |
 | `web_app/src-tauri/tauri.conf.json` | 빌드 또는 런타임 구성을 선언한다. | — | `3c8f69832ad7` |
 | `web_app/src/App.css` | app 구현 또는 지원 요소를 제공한다. | — | `6e25a776d3e8` |
-| `web_app/src/App.tsx` | Camera or local video → hand landmarks → reviewed text → optional speech. | `App`, `field`, `host`, `client`, `file` | `1d40f983a077` |
+| `web_app/src/App.tsx` | Camera or local video → hand landmarks → reviewed text → optional speech. | `App`, `field`, `host`, `client`, `file` | `aeaf6148e4e4` |
 | `web_app/src/assets/hero.png` | hero 구현 또는 지원 요소를 제공한다. | — | `72a860570edd` |
 | `web_app/src/assets/react.svg` | <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAs | — | `35ef61ed53b3` |
 | `web_app/src/assets/vite.svg` | <svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.par | — | `5be21acd42eb` |
-| `web_app/src/components/KslPractice.tsx` | Camera frames stay in memory while the personal vocabulary panel is mounted. | `Props`, `KslPractice`, `timer`, `complete`, `sample`, `match`, `videoButton`, `file` | `f87049e36f94` |
-| `web_app/src/components/SignInputTools.tsx` | Bind to an existing controlled input or textarea without replacing the host form. | `Field`, `Recognizer`, `SpeechWindow`, `Props`, `SignInputTools`, `mic`, `voice`, `hide` | `1e89737ddfe0` |
-| `web_app/src/components/SignSynthesisPreview.tsx` | SignSynthesisFrame, | `SignSynthesisPreviewProps`, `SignSynthesisPreview`, `frames`, `currentFrame`, `fps`, `timer`, `SynthesisSkeleton`, `LandmarkGroup` | `50999399999f` |
-| `web_app/src/index.css` | index 구현 또는 지원 요소를 제공한다. | — | `d795bce2e2de` |
-| `web_app/src/InputComposer.tsx` | Standalone message field with on-demand camera, video, dictation and speech. | `expressions`, `Greeting`, `InputSample`, `field`, `help`, `composer`, `capture`, `timer` | `244cf0667546` |
-| `web_app/src/inputSample.css` | Light, responsive layout for the standalone composer. | — | `6699a9ded044` |
+| `web_app/src/components/KslPractice.tsx` | Camera frames stay in memory while the personal vocabulary panel is mounted. | `Props`, `KslPractice`, `timer`, `complete`, `sample`, `match`, `videoButton`, `file` | `7cdb1b7389dd` |
+| `web_app/src/components/LanguagePicker.tsx` | language picker 기능과 관련 타입을 구현한다. | `LanguagePicker`, `title` | `7baf51d0b2e8` |
+| `web_app/src/components/SignInputTools.tsx` | Bind to an existing controlled input or textarea without replacing the host form. | `Field`, `Recognizer`, `SpeechWindow`, `Props`, `SignInputTools`, `mic`, `voice`, `hide` | `56c0ae26935a` |
+| `web_app/src/components/SignSynthesisPreview.tsx` | SignSynthesisFrame, | `SignSynthesisPreviewProps`, `SignSynthesisPreview`, `frames`, `currentFrame`, `fps`, `timer`, `SynthesisSkeleton`, `LandmarkGroup` | `471527950a66` |
+| `web_app/src/index.css` | index 구현 또는 지원 요소를 제공한다. | — | `1ecd8ae4b65c` |
+| `web_app/src/InputComposer.tsx` | Standalone message field with on-demand camera, video, dictation and speech. | `expressions`, `Greeting`, `InputSample`, `field`, `help`, `composer`, `capture`, `timer` | `a691a06c904b` |
+| `web_app/src/inputSample.css` | Light, responsive layout for the standalone composer. | — | `4b29579a3b0f` |
 | `web_app/src/inputSample.tsx` | Web-only sample entry point. | — | `8d38e2e830f2` |
 | `web_app/src/main.tsx` | createRoot(document.getElementById('root')!).render( | — | `6e9e5807fcbd` |
+| `web_app/src/messages.json` | 빌드 또는 런타임 구성을 선언한다. | — | `414272a3ab82` |
 | `web_app/src/proto/landmark.d.ts` | Namespace mj. | `IPoint3D`, `Point3D`, `ILandmarkFrame`, `LandmarkFrame`, `IClientStreamChunk`, `ClientStreamChunk`, `ITranslationResult`, `TranslationResult` | `ce24d3a296f4` |
 | `web_app/src/proto/landmark.js` | eslint-disable block-scoped-var, id-length, no-control-regex, no-magic-numbers, no-prototype-builtins, no-redeclare, no-shadow, no-var, sort-vars | `$Reader`, `$root`, `mj`, `sign`, `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `21ee2dd884d0` |
 | `web_app/src/proto/landmark.proto` | option java_package = "com.mj.sign.protos"; | `Point3D`, `LandmarkFrame`, `ClientStreamChunk`, `TranslationResult` | `5386a6c340b0` |
@@ -201,8 +169,10 @@
 | `web_app/src/services/signService.ts` | 1. WebSocket Bridge Service | `SignBridgeClient`, `scheme`, `bridgeHost`, `bridgeUrl`, `capturedAt`, `chunk`, `buffer`, `SignMLService` | `14d7327abd6e` |
 | `web_app/src/services/signSynthesisService.ts` | sign synthesis service 핵심 업무 흐름을 조정한다. | `SignSynthesisSourceType`, `SignSynthesisPoint`, `SignSynthesisFrame`, `SignSynthesisMotion`, `SignSynthesisPlan`, `SignSynthesisRequest`, `SignSynthesisResult`, `SignSynthesisHttpClient` | `bd09d739b2c1` |
 | `web_app/src/shims/protobuf-inquire.cjs` | "use strict"; | — | `2a2aa1bc1d17` |
-| `web_app/src/useSignCapture.ts` | Share the camera, file and bridge lifecycle between the studio and the inline input sample. | `useSignCapture`, `setSuggestion`, `nextSuggestion`, `video`, `canvas`, `frames`, `cleanup`, `hide` | `2621e53f75c2` |
-| `web_app/tests/composer.test.mjs` | Render the same entry without a browser or media devices to verify the default sample. | `root`, `dir`, `result`, `entry`, `html` | `ee9081db3ebd` |
+| `web_app/src/uiLanguage.ts` | Interface language is independent of the chosen speech / sign recognition profile. | `languages`, `english`, `Key`, `Status`, `storageKey`, `listeners`, `displayColumn`, `i` | `ea81c0234871` |
+| `web_app/src/useSignCapture.ts` | Share the camera, file and bridge lifecycle between the studio and the inline input sample. | `useSignCapture`, `setSuggestion`, `nextSuggestion`, `video`, `canvas`, `frames`, `cleanup`, `hide` | `b64f8a0aba37` |
+| `web_app/tests/composer.test.mjs` | Render the same entry without a browser or media devices to verify the default sample. | `root`, `dir`, `result`, `entry`, `html` | `bb8cb6c7c1d2` |
+| `web_app/tests/i18n.test.mjs` | i 18 n test 동작과 회귀 조건을 자동 검증한다. | `read`, `languages`, `choose`, `checkLabels`, `catalog`, `html`, `selector` | `002bfdff079d` |
 | `web_app/tests/input.test.mjs` | input test 동작과 회귀 조건을 자동 검증한다. | `event` | `eef9f3d3a437` |
 | `web_app/tests/ksl.test.mjs` | ksl test 동작과 회귀 조건을 자동 검증한다. | `gesture`, `registrations`, `sample`, `invalid` | `677a9b4bc75a` |
 | `web_app/tsconfig.app.json` | 빌드 또는 런타임 구성을 선언한다. | — | `dfaeb7e13cd8` |

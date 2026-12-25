@@ -4,6 +4,10 @@
 
 [Guide utilisateur et développeur](README.md) · [SignBridge](../../../README_fr.md)
 
+**À mesure que les commandes vocales se généralisent, les personnes sourdes et les autres personnes qui signent doivent pouvoir accomplir les mêmes tâches dans leur langue.**
+
+[Idée centrale](CORE_IDEA.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Exemples](SAMPLES.md) · [Glossaire](GLOSSARY.md)
+
 Les mains seules ne rendent pas toujours le regard, l’expression ou l’orientation du corps. Montrez le cadre et permettez de modifier, refuser ou refaire une saisie. La lecture vocale reste facultative.
 
 ## Méthode d’évaluation

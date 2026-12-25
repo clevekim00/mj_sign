@@ -2,6 +2,10 @@
 
 [한국어](../i18n/ko/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [English](../i18n/en/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [日本語](../i18n/ja/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [简体中文](../i18n/zh/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [Français](../i18n/fr/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [Deutsch](../i18n/de/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md) · [Español](../i18n/es/SIGN_LANGUAGE_AI_LIBRARY_REVIEW_AND_ACCESSIBILITY_PROPOSAL.md)
 
+**음성 명령으로 할 수 있는 일이 늘어날수록, 농인과 수어 사용자도 같은 일을 자신의 언어로 할 수 있어야 공평합니다.**
+
+[핵심 아이디어](../i18n/ko/CORE_IDEA.md) · [핵심 구조](../i18n/ko/PROJECT_ARCHITECTURE.md) · [샘플](../i18n/ko/SAMPLES.md) · [용어 정리](../i18n/ko/GLOSSARY.md)
+
 작성일: 2026-07-25  
 검토 범위: `sign/embedded`, `sign/backend/bridge`, `sample/backend/model_server`, 공통 protobuf 및 핵심 아키텍처/API 문서
 

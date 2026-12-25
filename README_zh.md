@@ -4,13 +4,21 @@
 
 **[用户与开发者指南](docs/i18n/zh/README.md)**
 
-**能用语音输入的地方，也应该能用手语输入。这样才公平。** 我发起 SignBridge，是希望尽一点力，让使用手语的聋人也能用自己的语言参与日常交流。
+SignBridge 通过 API 提供手语识别模型服务。网页和应用发送手语视频或关键点坐标，接收供用户核对的候选文本。
+
+[手语识别模型服务](sample/backend/model_server/sign_video/README.md) · [FastAPI](sample/backend/model_server/main.py)
+
+**能用语音指令完成的事越来越多，聋人和其他手语使用者也应该能用自己的语言完成同样的事，这才公平。** 说一句话就能设好计时器，而用手语的人却要翻好几层菜单。即使功能相同，使用起来也有差别。我希望缩小这个差距，于是开始了 SignBridge 项目。
+
+[核心理念](docs/i18n/zh/CORE_IDEA.md) · [核心架构](docs/i18n/zh/PROJECT_ARCHITECTURE.md) · [示例](docs/i18n/zh/SAMPLES.md) · [术语表](docs/i18n/zh/GLOSSARY.md)
 
 LinguaSign 在消息框旁提供手语和语音输入按钮。先确认候选词，再编辑消息，需要时可以让设备朗读。
 
 网页版个人词库将手部动作与用户录入的单个韩国手语词进行比对。服务器的七种语言配置默认返回模拟结果。项目不含连续手语翻译所需的训练模型。
 
-网页界面以韩语为主。[输入指南](docs/i18n/zh/SIGN_INPUT_GUIDE.md)提供按钮名称对照表。听写和朗读支持的语言因浏览器和设备而异。
+两个示例均提供七种界面语言。切换界面语言会保留已选的手语、语音和服务器设置。 听写和朗读支持的语言因浏览器和设备而异。
+
+[输入指南](docs/i18n/zh/SIGN_INPUT_GUIDE.md)
 
 ## 快速开始
 

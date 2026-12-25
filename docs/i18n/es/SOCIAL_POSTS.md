@@ -4,12 +4,14 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+[Idea central](CORE_IDEA.md) · [Arquitectura](PROJECT_ARCHITECTURE.md) · [Ejemplos](SAMPLES.md) · [Glosario](GLOSSARY.md)
+
 ## Facebook
 
 ```text
-Si puedo dictar un mensaje, ¿por qué no puedo signarlo?
+«Pon un temporizador de cinco minutos». ¿Por qué quien signa tiene que recorrer varios menús para algo que se resuelve con una frase hablada?
 
-Un servicio que solo admite la voz puede dejar fuera de la conversación a las personas sordas que signan. Pensé en la tristeza o la rabia que eso podría causar. Me parece justo que todos podamos participar en nuestra propia lengua. Empecé LinguaSign para contribuir, aunque fuera un poco.
+Cada vez hay más comandos de voz. Las personas sordas y las demás personas que signan deberían poder hacer lo mismo en su propia lengua. Por eso empecé LinguaSign. El primer paso fue añadir un botón para signar junto al micrófono del chat.
 
 En el prototipo web de LinguaSign puedes grabar con la cámara un signo que uses a menudo en lengua de signos coreana. Al repetirlo, la aplicación compara la forma y el movimiento de las manos y propone una palabra. Tú decides si la añades al mensaje, corriges el texto o lo escuchas en voz alta.
 
@@ -18,22 +20,29 @@ En el modo de vocabulario personal, las coordenadas de las manos se procesan en 
 ¿En qué aplicación te gustaría probarlo primero?
 
 #Accesibilidad #LenguaDeSignos #LinguaSign
+
+https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/es/README.md
+Ejemplos https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/es/SAMPLES.md
 ```
 
 ## X
 
 ```text
-Si puedes dictar un mensaje, lo justo es que también puedas signarlo. Por eso añadí un botón junto al micrófono. El prototipo web de LinguaSign compara tus movimientos con signos que tú registras en lengua de signos coreana. #Accesibilidad
+Cada vez hay más comandos de voz. Las personas sordas que signan merecen el mismo acceso. LinguaSign empieza en el chat. Prueba la entrada con tus propios ejemplos en lengua de signos coreana. #Accesibilidad
+
+Ejemplos https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/es/SAMPLES.md
 ```
 
 ## Threads
 
 ```text
-Empecé LinguaSign porque me gustaría que elegir la lengua de signos en un chat fuera tan fácil como tocar el micrófono para dictar.
+Un comando de voz o tres menús. Si los pasos adicionales siempre les tocan a quienes signan, ¿es justo?
 
-Tú decides qué palabra usar, cómo editar el mensaje y si quieres que el móvil lo lea en voz alta. Estamos probando la idea con signos sueltos que grabas en lengua de signos coreana.
+En LinguaSign empezamos por el chat. Ya puedes revisar las sugerencias y editar el texto a partir de signos que grabas en lengua de signos coreana. Controlar dispositivos en lengua de signos es una meta futura.
 
-Si hay dudas, ¿preferirías elegir entre varias palabras o repetir el signo?
+¿Qué comando te gustaría poder dar primero en lengua de signos?
+
+Ejemplos https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/es/SAMPLES.md
 ```
 
 [Presentación de LinguaSign](PROJECT_PROMOTION.md) · [Escribir mensajes con signos o dictado](SIGN_INPUT_GUIDE.md)

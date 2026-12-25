@@ -4,13 +4,21 @@
 
 **[Guía de uso y desarrollo](docs/i18n/es/README.md)**
 
-**Donde se pueda dictar un mensaje, también debería ser posible signarlo.** Empecé SignBridge para aportar mi granito de arena y que las personas sordas que usan la lengua de signos puedan participar en las conversaciones cotidianas en su propia lengua y en igualdad de condiciones.
+SignBridge ofrece modelos de reconocimiento de lengua de signos mediante una API. Las aplicaciones envían vídeos o coordenadas de puntos clave y reciben texto para que lo revise el usuario.
+
+[Servicio de modelos de reconocimiento de signos](sample/backend/model_server/sign_video/README.md) · [FastAPI](sample/backend/model_server/main.py)
+
+**A medida que se extiende el uso de los comandos de voz, las personas sordas y las demás personas que signan deberían poder realizar las mismas tareas en su propia lengua.** Si basta una frase para poner un temporizador con la voz, pero quien signa tiene que recorrer varios menús, la misma función exige más esfuerzo. Empecé SignBridge para reducir esa diferencia.
+
+[Idea central](docs/i18n/es/CORE_IDEA.md) · [Arquitectura](docs/i18n/es/PROJECT_ARCHITECTURE.md) · [Ejemplos](docs/i18n/es/SAMPLES.md) · [Glosario](docs/i18n/es/GLOSSARY.md)
 
 LinguaSign añade al campo de mensajes dos botones para signar o dictar. Revisa la palabra sugerida, edita el mensaje y decide si quieres que el dispositivo lo lea en voz alta.
 
 El vocabulario personal de la web compara movimientos con signos aislados de la lengua de signos coreana que tú registras. Los siete perfiles del servidor devuelven respuestas simuladas por defecto. El proyecto no incluye modelos entrenados para traducir conversaciones continuas.
 
-La interfaz web está principalmente en coreano. La [guía de entrada](docs/i18n/es/SIGN_INPUT_GUIDE.md) incluye la traducción de los botones. Los idiomas de dictado y lectura dependen del navegador y del dispositivo.
+Ambos ejemplos ofrecen siete idiomas de interfaz. Cambiar el idioma de la pantalla mantiene la lengua de signos, la voz y el perfil de servidor elegidos. Los idiomas de dictado y lectura en voz alta dependen del navegador y del dispositivo.
+
+[guía de entrada](docs/i18n/es/SIGN_INPUT_GUIDE.md)
 
 ## Inicio rápido
 

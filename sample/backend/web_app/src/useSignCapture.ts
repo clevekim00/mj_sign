@@ -1,3 +1,4 @@
+import type { Status } from './uiLanguage';
 // Share the camera, file and bridge lifecycle between the studio and the inline input sample.
 import { useEffect, useRef, useState } from 'react';
 import { SignBridgeClient, SignMLService } from './services/signService';
@@ -8,7 +9,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
   const [fileMode, setFileMode] = useState(false);
-  const [status, setStatus] = useState('수어 입력을 누르거나 영상을 선택하세요.');
+  const [status, setStatus] = useState<Status>('choose');
   const [suggestions, setSuggestions] = useState<string[]>([]);
   function setSuggestion(text: string) {
     setSuggestions(text ? [text] : []);
@@ -29,7 +30,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
         cleanup.current();
         setLive(false);
         setReady(false);
-        setStatus('화면을 벗어나 영상 입력을 중지했습니다.');
+        setStatus('hidden');
       }
     }
     document.addEventListener('visibilitychange', hide);
@@ -40,7 +41,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
     };
   }, [ml]);
 
-  function stop(reason = '입력을 중지했습니다.') {
+  function stop(reason: Status = 'stopped') {
     cleanup.current();
     setReady(false);
     setLive(false);
@@ -59,7 +60,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
     const screen = video.current!;
     const overlay = canvas.current!;
     if (!window.isSecureContext) {
-      setStatus('카메라와 영상 입력은 HTTPS 또는 localhost에서 사용할 수 있습니다.');
+      setStatus('secure');
       return;
     }
     const session = 'web-' + crypto.randomUUID();
@@ -87,7 +88,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
     setLive(true);
     setFileMode(!!file);
     setSuggestion('');
-    setStatus('영상과 손 추적 모델을 준비하고 있습니다…');
+    setStatus('loading');
     try {
       if (url) {
         screen.src = url;
@@ -95,37 +96,37 @@ export function useSignCapture(local: boolean, profile: Profile) {
         stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user'}, audio: false});
         if (cancelled) return stream.getTracks().forEach(track => track.stop());
         screen.srcObject = stream;
-        stream.getVideoTracks()[0].onended = () => { if (!cancelled) stop('카메라 연결이 끊어졌습니다.'); };
+        stream.getVideoTracks()[0].onended = () => { if (!cancelled) stop('cameraLost'); };
       }
-      screen.onerror = () => { if (!cancelled) stop('이 영상을 재생할 수 없습니다.'); };
+      screen.onerror = () => { if (!cancelled) stop('badVideo'); };
       await ml.init();
       if (cancelled) return;
       if (local) {
         await play();
       } else {
-        setStatus('SignBridge에 연결하고 있습니다…');
-        bridge.onError(() => stop('서버에 연결할 수 없습니다. 주소와 서버 상태를 확인하세요.'));
-        bridge.onClose(() => stop('서버 연결이 종료되었습니다.'));
+        setStatus('connecting');
+        bridge.onError(() => stop('unreachable'));
+        bridge.onClose(() => stop('disconnected'));
         bridge.onOpen(() => { void play(); });
         bridge.onResult(event => {
           if (cancelled) return;
           if (event.event_type === 'error') {
-            setStatus(event.status_text || event.text || '서버 인식 오류');
+            setStatus('recognitionError');
           } else if (event.event_type === 'result' && event.is_final && event.session_id === session) {
             const text = candidate(event, session);
             // Keep the displayed choice stable while later video windows finish.
             if (text) setSuggestions(previous =>
               previous.length >= 60 ? previous : [...previous, text]);
-            setStatus(text ? '인식 후보 · ' + text : event.engine_mode === 'mock'
-              ? '모의 응답 · ' + event.text : '인식 결과를 확인할 수 없습니다. ' + (event.text ?? ''));
+            setStatus(text ? {key:'suggested', value:text} : event.engine_mode === 'mock'
+              ? {key:'mock', value:event.text ?? ''} : {key:'unknown', value:event.text ? ' '+event.text : ''});
           }
         });
         bridge.connect(undefined, profile);
       }
     } catch {
       if (!cancelled) stop(!url && !stream
-        ? '카메라를 열 수 없습니다. 기기 연결과 카메라 권한을 확인해 주세요.'
-        : '손 추적 모델을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.');
+        ? 'cameraFailed'
+        : 'modelFailed');
     }
 
     async function play() {
@@ -133,16 +134,16 @@ export function useSignCapture(local: boolean, profile: Profile) {
         await screen.play();
         if (cancelled) return;
         setReady(!file);
-        setStatus(onClip ? '영상에서 손을 추적하고 있습니다…' : local ? '단어를 등록하거나 인식하세요.' : '손 좌표를 서버로 전송합니다.');
+        setStatus(onClip ? 'tracking' : local ? 'practiceReady' : 'streaming');
         screen.onended = () => {
           cancelAnimationFrame(animation);
           if (onClip) return finishClip();
           if (sent) bridge.endSegment(session);
-          else stop('영상에서 손을 찾지 못했습니다.');
+          else stop('noHands');
         };
         animation = requestAnimationFrame(processFrame);
       } catch {
-        if (!cancelled) stop('영상 재생에 실패했습니다.');
+        if (!cancelled) stop('videoError');
       }
     }
 
@@ -182,7 +183,7 @@ export function useSignCapture(local: boolean, profile: Profile) {
           sent = bridge.sendLandmarks(session, [frame]) || sent;
         }
       } catch {
-        stop('손 추적에 실패했습니다. 입력을 다시 시작하세요.');
+        stop('trackingError');
       }
     }
   }

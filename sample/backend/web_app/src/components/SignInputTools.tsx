@@ -1,3 +1,4 @@
+import { useUi, type Status } from '../uiLanguage';
 // Bind to an existing controlled input or textarea without replacing the host form.
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Hand, Mic, Volume2, Square, Plus } from 'lucide-react';
@@ -31,11 +32,12 @@ type Props = {
 };
 
 export function SignInputTools({field, onChange, locale, active, onToggleSign, suggestion, onAccept, onListening, extraActions, signPanel}: Props) {
+  const { t, describe } = useUi();
   const mic = useRef<Recognizer | null>(null);
   const voice = useRef<SpeechSynthesisUtterance | null>(null);
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<Status>('');
 
   useEffect(() => { onListening?.(listening); }, [onListening, listening]);
 
@@ -71,7 +73,7 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
     const next = insertText(el.value, el.selectionStart ?? el.value.length,
       el.selectionEnd ?? el.value.length, text, locale);
     if (el.maxLength >= 0 && next.text.length > el.maxLength) {
-      setNotice('입력 가능한 글자 수를 초과했습니다.');
+      setNotice('tooLong');
       return false;
     }
     onChange(next.text);
@@ -96,7 +98,7 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
     }
     const api = window as SpeechWindow;
     const Speech = api.SpeechRecognition ?? api.webkitSpeechRecognition;
-    if (!Speech) return setNotice('이 환경은 음성 입력을 지원하지 않습니다. 기기 키보드의 받아쓰기를 이용해 주세요.');
+    if (!Speech) return setNotice('noVoice');
     try {
       const current = new Speech();
       mic.current = current;
@@ -114,7 +116,7 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
         if (mic.current !== current) return;
         mic.current = null;
         setListening(false);
-        setNotice('음성을 인식하지 못했습니다. 마이크 권한과 언어 설정을 확인해 주세요.');
+        setNotice('voiceError');
       };
       current.onend = () => {
         if (mic.current !== current) return;
@@ -127,7 +129,7 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
     } catch {
       mic.current = null;
       setListening(false);
-      setNotice('마이크를 시작할 수 없습니다.');
+      setNotice('micError');
     }
   }
 
@@ -139,8 +141,8 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
       return;
     }
     const text = field.current?.value.trim();
-    if (!text) return setNotice('먼저 읽을 문장을 입력해 주세요.');
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setNotice('이 환경은 읽어주기를 지원하지 않습니다.');
+    if (!text) return setNotice('emptySpeech');
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setNotice('noSpeech');
     try {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = locale;
@@ -149,7 +151,7 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
         if (voice.current !== utterance) return;
         voice.current = null;
         setSpeaking(false);
-        if (event.type === 'error') setNotice('음성을 재생할 수 없습니다. 기기의 음성 설정을 확인해 주세요.');
+        if (event.type === 'error') setNotice('speechError');
       };
       setNotice('');
       setSpeaking(true);
@@ -157,23 +159,23 @@ export function SignInputTools({field, onChange, locale, active, onToggleSign, s
     } catch {
       voice.current = null;
       setSpeaking(false);
-      setNotice('음성을 재생할 수 없습니다.');
+      setNotice('playError');
     }
   }
 
   return <div className="input-tools">
     {suggestion && <button type="button" className="accept" onClick={() => {
       if (insert(suggestion)) onAccept();
-    }}><Plus size={18}/>후보 넣기 · {suggestion}</button>}
+    }}><Plus size={18}/>{t('insert')}{suggestion}</button>}
     <div className="tool-row">
       <button type="button" onClick={() => { setNotice(''); onToggleSign(); }} disabled={listening} aria-pressed={active} aria-expanded={signPanel ? active : undefined}>
-        <Hand size={19}/>{active ? (signPanel ? '수어 닫기' : '수어 중지') : '수어 입력'}</button>
+        <Hand size={19}/>{active ? (signPanel ? t('collapse') : t('stopSign')) : t('sign')}</button>
       <button type="button" onClick={dictate} disabled={speaking || active} aria-pressed={listening}>
-        <Mic size={19}/>{listening ? '듣기 취소' : '음성 입력'}</button>
+        <Mic size={19}/>{listening ? t('cancelVoice') : t('voice')}</button>
       {extraActions}
       <button type="button" onClick={speak} disabled={listening} aria-pressed={speaking}>
-        {speaking ? <Square size={18}/> : <Volume2 size={19}/>}{speaking ? '재생 중지' : '읽어주기'}</button>
+        {speaking ? <Square size={18}/> : <Volume2 size={19}/>}{speaking ? t('stopSpeech') : t('speak')}</button>
     </div>
-    <p role="status">{notice || (listening ? '듣고 있습니다…' : speaking ? '읽고 있습니다…' : '')}</p>
+    <p role="status">{describe(notice) || (listening ? t('listening') : speaking ? t('speaking') : '')}</p>
   </div>;
 }

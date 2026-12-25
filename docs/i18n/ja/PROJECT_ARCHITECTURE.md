@@ -4,6 +4,12 @@
 
 [ユーザー・開発者ガイド](README.md) · [SignBridge](../../../README_ja.md)
 
+[基本の考え方](CORE_IDEA.md) · [サンプル](SAMPLES.md) · [用語集](GLOSSARY.md)
+
+SignBridgeは手話認識モデルをAPIで提供します。ウェブやアプリから手話の映像または動作の座標を送り、利用者が確認できるテキスト候補を受け取ります。
+
+[手話認識モデルの提供](../../../sample/backend/model_server/README.md) · [KSL / ASL](../../../sample/backend/model_server/sign_video/README.md)
+
 ウェブ版はカメラやファイルから手の座標を抽出します。個人用単語帳ではブラウザ内で照合し、サーバーモードでは座標をまとめて送ります。Flutterではアプリが抽出器と実行方式を選択します。
 
 ```mermaid

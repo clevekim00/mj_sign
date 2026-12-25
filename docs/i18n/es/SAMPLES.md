@@ -4,7 +4,31 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+[Idea central](CORE_IDEA.md) · [Arquitectura](PROJECT_ARCHITECTURE.md) · [Glosario](GLOSSARY.md)
+
+[Servicio de modelos de reconocimiento de signos · KSL / ASL](../../../sample/backend/model_server/sign_video/README.md) · [FastAPI](../../../sample/backend/model_server/sign_video/api.py)
+
 Ejecuta cada bloque en una terminal independiente desde la raíz del repositorio.
+
+## Servidor de vídeo de lengua de signos
+
+Ambos ejemplos ofrecen siete idiomas de interfaz. Cambiar el idioma de la pantalla mantiene la lengua de signos, la voz y el perfil de servidor elegidos.
+
+El servidor de vídeo, el campo de entrada web y el estudio comprueban primero el parámetro `lang` de la URL, luego el idioma guardado y por último las preferencias del navegador. Se usa el primer idioma compatible. Si ninguno coincide, la interfaz se muestra en inglés.
+
+`?lang=es` · 한국어 · English · 日本語 · 简体中文 · Français · Deutsch · Español
+
+```sh
+cd sample/backend/model_server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-video.txt
+SIGN_VIDEO_PROVIDER=preview python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+[Abrir el ejemplo de vídeo tras iniciar el servidor](http://127.0.0.1:8765/?lang=es)
+
+La vista previa solo comprueba el vídeo. Para reconocer signos, conecta un modelo compatible con la lengua de signos coreana (KSL) o estadounidense (ASL).
 
 ## React · Capacitor
 
@@ -14,7 +38,9 @@ npm ci
 npm run dev
 ```
 
-Abre `/input.html` en Vite. Prueba frases, signos o dictado y copia el mensaje o escúchalo. El idioma cambia las frases, la voz y el perfil del servidor. La interfaz está en coreano.
+[Entrada web](http://localhost:5173/input.html?lang=es) · [Estudio](http://localhost:5173/?lang=es) · [Vite](../../../sample/backend/web_app/README.md)
+
+Prueba frases, signos o dictado y copia el mensaje o escúchalo. Los idiomas de dictado y lectura en voz alta dependen del navegador y del dispositivo.
 
 [InputComposer.tsx](../../../sample/backend/web_app/src/InputComposer.tsx) · `npm run build:input` → `dist/LinguaSign.html`
 

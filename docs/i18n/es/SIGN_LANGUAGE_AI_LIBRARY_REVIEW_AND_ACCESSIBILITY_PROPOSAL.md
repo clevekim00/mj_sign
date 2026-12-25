@@ -4,6 +4,10 @@
 
 [Guía de uso y desarrollo](README.md) · [SignBridge](../../../README_es.md)
 
+**A medida que se extiende el uso de los comandos de voz, las personas sordas y las demás personas que signan deberían poder realizar las mismas tareas en su propia lengua.**
+
+[Idea central](CORE_IDEA.md) · [Arquitectura](PROJECT_ARCHITECTURE.md) · [Ejemplos](SAMPLES.md) · [Glosario](GLOSSARY.md)
+
 Seguir solo las manos puede omitir la mirada, el gesto facial y la orientación corporal. Muestra el encuadre y permite editar, descartar o repetir la entrada. La lectura es opcional.
 
 ## Método de evaluación

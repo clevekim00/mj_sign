@@ -4,7 +4,8 @@
 
 [입력창 통합 및 실행 가이드](../../docs/SIGN_INPUT_GUIDE.md) · [홍보 문안](../../docs/SOCIAL_POSTS.md)
 
-- `model_server/`: SignGemma 호환 FastAPI mock/실험 서버
+- [수어 인식 모델 서버](model_server/README.md) · 좌표 기반 모델과 SignBridge의 연동을 검증합니다.
+- [수어 영상 인식 API](model_server/sign_video/README.md) · 같은 서버에서 한국수어·미국수어 한 단어를 시험합니다. 자체 모델과 외부 Astra 중 하나를 선택합니다.
 - `web_app/`: React/Capacitor/Tauri 데모
 - `web/`: 최소 WebSocket 웹 예제
 - `docker-compose*.yml`: HTTP, Kafka, RabbitMQ 통합 스택

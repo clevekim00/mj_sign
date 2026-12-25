@@ -4,6 +4,12 @@
 
 [User and developer guide](README.md) · [SignBridge](../../../README_en.md)
 
+[Core idea](CORE_IDEA.md) · [Samples](SAMPLES.md) · [Glossary](GLOSSARY.md)
+
+SignBridge serves sign recognition models through an API. Web and mobile apps submit sign videos or landmarks and receive suggested text for the user to review.
+
+[Serving sign recognition models](../../../sample/backend/model_server/README.md) · [KSL / ASL](../../../sample/backend/model_server/sign_video/README.md)
+
 The web client extracts hand coordinates from the camera or a file. Personal matching runs in the browser. Server mode sends batches of coordinates. A Flutter host chooses its extractor and runtime.
 
 ```mermaid

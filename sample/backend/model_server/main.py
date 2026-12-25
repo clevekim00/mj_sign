@@ -162,6 +162,14 @@ async def recognize_sign(req: InferenceRequest):
         logger.exception("Inference error")
         raise HTTPException(status_code=500, detail="Internal inference error") from error
 
+# Raw video and landmark protobuf are separate contracts. Do not import the
+# optional codecs, load video weights or expose uploads unless explicitly enabled.
+if os.getenv("SIGN_VIDEO_PROVIDER"):
+    from sign_video.api import video_router
+
+    app.include_router(video_router(os.environ["SIGN_VIDEO_PROVIDER"]))
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))

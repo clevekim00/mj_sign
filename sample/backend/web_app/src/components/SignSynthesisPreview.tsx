@@ -1,3 +1,4 @@
+import { useUi } from '../uiLanguage';
 import { useEffect, useMemo, useState } from "react";
 import type {
   SignSynthesisFrame,
@@ -12,8 +13,9 @@ interface SignSynthesisPreviewProps {
 
 export function SignSynthesisPreview({
   result,
-  placeholder = "Text/Speech to Sign 결과를 기다리는 중입니다.",
+  placeholder,
 }: SignSynthesisPreviewProps) {
+  const { t } = useUi();
   const [frameIndex, setFrameIndex] = useState(0);
   const frames = useMemo(() => result?.motion.frames ?? [], [result]);
   const currentFrame = frames[frameIndex] ?? null;
@@ -39,27 +41,27 @@ export function SignSynthesisPreview({
       <div className="relative z-10 mb-4 flex items-center justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-teal-200/70">
-            LinguaSign Output
+            LinguaSign
           </p>
           <h2 className="mt-1 text-xl font-black tracking-tight text-white">
-            Sign synthesis preview
+            {t('previewTitle')}
           </h2>
         </div>
         <span className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[10px] font-bold text-white/70">
-          {frames.length === 0 ? "READY" : `${frameIndex + 1}/${frames.length}`}
+          {frames.length === 0 ? t('ready') : `${frameIndex + 1}/${frames.length}`}
         </span>
       </div>
 
       {currentFrame === null ? (
         <div className="relative z-10 flex min-h-[220px] items-center justify-center rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center text-sm font-semibold text-white/70">
-          {placeholder}
+          {placeholder || t('simulated')}
         </div>
       ) : (
         <svg
           className="relative z-10 h-[240px] w-full rounded-3xl border border-white/10 bg-slate-950/40"
           viewBox="0 0 1000 700"
           role="img"
-          aria-label="Sign synthesis landmark playback"
+          aria-label={t('previewTitle')}
         >
           <SynthesisSkeleton frame={currentFrame} />
         </svg>

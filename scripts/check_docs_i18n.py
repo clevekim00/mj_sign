@@ -32,6 +32,7 @@ def check() -> list[str]:
     sources = {p for p in DOCS.glob("*/*.md") if p.name != "FILE_INDEX.md"}
     sources.update(p for p in DOCS.glob("*.md") if p.name != "FILE_INDEX.md")
     sources.add(ROOT / "README.md")
+    shared_posts = (DOCS / "SOCIAL_POSTS.md").read_text(encoding="utf-8")
     for lang in LANGUAGES:
         front = ROOT / f"README_{lang}.md"
         for page in [front, *(EDITIONS / lang / name for name in sorted(topics))]:
@@ -60,6 +61,14 @@ def check() -> list[str]:
                 for channel in ("Facebook", "X", "Threads"):
                     if f"## {channel}\n\n```text\n" not in body:
                         errors.append(f"{label}: missing {channel}")
+                sample_url = f"https://github.com/clevekim00/mj_sign/blob/main/docs/i18n/{lang}/SAMPLES.md"
+                for kind, post in FENCE.findall(body):
+                    if kind.strip() == "text" and (sample_url not in post or post not in shared_posts):
+                        errors.append(f"{label}: check sample URL and shared copy for {post[:35]}")
+            if page.name == "SAMPLES.md":
+                for path in ("127.0.0.1:8765/", "localhost:5173/input.html", "localhost:5173/"):
+                    if f"(http://{path}?lang={lang})" not in body:
+                        errors.append(f"{label}: missing localized launch link for {path}")
             for kind, snippet in FENCE.findall(body):
                 if kind.strip() == "json":
                     try:
